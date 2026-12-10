@@ -72,7 +72,7 @@ function prepare(ctx, report, week, source) {
       for (const slot of person.days.filter((day) => report.days.includes(day.day))) {
         ctx.font = '17px ' + FONT;
         const entries = slot.events.map((event) => ({event, lines:wrapped(ctx, description(event), WIDTH - PAD * 2 - 310)}));
-        push('slot', Math.max(44, entries.reduce((n, entry) => n + entry.lines.length * 23 + 5, 12) + 15), {slot,entries});
+        push('slot', Math.max(60, entries.reduce((n, entry) => n + entry.lines.length * 23 + 5, 12) + 15), {slot,entries});
       }
       push('space', 15);
     }
