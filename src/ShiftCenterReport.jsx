@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { buildShiftReport } from './shift-report-data.js';
+import { downloadShiftReportPng } from './shift-report-image.js';
 import { cleanText } from './work-schedule-parser.js';
 import './shift-center-report.css';
 
@@ -91,6 +92,8 @@ export default function ShiftCenterReport({ sheet, mapping, mail, mailWeek, week
   const [role, setRole] = useState('');
   const [day, setDay] = useState('');
   const paperRef = useRef(null);
+  const [exportError, setExportError] = useState('');
+  const [exporting, setExporting] = useState(false);
   useEffect(() => { setManager(''); setEmployee(''); setRole(''); setDay(''); }, [sheet]);
   const base = useMemo(() => buildShiftReport({ sheet, mapping, mail, mailWeek }), [sheet, mapping, mail, mailWeek]);
   const report = useMemo(() => buildShiftReport({ sheet, mapping, mail, mailWeek, manager, employee, role, day, query }), [sheet, mapping, mail, mailWeek, manager, employee, role, day, query]);
@@ -109,14 +112,22 @@ export default function ShiftCenterReport({ sheet, mapping, mail, mailWeek, week
     popup.document.open();
     popup.document.write('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><base href="' + location.href + '"><title>דוח משמרות - DashDash</title>' + styles + '<style>@page{size:A4 landscape;margin:10mm}html,body{margin:0!important;padding:0!important;background:white!important;color:#172c46!important} .shift-report-paper{box-shadow:none!important;border:0!important;max-width:none!important;margin:0!important}.shift-report-table-scroll{overflow:visible!important}.shift-report-group,.shift-report-day-section,.shift-report-event{break-inside:avoid;page-break-inside:avoid}.shift-report-source-section{break-before:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>' + element.outerHTML + '</body></html>');
     popup.document.close();
-    popup.addEventListener('load', () => { popup.focus(); popup.print(); }, { once: true });
-    // Browsers differ on whether about:blank fires load after document.write.
-    popup.setTimeout(() => { if (!popup.closed) popup.focus(); }, 350);
+    let started = false;
+    const runPrint = () => { if (started || popup.closed) return; started = true; popup.focus(); popup.print(); };
+    popup.addEventListener('load', runPrint, { once: true });
+    // about:blank does not fire load consistently after document.write.
+    popup.setTimeout(runPrint, 600);
+  }
+  async function saveImage() {
+    setExportError(''); setExporting(true);
+    try { await downloadShiftReportPng(report, week, sheet.name); }
+    catch (error) { setExportError(error?.message || 'ייצוא התמונה נכשל.'); }
+    finally { setExporting(false); }
   }
   return <div className="shift-report" dir="rtl">
     <div className="shift-report-actions">
       <div><b>דוח מרכז משמרות</b><small>תצוגת PDF מקצועית · כל העובדים והמשימות · ללא חיתוך של צוותים גדולים</small></div>
-      <button type="button" className="shift-report-print" onClick={printReport}>⎙ הדפס / שמור כ-PDF</button>
+      <div className="shift-report-buttons"><button type="button" className="shift-report-print" onClick={printReport}>⎙ הדפס / שמור כ-PDF</button><button type="button" className="shift-report-print shift-report-image" onClick={saveImage} disabled={exporting}>{exporting ? 'מכין תמונה...' : '▧ הורד תמונה מלאה (PNG)'}</button></div>
     </div>
     <div className="shift-report-filters">
       <label>מנהל צוות<select value={manager} onChange={(e) => setManager(e.target.value)}><option value="">כל המנהלים</option>{unique(base.rows.map((row) => row.manager)).map((name) => <option key={name} value={name}>{name}</option>)}</select></label>
@@ -125,7 +136,8 @@ export default function ShiftCenterReport({ sheet, mapping, mail, mailWeek, week
       <label>יום<select value={day} onChange={(e) => setDay(e.target.value)}><option value="">כל השבוע</option>{DAYS.map((name) => <option key={name} value={name}>{name}</option>)}</select></label>
       <button type="button" className="shift-report-clear" onClick={() => {setManager('');setEmployee('');setRole('');setDay('');}} disabled={!manager&&!employee&&!role&&!day}>נקה מסננים</button>
     </div>
-    <p className="shift-report-help">מוצגים {report.rows.length} מתוך {base.totalEmployees} עובדים. ניתן לגלול את טבלת המשמרות לרוחב, או לשמור PDF רב-עמודי שמכיל את כל השורות.</p>
+    {exportError && <p className="schedule-warning" role="alert">⚠ {exportError}</p>}
+    <p className="shift-report-help">מוצגים {report.rows.length} מתוך {base.totalEmployees} עובדים. ניתן לגלול את טבלת המשמרות לרוחב, להוריד תמונה אחת, או לשמור PDF רב-עמודי שמכיל את כל השורות.</p>
     <div ref={paperRef}><ReportContent model={report} week={week} source={sheet.name}/></div>
   </div>;
 }
