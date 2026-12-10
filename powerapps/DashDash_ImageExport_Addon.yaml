@@ -1,0 +1,241 @@
+- ddCreateImages:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Fill: |-
+        =RGBA(12,125,86,1)
+      Color: |-
+        =Color.White
+      BorderThickness: |-
+        =0
+      Size: |-
+        =11
+      RadiusTopLeft: |-
+        =6
+      RadiusTopRight: |-
+        =6
+      RadiusBottomLeft: |-
+        =6
+      RadiusBottomRight: |-
+        =6
+      Text: |-
+        =If(Coalesce(ddImgBusy,false),"מפיק תמונות...","הורד תמונות JPG")
+      X: |-
+        =16
+      Y: |-
+        =98
+      Width: |-
+        =150
+      Height: |-
+        =28
+      OnSelect: |-
+        =If(Coalesce(ddImgBusy,false), Blank(),
+            If(IsEmpty(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))),
+                Notify("אין עובדים בסינון הנוכחי",NotificationType.Warning),
+                UpdateContext({ddImgBusy:true,ddImgOpen:true});
+                ClearCollect(ddImageResults, Filter(Table({Page:0,Employees:0,FileName:"",DownloadUrl:"",ViewUrl:"",ErrorText:""}),false));
+                IfError(
+                    With({selectedRows:SortByColumns(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)), "RowNo", SortOrder.Ascending), reportHeader:ddReportHeader.HtmlText, stamp:"DashDash-IMG-" & Text(Now(),"yyyymmdd-hhmmss","en-US") & "-" & Left(Text(GUID()),8)},
+                        With({weighted: AddColumns(selectedRows, ImageWeight, Max(150,Coalesce(EstHeight,150)))},
+                            With({numbered: ForAll(Sequence(CountRows(weighted)) As n,
+                                With({r:Index(weighted,n.Value)},
+                                    {RowNo:r.RowNo,HtmlRow:r.HtmlRow,ImageGroup:1+RoundDown(Sum(FirstN(weighted,n.Value-1),ImageWeight)/400,0)}
+                                )
+                            )},
+                                With({groups:SortByColumns(GroupBy(numbered,ImageGroup,ImageRows),"ImageGroup",SortOrder.Ascending)},
+                                    ClearCollect(ddImageResults,
+                                        ForAll(Sequence(CountRows(groups)) As page,
+                                            With({group:Index(groups,page.Value), fileName:stamp & "-" & Text(page.Value,"00","en-US")},
+                                                With({reportHtml:"<!doctype html><html lang='he' dir='rtl'><head><meta charset='utf-8'><style>@page{size:A4 landscape;margin:8mm}body{font-family:Arial,sans-serif;color:#17251f;margin:8px}table{width:100%;border-collapse:collapse;table-layout:fixed}td{overflow-wrap:anywhere}tr{break-inside:avoid;page-break-inside:avoid}</style></head><body>" &
+                                                    Substitute(reportHeader,"</thead></table>","</thead><tbody>") &
+                                                    Concat(SortByColumns(group.ImageRows,"RowNo",SortOrder.Ascending),HtmlRow) &
+                                                    "</tbody></table><p style='font-size:11px;color:#64748b'>תמונה " & page.Value & " / " & CountRows(groups) & " | " & CountRows(group.ImageRows) & " עובדים בתמונה</p></body></html>"},
+                                                    IfError(
+                                                        With({result:dashdashimage.Run(fileName,reportHtml)},
+                                                            {Page:page.Value, Employees:CountRows(group.ImageRows),FileName:fileName & ".jpg",
+                                                             DownloadUrl:Coalesce(result.downloadurl,""), ViewUrl:Coalesce(result.fileurl,""),
+                                                             ErrorText:If(StartsWith(Coalesce(result.downloadurl,""),"https://") || StartsWith(Coalesce(result.fileurl,""),"https://"),"","לא התקבל קישור תקין")}
+                                                        ),
+                                                        {Page:page.Value, Employees:CountRows(group.ImageRows),FileName:fileName & ".jpg",DownloadUrl:"",ViewUrl:"",ErrorText:Coalesce(FirstError.Message,"יצירת התמונה נכשלה")}
+                                                    )
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    ),
+                    Notify("יצירת התמונות נכשלה: " & Coalesce(FirstError.Message,"בדוק את החיבור"),NotificationType.Error)
+                );
+                UpdateContext({ddImgBusy:false});
+                If(CountRows(ddImageResults)=1 && IsBlank(First(ddImageResults).ErrorText),
+                    Launch(If(StartsWith(First(ddImageResults).DownloadUrl,"https://"),First(ddImageResults).DownloadUrl,First(ddImageResults).ViewUrl)),
+                    Notify("נוצרו קישורים ל-" & CountIf(ddImageResults,IsBlank(ErrorText)) & " תמונות מתוך " & CountRows(ddImageResults) & ". יש לבדוק את שלמות התמונה לפני שליחה.",If(CountIf(ddImageResults,!IsBlank(ErrorText))>0,NotificationType.Warning,NotificationType.Success))
+                )
+            )
+        )
+      DisplayMode: |-
+        =If(Coalesce(ddImgBusy,false) || IsEmpty(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))),DisplayMode.Disabled,DisplayMode.Edit)
+- ddImagesPanel:
+    Control: GroupContainer@1.3.0
+    Variant: ManualLayout
+    Properties:
+      Visible: |-
+        =Coalesce(ddImgOpen,false)
+      X: |-
+        =0
+      Y: |-
+        =0
+      Width: |-
+        =Parent.Width
+      Height: |-
+        =Parent.Height
+      Fill: |-
+        =RGBA(247,249,248,1)
+    Children:
+      - ddImageHeading:
+          Control: Label@2.5.1
+          Properties:
+            Align: |-
+              =Align.Right
+            Color: |-
+              =RGBA(24,42,35,1)
+            Size: |-
+              =20
+            Text: |-
+              ="תמונות סידור עבודה | DashDash"
+            X: |-
+              =16
+            Y: |-
+              =14
+            Width: |-
+              =Parent.Width-160
+            Height: |-
+              =36
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddImageClose:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Fill: |-
+              =RGBA(33,49,43,1)
+            Color: |-
+              =Color.White
+            BorderThickness: |-
+              =0
+            Size: |-
+              =11
+            RadiusTopLeft: |-
+              =6
+            RadiusTopRight: |-
+              =6
+            RadiusBottomLeft: |-
+              =6
+            RadiusBottomRight: |-
+              =6
+            Text: |-
+              ="חזרה לטבלה"
+            X: |-
+              =16
+            Y: |-
+              =14
+            Width: |-
+              =124
+            Height: |-
+              =36
+            OnSelect: |-
+              =UpdateContext({ddImgOpen:false})
+            DisplayMode: |-
+              =If(Coalesce(ddImgBusy,false),DisplayMode.Disabled,DisplayMode.Edit)
+      - ddImageInfo:
+          Control: Label@2.5.1
+          Properties:
+            Align: |-
+              =Align.Right
+            Color: |-
+              =RGBA(24,42,35,1)
+            Size: |-
+              =12
+            Text: |-
+              =If(Coalesce(ddImgBusy,false),"מכין תמונות של כל העובדים בסינון. אין לבצע שינוי בסינון בזמן ההפקה.","תמונות תקינות: " & CountIf(ddImageResults,IsBlank(ErrorText)) & " / " & CountRows(ddImageResults) & " | עובדים בקבוצות: " & Sum(ddImageResults,Employees) & " | בדוק שכל השורות מופיעות בתמונות.")
+            X: |-
+              =16
+            Y: |-
+              =60
+            Width: |-
+              =Parent.Width-32
+            Height: |-
+              =52
+      - ddImageGallery:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            Items: |-
+              =SortByColumns(ddImageResults,"Page",SortOrder.Ascending)
+            X: |-
+              =16
+            Y: |-
+              =118
+            Width: |-
+              =Parent.Width-32
+            Height: |-
+              =Max(100,Parent.Height-134)
+            TemplateSize: |-
+              =56
+            TemplatePadding: |-
+              =2
+            ShowScrollbar: |-
+              =true
+          Children:
+          - ddImageGet:
+              Control: Classic/Button@2.2.0
+              Properties:
+                Fill: |-
+                  =RGBA(12,125,86,1)
+                Color: |-
+                  =Color.White
+                BorderThickness: |-
+                  =0
+                Size: |-
+                  =11
+                RadiusTopLeft: |-
+                  =6
+                RadiusTopRight: |-
+                  =6
+                RadiusBottomLeft: |-
+                  =6
+                RadiusBottomRight: |-
+                  =6
+                Text: |-
+                  ="הורד JPG"
+                X: |-
+                  =12
+                Y: |-
+                  =10
+                Width: |-
+                  =110
+                Height: |-
+                  =34
+                OnSelect: |-
+                  =Launch(If(StartsWith(ThisItem.DownloadUrl,"https://"),ThisItem.DownloadUrl,ThisItem.ViewUrl))
+                DisplayMode: |-
+                  =If(IsBlank(ThisItem.ErrorText),DisplayMode.Edit,DisplayMode.Disabled)
+          - ddImageName:
+              Control: Label@2.5.1
+              Properties:
+                Align: |-
+                  =Align.Right
+                Color: |-
+                  =If(IsBlank(ThisItem.ErrorText),RGBA(24,42,35,1),RGBA(174,40,66,1))
+                Size: |-
+                  =12
+                Text: |-
+                  ="תמונה " & ThisItem.Page & " | " & ThisItem.Employees & " עובדים | " & If(IsBlank(ThisItem.ErrorText),ThisItem.FileName,ThisItem.ErrorText)
+                X: |-
+                  =134
+                Y: |-
+                  =2
+                Width: |-
+                  =Parent.TemplateWidth-150
+                Height: |-
+                  =50
