@@ -1,0 +1,48 @@
+- ddSvgTestButton:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Text: |-
+        ="בדיקת SVG"
+      X: |-
+        =24
+      Y: |-
+        =24
+      Width: |-
+        =180
+      Height: |-
+        =42
+      Fill: |-
+        =RGBA(12,125,86,1)
+      Color: |-
+        =Color.White
+      BorderThickness: |-
+        =0
+      RadiusTopLeft: |-
+        =6
+      RadiusTopRight: |-
+        =6
+      RadiusBottomLeft: |-
+        =6
+      RadiusBottomRight: |-
+        =6
+      OnSelect: |-
+        =Notify("מפעיל את dashdashsvg...",NotificationType.Information);
+        IfError(
+            With(
+                {
+                    result: dashdashsvg.Run(
+                        "DashDash-SVG-Test-" & Text(Now(),"yyyymmdd-hhmmss","en-US") & "-" & Left(Text(GUID()),8),
+                        "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'><rect width='400' height='200' fill='#0c7d56'/><text x='200' y='110' text-anchor='middle' fill='white' font-size='28' font-family='Arial'>DashDash Test</text></svg>"
+                    )
+                },
+                If(
+                    StartsWith(Coalesce(result.downloadurl,""),"https://") || StartsWith(Coalesce(result.fileurl,""),"https://"),
+                    Notify("האוטומציה החזירה קישור תקין. פותח את קובץ הבדיקה.",NotificationType.Success);
+                    Launch(If(StartsWith(Coalesce(result.downloadurl,""),"https://"),result.downloadurl,result.fileurl)),
+                    Notify("האוטומציה הופעלה, אך לא החזירה כתובת HTTPS תקינה. בדוק את Respond to a Power App or flow.",NotificationType.Error)
+                );
+                true
+            ),
+            Notify("שגיאה: " & Coalesce(FirstError.Message,"לא התקבל פירוט"),NotificationType.Error);
+            false
+        )
