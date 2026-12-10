@@ -16,6 +16,8 @@
       - ddTitle:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               ="מרכז משמרות  |  DashDash"
             X: |-
@@ -37,6 +39,8 @@
       - ddSubtitle:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               ="הדבק טווח מלא מאקסל. זיהוי אוטומטי לפי כותרות או תוכן."
             X: |-
@@ -56,6 +60,8 @@
       - ddMapInput:
           Control: Classic/TextInput@2.3.2
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Default: |-
               =""
             HintText: |-
@@ -83,6 +89,8 @@
       - ddExcelLabel:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               ="1. טבלת משמרות (Excel)"
             X: |-
@@ -104,6 +112,8 @@
       - ddNotesLabel:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               ="2. תוכן מייל שבועי (Outlook) — הדבק הכל"
             X: |-
@@ -125,6 +135,8 @@
       - ddExcel:
           Control: Classic/TextInput@2.3.2
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Default: |-
               =""
             HintText: |-
@@ -162,6 +174,8 @@
       - ddNotes:
           Control: Classic/TextInput@2.3.2
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Default: |-
               =""
             HintText: |-
@@ -199,6 +213,8 @@
       - ddGenerate:
           Control: Classic/Button@2.2.0
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               ="צור טבלה"
             X: |-
@@ -344,6 +360,8 @@
       - ddMerge:
           Control: Classic/Button@2.2.0
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               ="שייך פעילויות"
             X: |-
@@ -547,6 +565,8 @@
       - ddMailReviewButton:
           Control: Classic/Button@2.2.0
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               =If(ddReviewOpen, "חזרה לפרטים", "בדיקת שיוכים")
             X: |-
@@ -572,6 +592,8 @@
       - ddMailStatusLabel:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               =Coalesce(ddMailStatus, "הדבק את המייל")
             X: |-
@@ -591,6 +613,8 @@
       - ddCopy:
           Control: Classic/Button@2.2.0
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               ="העתק טבלה"
             X: |-
@@ -622,6 +646,8 @@
       - ddClear:
           Control: Classic/Button@2.2.0
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               ="נקה"
             X: |-
@@ -655,6 +681,8 @@
       - ddShowReport:
           Control: Classic/Button@2.2.0
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               ="דוח מפורט / PDF"
             X: |-
@@ -739,6 +767,8 @@
       - ddSearch:
           Control: Classic/TextInput@2.3.2
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Default: |-
               =""
             HintText: |-
@@ -776,6 +806,8 @@
       - ddCount:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               ="עובדים: " & Max(0, CountRows(ddRows)-1) & If(IsBlank(ddMapStatus), "", " | " & ddMapStatus)
             X: |-
@@ -795,6 +827,8 @@
       - ddHeaderEmployee:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               =Coalesce(LookUp(ddRows, RowNo = 1, Employee), "עובד")
             X: |-
@@ -818,6 +852,8 @@
       - ddHeader1:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               =Coalesce(LookUp(ddRows, RowNo = 1, D1), "ראשון")
             X: |-
@@ -841,6 +877,8 @@
       - ddHeader2:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               =Coalesce(LookUp(ddRows, RowNo = 1, D2), "שני")
             X: |-
@@ -864,6 +902,8 @@
       - ddHeader3:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               =Coalesce(LookUp(ddRows, RowNo = 1, D3), "שלישי")
             X: |-
@@ -887,6 +927,8 @@
       - ddHeader4:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               =Coalesce(LookUp(ddRows, RowNo = 1, D4), "רביעי")
             X: |-
@@ -910,6 +952,8 @@
       - ddHeader5:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               =Coalesce(LookUp(ddRows, RowNo = 1, D5), "חמישי")
             X: |-
@@ -933,6 +977,8 @@
       - ddHeader6:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               =Coalesce(LookUp(ddRows, RowNo = 1, D6), "שישי")
             X: |-
@@ -956,6 +1002,8 @@
       - ddHeader7:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               =Coalesce(LookUp(ddRows, RowNo = 1, D7), "שבת")
             X: |-
@@ -980,6 +1028,8 @@
           Control: Gallery@2.15.0
           Variant: Vertical
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Items: |-
               =SortByColumns(Filter(ddRows, RowNo > 1 && (IsBlank(TrimEnds(ddSearch.Text)) || Lower(TrimEnds(ddSearch.Text)) in Lower(Employee & " " & D1 & " " & D2 & " " & D3 & " " & D4 & " " & D5 & " " & D6 & " " & D7))), "RowNo", SortOrder.Ascending)
             X: |-
@@ -1347,12 +1397,14 @@
             Align: |-
               =Align.Center
             Visible: |-
-              =CountRows(ddRows) < 2
+              =!Coalesce(ddReportMode,false) && (CountRows(ddRows) < 2)
             Fill: |-
               =Color.White
       - ddDetailTitle:
           Control: Label@2.5.1
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Text: |-
               =If(ddReviewOpen, "פריטים לבדיקה — לא שויכו או דורשים אימות", If(IsBlank(ddName), "פרטי משמרת — לחצו על יום בטבלה", ddName & " | " & ddDay & " | " & Coalesce(ddShift, "ללא משמרת")))
             X: |-
@@ -1376,6 +1428,8 @@
       - ddDetail:
           Control: Classic/TextInput@2.3.2
           Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
             Default: |-
               =If(ddReviewOpen, Coalesce(Concat(ddMailReview, ReviewText, Char(10) & Char(10)), "אין פריטים לבדיקה"), If(IsBlank(ddName), "הפעילויות המשויכות ליום יוצגו כאן", Coalesce(Concat(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ddName)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(ddDay))), Note, Char(10)), "אין פעילויות משויכות")))
             HintText: |-
@@ -1603,7 +1657,7 @@
                   Control: HtmlViewer@2.1.0
                   Properties:
                     HtmlText: |-
-                      ="<div dir='rtl' style='font-family:Arial,sans-serif;text-align:right;color:#17251f'><div style='font-size:24px;font-weight:700;margin-bottom:5px'>" & Substitute(Substitute(Substitute(Coalesce(Coalesce(ddReportTitleInput.Text, "סידור עבודה"), ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div><div style='font-size:12px;color:#64748b;margin-bottom:12px'>" & If(IsBlank(TrimEnds(ddReportDateInput.Text)), "", Substitute(Substitute(Substitute(Coalesce(ddReportDateInput.Text, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & " · ") & CountRows(ddReportRows) & " עובדים · הופק " & Text(Today(),"dd/mm/yyyy","en-GB") & "</div><div style='height:5px;background:#12a66b;border-radius:4px;margin-bottom:10px'></div></div><table dir='rtl' style='border-collapse:collapse;table-layout:fixed;width:100%;font-family:Arial,sans-serif;font-size:11px;color:#17251f;direction:rtl;text-align:right'><colgroup><col style='width:15%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:6.25%'></colgroup><thead><tr><th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:11px'>עובד</th>" & Concat(Sequence(7) As d, "<th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:11px'>" & Switch(d.Value, 1, "ראשון", 2, "שני", 3, "שלישי", 4, "רביעי", 5, "חמישי", 6, "שישי", 7, "שבת") & If(IsMatch(TrimEnds(ddReportDateInput.Text), "[0-9]{2}/[0-9]{2}/[0-9]{4}") && !IsBlank(IfError(DateValue(ddReportDateInput.Text,"en-GB"),Blank())), "<div style='font-size:9px;font-weight:normal;margin-top:3px'>" & Text(DateAdd(DateValue(ddReportDateInput.Text,"en-GB"), d.Value-1, TimeUnit.Days), "dd/mm", "en-GB") & "</div>", "") & "</th>") & "<th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:11px'>שעות</th></tr></thead></table>"
+                      ="<div dir='rtl' style='font-family:Arial,sans-serif;text-align:right;color:#17251f'><div style='font-size:24px;font-weight:700;margin-bottom:5px'>" & Substitute(Substitute(Substitute(Coalesce(Coalesce(ddReportTitleInput.Text, "סידור עבודה"), ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div><div style='font-size:12px;color:#64748b;margin-bottom:12px'>" & If(IsBlank(TrimEnds(ddReportDateInput.Text)), "", If(IsMatch(TrimEnds(ddReportDateInput.Text), "[0-9]{2}/[0-9]{2}/[0-9]{4}") && !IsBlank(IfError(DateValue(ddReportDateInput.Text,"en-GB"),Blank())), Text(DateValue(ddReportDateInput.Text,"en-GB"),"dd/mm/yyyy","en-GB") & " – " & Text(DateAdd(DateValue(ddReportDateInput.Text,"en-GB"),6,TimeUnit.Days),"dd/mm/yyyy","en-GB"), Substitute(Substitute(Substitute(Coalesce(ddReportDateInput.Text, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & " · ") & CountRows(ddReportRows) & " עובדים · הופק " & Text(Today(),"dd/mm/yyyy","en-GB") & "</div><div style='height:5px;background:#12a66b;border-radius:4px;margin-bottom:10px'></div></div><table dir='rtl' style='border-collapse:collapse;table-layout:fixed;width:100%;font-family:Arial,sans-serif;font-size:11px;color:#17251f;direction:rtl;text-align:right'><colgroup><col style='width:15%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:6.25%'></colgroup><thead><tr><th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:11px'>עובד</th>" & Concat(Sequence(7) As d, "<th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:11px'>" & Switch(d.Value, 1, "ראשון", 2, "שני", 3, "שלישי", 4, "רביעי", 5, "חמישי", 6, "שישי", 7, "שבת") & If(IsMatch(TrimEnds(ddReportDateInput.Text), "[0-9]{2}/[0-9]{2}/[0-9]{4}") && !IsBlank(IfError(DateValue(ddReportDateInput.Text,"en-GB"),Blank())), "<div style='font-size:9px;font-weight:normal;margin-top:3px'>" & Text(DateAdd(DateValue(ddReportDateInput.Text,"en-GB"), d.Value-1, TimeUnit.Days), "dd/mm", "en-GB") & "</div>", "") & "</th>") & "<th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:11px'>שעות</th></tr></thead></table>"
                     X: |-
                       =0
                     Y: |-
