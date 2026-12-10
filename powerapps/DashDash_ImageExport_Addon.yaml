@@ -157,7 +157,7 @@
             Size: |-
               =12
             Text: |-
-              =If(Coalesce(ddImgBusy,false),"מכין תמונות של כל העובדים בסינון. אין לבצע שינוי בסינון בזמן ההפקה.","תמונות תקינות: " & CountIf(ddImageResults,IsBlank(ErrorText)) & " / " & CountRows(ddImageResults) & " | עובדים בקבוצות: " & Sum(ddImageResults,Employees) & " | בדוק שכל השורות מופיעות בתמונות.")
+              =If(Coalesce(ddImgBusy,false),"מכין תמונות של כל העובדים בסינון. אין לבצע שינוי בסינון בזמן ההפקה.","קישורי הורדה שהתקבלו: " & CountIf(ddImageResults,IsBlank(ErrorText)) & " / " & CountRows(ddImageResults) & " | עובדים בקבוצות: " & Sum(ddImageResults,Employees) & " | בדוק שכל השורות מופיעות בתמונות.")
             X: |-
               =16
             Y: |-
