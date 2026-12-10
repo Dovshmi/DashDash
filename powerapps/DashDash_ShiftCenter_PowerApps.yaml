@@ -539,7 +539,7 @@
                       If(IsEmpty(ddStageEvents),
                           UpdateContext({ddMailStatus: "לא נמצאו שיוכים; לבדיקה: " & CountRows(ddMailReview), ddReviewOpen: true});
                           Notify("לא נמצאו שיוכים בטוחים. בדקו את ההעתקה ורשימת הבדיקה.", NotificationType.Warning),
-                          ClearCollect(ddEvents, ForAll(GroupBy(ddStageEvents, EmployeeKey, DayKey, Note, Duplicates) As ev, {EmployeeKey: ev.EmployeeKey, DayKey: ev.DayKey, Note: ev.Note}));
+                          ClearCollect(ddEvents, ForAll(GroupBy(Filter(ddStageEvents, EmployeeKey <> "*"), EmployeeKey, DayKey, Note, Duplicates) As ev, {EmployeeKey: ev.EmployeeKey, DayKey: ev.DayKey, Note: ev.Note}));
                           UpdateContext({ddMailStatus: "שוייכו: " & CountRows(ddEvents) & " | לבדיקה: " & CountRows(ddMailReview), ddReviewOpen: false});
                           Notify("פעילויות שויכו: " & CountRows(ddEvents) & " | לבדיקה: " & CountRows(ddMailReview), If(IsEmpty(ddMailReview), NotificationType.Success, NotificationType.Warning)); Select(ddShowReport)
                       );
@@ -708,7 +708,7 @@
                     ForAll(SortByColumns(Filter(ddRows, RowNo > 1), "RowNo", SortOrder.Ascending) As r,
                       With({days: ForAll(Sequence(7) As d,
                         With({shift: Coalesce(Switch(d.Value, 1, r.D1, 2, r.D2, 3, r.D3, 4, r.D4, 5, r.D5, 6, r.D6, 7, r.D7), ""), dayKey: Switch(d.Value, 1, "ראשון", 2, "שני", 3, "שלישי", 4, "רביעי", 5, "חמישי", 6, "שישי", 7, "שבת"), n: d.Value},
-                          With({notes: Filter(ddEvents As e, (e.EmployeeKey = Lower(TrimEnds(r.Employee)) || e.EmployeeKey = "*") && e.DayKey = dayKey),
+                          With({notes: Filter(ddEvents As e, e.EmployeeKey = Lower(TrimEnds(r.Employee)) && e.DayKey = dayKey && !StartsWith(e.Note, "מידע כללי")),
                                 ranges: MatchAll(shift, "[0-9]{1,2}:[0-9]{2}[ ]*[-–—][ ]*[0-9]{1,2}:[0-9]{2}")},
                             With({minutes: IfError(Sum(ranges As rg,
                                   With({a: With({part: First(Split(Substitute(Substitute(rg.FullMatch, "–", "-"), "—", "-"), "-")).Value}, With({t: TimeValue(TrimEnds(part), "en-US")}, Hour(t)*60 + Minute(t))), b: With({part: Last(Split(Substitute(Substitute(rg.FullMatch, "–", "-"), "—", "-"), "-")).Value}, With({t: TimeValue(TrimEnds(part), "en-US")}, Hour(t)*60 + Minute(t)))}, Mod(b-a+1440,1440))), 0),
@@ -721,7 +721,38 @@
                                        With({sd: Mod(se-ss+1440,1440), ed: Mod(ee-es+1440,1440), offset: If(se < ss && es < ss, es + 1440 - ss, es - ss)},
                                          offset < 0 || offset + ed > sd)),
                                      false), false)},
-                                     {Note: e.Note, Outside: outside}
+                                     With({parts: Split(e.Note, " | "), empName: Trim(r.Employee), firstName: First(Split(Trim(r.Employee), " ")).Value},
+                                                         With({category: TrimEnds(First(parts).Value),
+                                                               roleText: Coalesce(IfError(TrimEnds(Index(parts,2).Value),""),""),
+                                                               thirdText: Coalesce(IfError(TrimEnds(Index(parts,3).Value),""),""),
+                                                               personText: TrimEnds(Last(parts).Value),
+                                                               isDaily: StartsWith(e.Note,"הדרכות ופעילויות | "),
+                                                               isWeekend: StartsWith(e.Note,"סוף שבוע | "),
+                                                               oneRange: If(CountRows(nr)=1,First(nr).FullMatch,"")},
+                                                           With({prefixName: If(Lower(Trim(personText))=Lower(empName),"exact",
+                                                                   If(StartsWith(Lower(Trim(personText)), Lower(empName) & " -") || StartsWith(Lower(Trim(personText)), Lower(empName) & "-"),empName,
+                                                                   If(StartsWith(Lower(Trim(personText)), Lower(firstName) & " -") || StartsWith(Lower(Trim(personText)), Lower(firstName) & "-"),firstName,""))),
+                                                                 roleRange: If(!IsBlank(oneRange) && oneRange in roleText,oneRange,"")},
+                                                             With({personDetails: If(prefixName="exact","",If(IsBlank(prefixName),personText,TrimEnds(Mid(Trim(personText),Find("-",Trim(personText),Len(prefixName)+1)+1)))),
+                                                                   shortRole: If(IsBlank(roleRange),roleText,TrimEnds(Substitute(roleText,roleRange,""))),
+                                                                   location: If(CountRows(parts)>3,personText,"")},
+                                                               With({titleText: If(isDaily,Coalesce(thirdText,"פעילות"),
+                                                                         If(isWeekend,If(roleText="הערה מהמייל","סוף שבוע","תורנות סוף שבוע"),
+                                                                         If(CountRows(parts)=1,e.Note,
+                                                                           If(category="תורנויות ופעילויות",Coalesce(shortRole,"משימה"),
+                                                                             If(IsBlank(shortRole)||Lower(shortRole)=Lower(category)||StartsWith(Lower(shortRole),Lower(category)),Coalesce(shortRole,category),category & " · " & shortRole))))),
+                                                                     timeText: If(isDaily,roleText,If(isWeekend,roleRange,roleRange)),
+                                                                     detailText: If(isDaily,If(StartsWith(location,"יום הדרכות "),TrimEnds(Substitute(location,"יום הדרכות ","")),location),
+                                                                       If(CountRows(parts)=1,"",personDetails))},
+                                                                 {Title: titleText, TimeLabel: timeText, Details: detailText,
+                                                                  Note: titleText & If(IsBlank(timeText),"",Char(10)&timeText) & If(IsBlank(detailText),"",Char(10)&detailText),
+                                                                  SortMinute: IfError(If(IsBlank(oneRange),9999,With({t:TimeValue(TrimEnds(First(Split(Substitute(Substitute(oneRange,"–","-"),"—","-"),"-")).Value),"en-US")},Hour(t)*60+Minute(t))),9999),
+                                                                  Outside: outside}
+                                                               )
+                                                             )
+                                                           )
+                                                         )
+                                                       )
                                    )
                                  )
                                )}
@@ -741,10 +772,14 @@
                                If(IsMatch(d.Shift, "(day off|off|חופש|חופשה|מחלה|מילואים|חג|לא משובץ|vacation|sick)", MatchOptions.Contains & MatchOptions.IgnoreCase),
                                  "<span style='background:#edf0f2;border-radius:6px;padding:3px 6px;color:#64748b;display:inline-block'>" & Substitute(Substitute(Substitute(Coalesce(d.Shift, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</span>",
                                  "<div dir='ltr' style='text-align:center;font-weight:700;color:#101820;font-size:14px;margin-bottom:6px'>" & Substitute(Substitute(Substitute(Coalesce(d.Shift, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div>")) &
-                             Concat(d.Cards As card,
-                               "<div style='margin:4px 0;padding:5px;border-radius:5px;line-height:1.45;font-size:12px;text-align:right;white-space:pre-wrap;" &
+                             Concat(SortByColumns(d.Cards, "SortMinute", SortOrder.Ascending, "Title", SortOrder.Ascending) As card,
+                               "<div style='margin:4px 0;padding:6px;border-radius:6px;line-height:1.3;font-size:12px;text-align:right;white-space:pre-wrap;" &
                                If(card.Outside, "background:#fff0f1;border:1px solid #d98593;color:#872a3a", "background:#eaf5ef;color:#244c3c;border:1px solid #dceee3") &
-                               "'>" & Substitute(Substitute(Substitute(Coalesce(card.Note, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & If(card.Outside,"<div style='font-weight:700;color:#ae2842;margin-top:3px'>לא תואם למשמרת</div>","") & "</div>") &
+                               "'>" &
+                               "<div style='font-weight:700;font-size:12px;line-height:1.3'>" & Substitute(Substitute(Substitute(Coalesce(card.Title, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div>" &
+                               If(IsBlank(card.TimeLabel),"","<div dir='ltr' style='font-weight:600;font-size:11px;text-align:right;margin-top:3px;color:inherit'>" & Substitute(Substitute(Substitute(Coalesce(card.TimeLabel, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div>") &
+                               If(IsBlank(card.Details),"","<div style='font-size:10px;line-height:1.35;margin-top:3px;color:inherit'>" & Substitute(Substitute(Substitute(Coalesce(card.Details, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div>") &
+                               If(card.Outside,"<div style='font-weight:700;color:#ae2842;margin-top:4px'>לא תואם למשמרת</div>","") & "</div>") &
                              "</td>") &
                            "<td style='width:6.25%;border:1px solid #dce3df;vertical-align:top;padding:5px;overflow-wrap:anywhere;word-break:break-word;'><div dir='ltr' style='text-align:center;font-weight:700'>" &
                              If(total=0,"—",Text(RoundDown(total/60,0),"0","en-US") & ":" & Text(Mod(total,60),"00","en-US")) & "</div></td></tr>"
