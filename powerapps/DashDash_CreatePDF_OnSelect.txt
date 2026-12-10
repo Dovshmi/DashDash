@@ -1,0 +1,16 @@
+If(IsEmpty(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))),
+    Notify("אין תוצאות בסינון",NotificationType.Warning),
+    With({header:ddReportHeader.HtmlText},
+        With({reportHtml: "<!doctype html><html lang='he' dir='rtl'><head><meta charset='utf-8'><title>סידור עבודה</title><style>@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;margin:0;color:#17251f}table{width:100%;border-collapse:collapse;table-layout:fixed}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}td{overflow-wrap:anywhere} @media screen{body{max-width:1350px;margin:24px auto;padding:12px}} </style></head><body>" & Substitute(header, "</thead></table>", "</thead><tbody>") & Concat(SortByColumns(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)), "RowNo", SortOrder.Ascending), HtmlRow) & "</tbody></table><p style='font-size:10px;color:#64748b'>שעות ברוטו לפי טווחי השעות באקסל; ללא ניכוי הפסקות. סימון חריגה מבוסס על פעילות עם טווח שעות יחיד מול משמרת בעלת טווח יחיד. יש לאמת מול המקור.</p></body></html>", filename:"DashDash-" & Text(Now(),"yyyymmdd-hhmmss","en-US") & "-" & Left(Text(GUID()),8)},
+            IfError(
+                With({result:DashDashCreatePDF.Run(filename,reportHtml)},
+                    If(IsBlank(result.fileurl),
+                        Notify("לא התקבל קישור לקובץ. בדוק את ה-Flow.",NotificationType.Error),
+                        Launch(result.fileurl)
+                    )
+                ),
+                Notify("יצירת PDF נכשלה. ניתן להשתמש בייצוא המלא המקומי.",NotificationType.Error)
+            )
+        )
+    )
+)
