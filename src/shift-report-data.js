@@ -114,7 +114,7 @@ export function buildShiftReport({ sheet, mapping, mail, mailWeek, manager = '',
   )).slice().sort((a, b) => a.day - b.day || eventOrder(a, b));
   return {
     rows, groups, days: DAY_NAMES.filter((name) => !day || name === day),
-    allEvents, rawEventCount: mail?.events?.length || 0,
+    allEvents, notices: mail?.notices || [], rawEventCount: mail?.events?.length || 0,
     mismatchCount: rows.reduce((sum, row) => sum + row.mismatches, 0),
     assignmentCount: rows.reduce((sum, row) => sum + row.activityCount, 0),
     totalEmployees: original.length,
