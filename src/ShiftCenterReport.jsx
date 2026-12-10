@@ -37,6 +37,7 @@ function ReportContent({ model, week, source }) {
     </header>
     {model.warning && <p className="shift-report-warning">⚠ {model.warning}{!model.matched ? ' פרטי הפעילות מוצגים לעיון, ויש לאמת את השבוע והשיוכים.' : ''}</p>}
     {model.mismatchCount > 0 && <p className="shift-report-warning">⚠ זוהו {model.mismatchCount} שיבוצים שבהם שעות פעילות משויכת אינן תואמות לשעות המשמרת. בדקו מול המקור.</p>}
+    {model.notices.length > 0 && <section className="shift-report-notices"><h3>הודעות ודגשים חשובים</h3>{model.notices.map((notice, index) => <p key={index}>{notice}</p>)}</section>}
     {!model.rows.length && <p className="shift-report-empty">לא נמצאו עובדים התואמים לסינון. אפשר לנקות את המסננים.</p>}
     {model.groups.map((group) => <section className="shift-report-group" key={group.manager}>
       <div className="shift-report-team-title">
