@@ -3,21 +3,73 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>DashDash · ייצוא PDF מקומי</title>
+<title>DashDash · ייצוא PDF ותמונות מקומי</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f7f4;color:#18332a;font:15px Arial,sans-serif}header{background:#182a23;color:white;padding:24px 32px;border-bottom:4px solid #16a66b}header h1{font-size:25px;margin:0 0 6px}header p{margin:0;color:#d0e4d9}main{max-width:1060px;margin:28px auto;padding:0 20px}.card{background:white;border:1px solid #dbe5df;border-radius:14px;padding:24px;margin-bottom:16px;box-shadow:0 5px 18px #18332a0a}h2{font-size:18px;margin:0 0 10px}textarea{direction:ltr;display:block;width:100%;min-height:150px;resize:vertical;font:13px Consolas,monospace;border:1px solid #cddbd3;border-radius:9px;padding:12px;background:#fbfdfc}button{font:inherit;font-weight:bold;padding:12px 22px;border-radius:8px;border:0;color:white;background:#0c7d56;cursor:pointer}button.secondary{color:#18332a;background:#e8f1ec}button:disabled{opacity:.45;cursor:default}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}#status{min-height:24px;color:#4d665b}iframe{display:block;width:100%;height:68vh;border:1px solid #dbe5df;border-radius:10px;background:white}.muted{color:#60736a;font-size:13px;line-height:1.5}.steps{line-height:1.7}
 </style></head>
-<body><header><h1>DashDash · דוח משמרות</h1><p>ייצוא מקומי ל־PDF · ללא שרת וללא העלאת נתונים</p></header>
-<main><section class="card"><h2>הדבקת הדוח</h2><div class="steps">ב־Power Apps פתח את הדוח המפורט, לחץ על ״העתק דוח ל-PDF״, והדבק כאן (Ctrl+V).</div><textarea id="source" aria-label="קוד HTML מהדוח" placeholder="הדבק כאן את הדוח שהועתק מהאפליקציה"></textarea><div class="actions"><button id="preview">הצג דוח</button><button id="print" disabled>הדפס / שמור PDF</button><button class="secondary" id="clear">נקה</button></div><div id="status" role="status"></div><p class="muted">בחר Save as PDF / Microsoft Print to PDF, דף A4 לרוחב, ללא כותרות דפדפן. במקרה הצורך הפעל Background graphics. הקובץ עובד מקומית בדפדפן, ללא רשת.</p></section><section class="card" id="view" hidden><h2>תצוגה לפני שמירה</h2><iframe id="frame" title="דוח משמרות" sandbox="allow-same-origin allow-modals"></iframe></section></main>
+<body><header><h1>DashDash · דוח משמרות</h1><p>ייצוא מקומי ל־PDF או PNG · ללא שרת וללא העלאת נתונים</p></header>
+<main><section class="card"><h2>הדבקת הדוח</h2><div class="steps">ב־Power Apps פתח את הדוח המפורט, לחץ על ״הדפס / ייצוא״, והדבק כאן (Ctrl+V).</div><textarea id="source" aria-label="קוד HTML מהדוח" placeholder="הדבק כאן את הדוח שהועתק מהאפליקציה"></textarea><div class="actions"><button id="preview">הצג דוח</button><button id="print" disabled>הדפס / שמור PDF</button><button id="png" disabled>צור תמונות PNG</button><button class="secondary" id="clear">נקה</button></div><div id="status" role="status"></div><div id="images" class="actions" aria-label="תמונות להורדה"></div><p class="muted">בחר Save as PDF / Microsoft Print to PDF, דף A4 לרוחב, ללא כותרות דפדפן. במקרה הצורך הפעל Background graphics. הקובץ עובד מקומית בדפדפן, ללא רשת.</p></section><section class="card" id="view" hidden><h2>תצוגה לפני שמירה</h2><iframe id="frame" title="דוח משמרות" sandbox="allow-same-origin allow-modals"></iframe></section></main>
 <script>
 const source=document.getElementById('source'), status=document.getElementById('status'), frame=document.getElementById('frame'), view=document.getElementById('view'), printBtn=document.getElementById('print');
-let current=null;
+let current=null, reportDoc=null; const pngBtn=document.getElementById("png"), images=document.getElementById("images"); let pngUrls=[];
 const allowed=new Set(['DIV','SPAN','B','STRONG','P','TABLE','COLGROUP','COL','THEAD','TBODY','TR','TH','TD','BR']);
 const permitted=new Set(['style','dir','lang','colspan','rowspan']);
 const printCss="@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;margin:0;color:#17251f}table{width:100%;border-collapse:collapse;table-layout:fixed}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}td{overflow-wrap:anywhere} @media screen{body{padding:12px}}";
 function clean(node,doc){if(node.nodeType===3)return doc.createTextNode(node.textContent);if(node.nodeType!==1||!allowed.has(node.tagName))return null;const out=doc.createElement(node.tagName.toLowerCase());for(const a of node.attributes){if(!permitted.has(a.name))continue;if(a.name==='style'&&/url\s*\(|@import|expression\s*\(|behavior\s*:|\\/i.test(a.value))continue;out.setAttribute(a.name,a.value);}for(const ch of node.childNodes){const c=clean(ch,doc);if(c)out.append(c);}return out;}
-function reset(){printBtn.disabled=true;view.hidden=true;frame.removeAttribute('src');if(current)URL.revokeObjectURL(current);current=null;}
-document.getElementById('preview').addEventListener('click',()=>{reset();try{const input=source.value.trim();if(!input||input.length>12000000)throw Error('יש להדביק דוח HTML תקין (עד 12MB).');const parsed=new DOMParser().parseFromString(input,'text/html');if(!parsed.querySelector('table')||!parsed.querySelector('tbody tr'))throw Error('לא זוהתה טבלת משמרות. יש להעתיק מהכפתור הייעודי באפליקציה.');const doc=document.implementation.createHTMLDocument('סידור עבודה');doc.documentElement.lang='he';doc.documentElement.dir='rtl';const meta=doc.createElement('meta');meta.setAttribute('charset','utf-8');doc.head.prepend(meta);const csp=doc.createElement('meta');csp.httpEquiv='Content-Security-Policy';csp.content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'";doc.head.append(csp);const style=doc.createElement('style');style.textContent=printCss;doc.head.append(style);for(const ch of parsed.body.childNodes){const n=clean(ch,doc);if(n)doc.body.append(n);}const output='<!doctype html>'+doc.documentElement.outerHTML;current=URL.createObjectURL(new Blob([output],{type:'text/html;charset=utf-8'}));frame.onload=()=>{printBtn.disabled=false;status.textContent='הדוח מוכן להדפסה. עובדים: '+doc.querySelectorAll('tbody tr').length;};view.hidden=false;frame.src=current;}catch(e){status.textContent=e.message;}});
+function reset(){pngUrls.forEach(u=>URL.revokeObjectURL(u));pngUrls=[];images.replaceChildren();reportDoc=null;pngBtn.disabled=true;printBtn.disabled=true;view.hidden=true;frame.removeAttribute('src');if(current)URL.revokeObjectURL(current);current=null;}
+document.getElementById('preview').addEventListener('click',()=>{reset();try{const input=source.value.trim();if(!input||input.length>12000000)throw Error('יש להדביק דוח HTML תקין (עד 12MB).');const parsed=new DOMParser().parseFromString(input,'text/html');if(!parsed.querySelector('table')||!parsed.querySelector('tbody tr'))throw Error('לא זוהתה טבלת משמרות. יש להעתיק מהכפתור הייעודי באפליקציה.');const doc=document.implementation.createHTMLDocument('סידור עבודה');doc.documentElement.lang='he';doc.documentElement.dir='rtl';const meta=doc.createElement('meta');meta.setAttribute('charset','utf-8');doc.head.prepend(meta);const csp=doc.createElement('meta');csp.httpEquiv='Content-Security-Policy';csp.content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'";doc.head.append(csp);const style=doc.createElement('style');style.textContent=printCss;doc.head.append(style);for(const ch of parsed.body.childNodes){const n=clean(ch,doc);if(n)doc.body.append(n);}const output='<!doctype html>'+doc.documentElement.outerHTML;current=URL.createObjectURL(new Blob([output],{type:'text/html;charset=utf-8'}));reportDoc=doc;frame.onload=()=>{printBtn.disabled=false;pngBtn.disabled=false;status.textContent='הדוח מוכן להדפסה. עובדים: '+doc.querySelectorAll('tbody tr').length;};view.hidden=false;frame.src=current;}catch(e){status.textContent=e.message;}});
 printBtn.addEventListener('click',()=>{if(!current)return;try{frame.contentWindow.focus();frame.contentWindow.print();}catch(e){const a=document.createElement('a');a.href=current;a.download='DashDash-Shift-Report.html';a.click();status.textContent='הדפסת המסגרת חסומה. פתח את קובץ ה-HTML שהורד והקש Ctrl+P.';}});
+
+function makePngPages(doc){
+  const W=1800, M=40, bodyW=W-2*M, colWidths=[.15,.1125,.1125,.1125,.1125,.1125,.1125,.1125,.0625].map(f=>f*bodyW);
+  const probe=document.createElement('canvas').getContext('2d'), font=(size,bold=false)=>(bold?'700 ':'400 ')+size+'px Arial,sans-serif';
+  function wrap(str,width,size,bold=false){probe.font=font(size,bold);const result=[];for(const paragraph of String(str||'').split(/\n/)){let line='';for(const word of paragraph.split(/\s+/).filter(Boolean)){if(line&&probe.measureText(line+' '+word).width>width){result.push(line);line='';}if(probe.measureText(word).width<=width){line+=(line?' ':'')+word;continue;}for(const ch of word){if(line&&probe.measureText(line+ch).width>width){result.push(line);line='';}line+=ch;}}result.push(line);}return result;}
+  function item(text,size,bold,direction,kind,width){const lines=wrap(text,width-20,size,bold);return {lines,size,bold,direction,kind,height:lines.length*Math.ceil(size*1.45)+12};}
+  const table=doc.querySelector('table'), title=doc.body.firstElementChild, titleText=title?.firstElementChild?.textContent||'סידור עבודה', meta=title?.children[1]?.textContent||'';
+  const heads=Array.from(table.querySelectorAll('thead th')).map(el=>[el.firstChild?.textContent?.trim()||el.textContent.trim(),el.querySelector('div')?.textContent||'']);
+  if(heads.length!==9)throw Error('מבנה הדוח אינו כולל תשע עמודות.');
+  const rows=Array.from(table.querySelectorAll('tbody tr')).map((tr,ri)=>{
+    const cells=Array.from(tr.cells).map((td,i)=>{
+      const width=colWidths[i]-12, blocks=[];
+      for(const el of td.children){
+        const text=el.textContent.trim();if(!text)continue;
+        if(i===0){blocks.push(item(text,el.tagName==='B'?22:17,el.tagName==='B','rtl','name',width));continue;}
+        if(i===8){blocks.push(item(text,21,true,'ltr','hours',width));continue;}
+        if(el.style.background && el.tagName==='DIV'){
+          const isWarning=el.textContent.includes('לא תואם למשמרת');
+          const inner=Array.from(el.childNodes).map(n=>n.textContent).join('\n').trim();
+          blocks.push(item(inner,17,false,'rtl',isWarning?'warning':'activity',width));continue;
+        }
+        if(el.tagName==='SPAN'){blocks.push(item(text,19,false,'rtl','off',width));continue;}
+        blocks.push(item(text,21,true,/[א-ת]/.test(text)?'rtl':'ltr','shift',width));
+      }
+      if(!blocks.length&&td.textContent.trim())blocks.push(item(td.textContent.trim(),19,false,'rtl','name',width));
+      return blocks;
+    });
+    if(cells.length!==9)throw Error('שורה '+(ri+1)+' אינה כוללת תשעה תאים.');
+    return {cells,height:Math.max(70,...cells.map(b=>b.reduce((n,x)=>n+x.height+5,10)))};
+  });
+  const headerH=155+Math.max(0,wrap(meta,bodyW-10,19).length-1)*28, targetH=1260;
+  const groups=[];let group=[],height=headerH+M+30;
+  for(const row of rows){if(group.length&&height+row.height>targetH){groups.push(group);group=[];height=headerH+M+30;}group.push(row);height+=row.height;}
+  if(group.length)groups.push(group);
+  function draw(group,index,total){const H=headerH+group.reduce((n,r)=>n+r.height,0)+M+30;if(H>15000)throw Error('שורה ארוכה מדי ליצירת PNG; יש להשתמש ב-PDF.');
+    const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+    const text=(s,x,y,size,bold,color,dir,align)=>{ctx.font=font(size,bold);ctx.fillStyle=color;ctx.direction=dir;ctx.textAlign=align;ctx.textBaseline='top';ctx.fillText(s,x,y);};
+    const rect=(x,y,w,h,fill,border,r=7)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(border){ctx.strokeStyle=border;ctx.lineWidth=1;ctx.stroke();}};
+    text(titleText,W-M,24,34,true,'#182a23','rtl','right');wrap(meta,bodyW-10,19).forEach((line,i)=>text(line,W-M,66+i*28,19,false,'#64748b','rtl','right'));
+    const barY=96+Math.max(0,wrap(meta,bodyW-10,19).length-1)*28;rect(M,barY,bodyW,6,'#12a66b',null,3);
+    let x=W-M,y=barY+17;heads.forEach(([a,b],i)=>{const w=colWidths[i];x-=w;ctx.fillStyle='#12181c';ctx.fillRect(x,y,w,headerH-y);ctx.strokeStyle='#35423e';ctx.strokeRect(x,y,w,headerH-y);text(a,x+w/2,y+7,19,true,'#ffffff','rtl','center');if(b)text(b,x+w/2,y+31,15,false,'#e2e8f0','ltr','center');});y=headerH;
+    for(const row of group){let x=W-M;row.cells.forEach((blocks,i)=>{const w=colWidths[i];x-=w;ctx.strokeStyle='#dce3df';ctx.lineWidth=1;ctx.strokeRect(x,y,w,row.height);let yy=y+6;for(const b of blocks){const innerX=x+5, innerW=w-10;
+      if(b.kind==='activity'||b.kind==='warning'||b.kind==='off')rect(innerX,yy,innerW,b.height,b.kind==='warning'?'#fff0f1':b.kind==='off'?'#edf0f2':'#eaf5ef',b.kind==='warning'?'#d98593':null);
+      const centered=['shift','off','hours'].includes(b.kind), color=b.kind==='warning'?'#872a3a':b.kind==='activity'?'#244c3c':b.kind==='off'?'#64748b':'#17251f';
+      b.lines.forEach((line,j)=>text(line,centered?x+w/2:x+w-13,yy+6+j*Math.ceil(b.size*1.45),b.size,b.bold,color,b.direction,centered?'center':'right'));yy+=b.height+5;
+    }});y+=row.height;}
+    text('עמוד '+(index+1)+' / '+total+' · שעות ברוטו · חריגות אפשריות בלבד',W-M,y+15,16,false,'#64748b','rtl','right');return canvas;
+  }
+  return groups.map((g,i)=>draw(g,i,groups.length));
+}
+pngBtn.addEventListener('click',async()=>{if(!reportDoc)return;pngBtn.disabled=true;pngUrls.forEach(u=>URL.revokeObjectURL(u));pngUrls=[];images.replaceChildren();try{const pages=makePngPages(reportDoc);for(let i=0;i<pages.length;i++){const blob=await new Promise((resolve,reject)=>pages[i].toBlob(b=>b?resolve(b):reject(Error('יצירת התמונה נכשלה')),'image/png'));const url=URL.createObjectURL(blob);pngUrls.push(url);const a=document.createElement('a');a.href=url;a.download='DashDash-Shifts-'+String(i+1).padStart(2,'0')+'.png';a.textContent='הורד תמונה '+(i+1)+' / '+pages.length;a.style.cssText='display:inline-block;border:1px solid #cddbd3;border-radius:8px;padding:10px 14px;color:#0c7d56;text-decoration:none;font-weight:bold;background:white';images.append(a);pages[i].width=1;pages[i].height=1;}status.textContent='נוצרו '+pages.length+' תמונות PNG של הטבלה המסוננת. לחץ על הקישורים לשמירה.';}catch(e){status.textContent=e.message;}finally{pngBtn.disabled=!reportDoc;}});
+
 document.getElementById('clear').addEventListener('click',()=>{reset();source.value='';status.textContent='';source.focus();});source.addEventListener('input',()=>{if(current){reset();status.textContent='התוכן השתנה; לחץ על הצג דוח.';}});
 </script></body></html>
