@@ -216,7 +216,7 @@
                       Notify("יש להדביק טווח מאקסל", NotificationType.Warning),
                       ClearCollect(ddRawRows,
                           ForAll(Sequence(CountRows(lines)) As rr,
-                              {SourceRow: rr.Value, Cells: Split(Substitute(Substitute(Index(lines, rr.Value).Value, Char(8206), ""), Char(8207), ""), Char(9))}
+                              {SourceRow: rr.Value, Cells: Split(Substitute(Substitute(Index(lines, rr.Value).Value, UniChar(8206), ""), UniChar(8207), ""), Char(9))}
                           )
                       );
                       With({width: Max(ddRawRows, CountRows(Cells)), manual: Split(Substitute(ddMapInput.Text, " ", ""), ",")},
