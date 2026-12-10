@@ -1,0 +1,1829 @@
+- DashDashShiftCenter:
+    Control: GroupContainer@1.3.0
+    Variant: ManualLayout
+    Properties:
+      X: |-
+        =0
+      Y: |-
+        =0
+      Width: |-
+        =Parent.Width
+      Height: |-
+        =Parent.Height
+      Fill: |-
+        =RGBA(245,249,247,1)
+    Children:
+      - ddTitle:
+          Control: Label@2.5.1
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Text: |-
+              ="מרכז משמרות  |  DashDash"
+            X: |-
+              =20
+            Y: |-
+              =12
+            Width: |-
+              =Parent.Width - 40
+            Height: |-
+              =35
+            Color: |-
+              =RGBA(24,42,35,1)
+            Size: |-
+              =24
+            Align: |-
+              =Align.Right
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddSubtitle:
+          Control: Label@2.5.1
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Text: |-
+              ="שלב 1: הדבק אקסל. שלב 2: הדבק מייל. לאחר השיוך תיפתח הטבלה."
+            X: |-
+              =Parent.Width / 2 + 6
+            Y: |-
+              =48
+            Width: |-
+              =Parent.Width / 2 - 26
+            Height: |-
+              =25
+            Color: |-
+              =RGBA(93,112,131,1)
+            Size: |-
+              =11
+            Align: |-
+              =Align.Right
+      - ddMapInput:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Default: |-
+              =""
+            HintText: |-
+              ="מיפוי ידני (אופציונלי): עובד, א, ב, ג, ד, ה, ו, שבת"
+            Tooltip: |-
+              ="מספרי עמודות מהטווח שהועתק, למשל 3,4,5,6,7,8,9,10. 0 ליום חסר. השאר ריק לזיהוי אוטומטי."
+            X: |-
+              =20
+            Y: |-
+              =47
+            Width: |-
+              =Parent.Width / 2 - 26
+            Height: |-
+              =27
+            Align: |-
+              =Align.Right
+            Size: |-
+              =10
+            Mode: |-
+              =TextMode.SingleLine
+            BorderColor: |-
+              =RGBA(213,225,219,1)
+            BorderThickness: |-
+              =1
+      - ddExcelLabel:
+          Control: Label@2.5.1
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Text: |-
+              ="1. טבלת משמרות (Excel)"
+            X: |-
+              =Parent.Width / 2 + 6
+            Y: |-
+              =78
+            Width: |-
+              =Parent.Width / 2 - 26
+            Height: |-
+              =24
+            Color: |-
+              =RGBA(30,47,65,1)
+            Size: |-
+              =12
+            Align: |-
+              =Align.Right
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddNotesLabel:
+          Control: Label@2.5.1
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Text: |-
+              ="2. תוכן מייל שבועי (Outlook) — הדבק הכל"
+            X: |-
+              =20
+            Y: |-
+              =78
+            Width: |-
+              =Parent.Width / 2 - 26
+            Height: |-
+              =24
+            Color: |-
+              =RGBA(30,47,65,1)
+            Size: |-
+              =12
+            Align: |-
+              =Align.Right
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddExcel:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Default: |-
+              =""
+            HintText: |-
+              ="Ctrl+V — כל הטבלה, כולל כותרות ועמודות נוספות"
+            X: |-
+              =Parent.Width / 2 + 6
+            Y: |-
+              =104
+            Width: |-
+              =Parent.Width / 2 - 26
+            Height: |-
+              =96
+            Mode: |-
+              =TextMode.MultiLine
+            Align: |-
+              =Align.Right
+            Size: |-
+              =11
+            Color: |-
+              =RGBA(30,47,65,1)
+            Fill: |-
+              =Color.White
+            BorderColor: |-
+              =RGBA(213,225,219,1)
+            BorderThickness: |-
+              =1
+            RadiusTopLeft: |-
+              =5
+            RadiusTopRight: |-
+              =5
+            RadiusBottomLeft: |-
+              =5
+            RadiusBottomRight: |-
+              =5
+      - ddNotes:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Default: |-
+              =""
+            HintText: |-
+              ="Ctrl+V — תוכן המייל כולו, כולל הטבלאות"
+            X: |-
+              =20
+            Y: |-
+              =104
+            Width: |-
+              =Parent.Width / 2 - 26
+            Height: |-
+              =96
+            Mode: |-
+              =TextMode.MultiLine
+            Align: |-
+              =Align.Right
+            Size: |-
+              =11
+            Color: |-
+              =RGBA(30,47,65,1)
+            Fill: |-
+              =Color.White
+            BorderColor: |-
+              =RGBA(213,225,219,1)
+            BorderThickness: |-
+              =1
+            RadiusTopLeft: |-
+              =5
+            RadiusTopRight: |-
+              =5
+            RadiusBottomLeft: |-
+              =5
+            RadiusBottomRight: |-
+              =5
+      - ddGenerate:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Text: |-
+              ="צור טבלה"
+            X: |-
+              =Parent.Width - 166
+            Y: |-
+              =208
+            Width: |-
+              =146
+            Height: |-
+              =36
+            OnSelect: |-
+              =With(
+                  {lines: Filter(Split(Substitute(Substitute(ddExcel.Text, Char(13) & Char(10), Char(10)), Char(13), Char(10)), Char(10)), !IsBlank(TrimEnds(Value)))},
+                  If(IsEmpty(lines),
+                      Notify("יש להדביק טווח מאקסל", NotificationType.Warning),
+                      ClearCollect(ddRawRows,
+                          ForAll(Sequence(CountRows(lines)) As rr,
+                              {SourceRow: rr.Value, Cells: Split(Substitute(Substitute(Index(lines, rr.Value).Value, UniChar(8206), ""), UniChar(8207), ""), Char(9))}
+                          )
+                      );
+                      With({width: Max(ddRawRows, CountRows(Cells)), manual: Split(Substitute(ddMapInput.Text, " ", ""), ",")},
+                          If(width < 2,
+                              Notify("לא נמצאו טאבים בין התאים. יש להעתיק תאים ישירות מאקסל, לא טקסט רגיל או צילום.", NotificationType.Error),
+                              ClearCollect(ddHeaderCandidates,
+                                  ForAll(FirstN(ddRawRows, 15) As r,
+                                      With({tags: ForAll(Sequence(CountRows(r.Cells)) As p,
+                                          With({t: Lower(TrimEnds(Index(r.Cells, p.Value).Value))},
+                                              {Pos: p.Value,
+                                               IsEmployee: IsMatch(t, "(שם|עובד|עובד/ת|עובדים|שם עובד|שם העובד|שם העובד/ת|שם העובדת|שם מלא|שם נציג|שם הנציג|נציג|נציג/ה|נציגים|שם פרטי ומשפחה|שם ושם משפחה|שם משפחה ופרטי|employee|employee name|full name|name|agent|agent name)", MatchOptions.IgnoreCase),
+                                               DayNo: Switch(true,
+                                  IsMatch(t, "((יום[ ]*)?(ראשון|א[׳']?)|sun(day)?)([ ,.:/()-]+.*)?", MatchOptions.IgnoreCase), 1,
+                                  IsMatch(t, "((יום[ ]*)?(שני|ב[׳']?)|mon(day)?)([ ,.:/()-]+.*)?", MatchOptions.IgnoreCase), 2,
+                                  IsMatch(t, "((יום[ ]*)?(שלישי|ג[׳']?)|tue(sday)?)([ ,.:/()-]+.*)?", MatchOptions.IgnoreCase), 3,
+                                  IsMatch(t, "((יום[ ]*)?(רביעי|ד[׳']?)|wed(nesday)?)([ ,.:/()-]+.*)?", MatchOptions.IgnoreCase), 4,
+                                  IsMatch(t, "((יום[ ]*)?(חמישי|ה[׳']?)|thu(rsday)?)([ ,.:/()-]+.*)?", MatchOptions.IgnoreCase), 5,
+                                  IsMatch(t, "((יום[ ]*)?(שישי|ו[׳']?)|fri(day)?)([ ,.:/()-]+.*)?", MatchOptions.IgnoreCase), 6,
+                                  IsMatch(t, "((יום[ ]*)?(שבת|ש[׳']?)|sat(urday)?)([ ,.:/()-]+.*)?", MatchOptions.IgnoreCase), 7,
+                                  IsMatch(t, "[0-9]{1,2}[./-][0-9]{1,2}[./-][0-9]{2,4}"), IfError(Weekday(DateValue(Substitute(Substitute(t, ".", "/"), "-", "/"), "he-IL"), StartOfWeek.Sunday), 0),
+                                  0)}
+                                          )
+                                      )},
+                                      {HeaderRow: r.SourceRow, NamePos: Coalesce(LookUp(tags, IsEmployee, Pos), 0),
+                                       DayCount: CountRows(Distinct(Filter(tags, DayNo > 0), DayNo)),
+                                       P1: Coalesce(LookUp(tags, DayNo = 1, Pos), 0), P2: Coalesce(LookUp(tags, DayNo = 2, Pos), 0), P3: Coalesce(LookUp(tags, DayNo = 3, Pos), 0), P4: Coalesce(LookUp(tags, DayNo = 4, Pos), 0), P5: Coalesce(LookUp(tags, DayNo = 5, Pos), 0), P6: Coalesce(LookUp(tags, DayNo = 6, Pos), 0), P7: Coalesce(LookUp(tags, DayNo = 7, Pos), 0)}
+                                      )
+                                  )
+                              );
+                              ClearCollect(ddActiveMap, Filter(Table({HeaderRow: 0, NamePos: 0, P1: 0, P2: 0, P3: 0, P4: 0, P5: 0, P6: 0, P7: 0, ModeName: ""}), false));
+                              If(!IsBlank(TrimEnds(ddMapInput.Text)),
+                                  If(CountRows(manual) <> 8 || CountIf(manual, !IsMatch(Value, "[0-9]+")) > 0,
+                                      Notify("מיפוי ידני: 8 מספרים מופרדים בפסיקים (עובד, ראשון עד שבת). 0 ליום חסר.", NotificationType.Error),
+                                      If(CountIf(manual As item, IfError(Value(item.Value) > width, true)) > 0 || Value(First(manual).Value) < 1 || CountRows(Distinct(Filter(manual As item, Value(item.Value) > 0), Value)) <> CountIf(manual As item, Value(item.Value) > 0) || CountIf(manual As item, Value(item.Value) > 0) < 2,
+                                          Notify("יש לבחור עמודות קיימות וייחודיות; 0 מותר רק ליום חסר.", NotificationType.Error),
+                                          Collect(ddActiveMap, {HeaderRow: 0, NamePos: Value(First(manual).Value), P1: Value(Index(manual, 2).Value), P2: Value(Index(manual, 3).Value), P3: Value(Index(manual, 4).Value), P4: Value(Index(manual, 5).Value), P5: Value(Index(manual, 6).Value), P6: Value(Index(manual, 7).Value), P7: Value(Index(manual, 8).Value), ModeName: "ידני"})
+                                      )
+                                  ),
+                                  With({header: First(SortByColumns(Filter(ddHeaderCandidates, NamePos > 0 && DayCount >= 5), "DayCount", SortOrder.Descending, "HeaderRow", SortOrder.Ascending))},
+                                      If(!IsBlank(header.NamePos),
+                                          Collect(ddActiveMap, {HeaderRow: header.HeaderRow, NamePos: header.NamePos, P1: header.P1, P2: header.P2, P3: header.P3, P4: header.P4, P5: header.P5, P6: header.P6, P7: header.P7, ModeName: "כותרות"}),
+                                          If(width >= 8,
+                                              ClearCollect(ddColumnStats,
+                                                  ForAll(Sequence(width) As p,
+                                                      With({samples: ForAll(ddRawRows As rr, {T: Coalesce(IfError(TrimEnds(Index(rr.Cells, p.Value).Value), ""), "")})},
+                                                          {Pos: p.Value,
+                                                           ShiftHits: CountIf(samples As a, (IsMatch(a.T, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(a.T, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase))),
+                                                           OtherHits: CountIf(samples As a, !IsBlank(a.T) && !(IsMatch(a.T, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(a.T, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase))),
+                                                           NameHits: CountIf(samples As a, IsMatch(a.T, "[א-ת]+([ -]+[א-ת]+)+") && !(IsMatch(a.T, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(a.T, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)))}
+                                                      )
+                                                  )
+                                              );
+                                              ClearCollect(ddWindows,
+                                                  Ungroup(ForAll(Sequence(width - 6) As w,
+                                                      With({block: Filter(ddColumnStats As c, c.Pos >= w.Value && c.Pos <= w.Value + 6)},
+                                                          {Candidates: ForAll(Filter(ddColumnStats As c, c.Pos = w.Value - 1 || c.Pos = w.Value + 7) As nm,
+                                                              {StartCol: w.Value, NamePos: nm.Pos,
+                                                               DayHits: CountIf(block, ShiftHits > 0),
+                                                               Score: Sum(block, ShiftHits) * 4 - Sum(block, OtherHits) * 3 + nm.NameHits * 2 - nm.ShiftHits * 5,
+                                                               NameHits: nm.NameHits, NameOther: nm.OtherHits, NameShift: nm.ShiftHits}
+                                                          )}
+                                                      )
+                                                  ), Candidates)
+                                              );
+                                              With({ranked: SortByColumns(Filter(ddWindows, DayHits >= 4 && NameHits >= 1 && NameHits * 2 >= NameOther && NameShift = 0), "Score", SortOrder.Descending)},
+                                                  If(!IsEmpty(ranked),
+                                                      With({best: First(ranked)},
+                                                          If(CountIf(ranked, Score = best.Score) = 1 && best.Score > 0,
+                                                              Collect(ddActiveMap, {HeaderRow: 0, NamePos: best.NamePos, P1: best.StartCol + 0, P2: best.StartCol + 1, P3: best.StartCol + 2, P4: best.StartCol + 3, P5: best.StartCol + 4, P6: best.StartCol + 5, P7: best.StartCol + 6, ModeName: "הערכה לפי תוכן"})
+                                                          )
+                                                      )
+                                                  )
+                                              )
+                                          )
+                                      )
+                                  )
+                              );
+                              If(IsEmpty(ddActiveMap),
+                                  Notify("לא זוהה מבנה חד-משמעי. העתק גם כותרות ימים ושם עובד, או הזן מיפוי עמודות ידני.", NotificationType.Warning),
+                                  With({m: First(ddActiveMap)},
+                                      ClearCollect(ddMappedRows,
+                                          ForAll(Filter(ddRawRows, SourceRow > m.HeaderRow) As rr,
+                                              {RowNo: rr.SourceRow + 1, Employee: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.NamePos).Value), ""), ""),
+                                    D1: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.P1).Value), ""), ""),
+                                    D2: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.P2).Value), ""), ""),
+                                    D3: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.P3).Value), ""), ""),
+                                    D4: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.P4).Value), ""), ""),
+                                    D5: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.P5).Value), ""), ""),
+                                    D6: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.P6).Value), ""), ""),
+                                    D7: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.P7).Value), ""), "")}
+                                          )
+                                      );
+                                      RemoveIf(ddMappedRows As s, IsBlank(s.Employee) || IsMatch(s.Employee, "(שם|עובד|עובד/ת|עובדים|שם עובד|שם העובד|שם העובד/ת|שם העובדת|שם מלא|שם נציג|שם הנציג|נציג|נציג/ה|נציגים|שם פרטי ומשפחה|שם ושם משפחה|שם משפחה ופרטי|employee|employee name|full name|name|agent|agent name)", MatchOptions.IgnoreCase) || IsMatch(s.Employee, "(סה.?כ|סך הכל|סיכום|total)", MatchOptions.IgnoreCase) ||
+                                          (m.HeaderRow = 0 && !((IsMatch(s.D1, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(s.D1, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)) || (IsMatch(s.D2, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(s.D2, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)) || (IsMatch(s.D3, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(s.D3, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)) || (IsMatch(s.D4, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(s.D4, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)) || (IsMatch(s.D5, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(s.D5, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)) || (IsMatch(s.D6, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(s.D6, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)) || (IsMatch(s.D7, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(s.D7, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)))));
+                                      If(IsEmpty(ddMappedRows),
+                                          Notify("לא נמצאו שורות עובדים במיפוי. יש לבדוק את מספרי העמודות.", NotificationType.Warning),
+                                          ClearCollect(ddRows, {RowNo: 1, Employee: "עובד", D1: "ראשון", D2: "שני", D3: "שלישי", D4: "רביעי", D5: "חמישי", D6: "שישי", D7: "שבת"});
+                                          Collect(ddRows, ddMappedRows);
+                                          ClearCollect(ddEvents, Filter(Table({EmployeeKey: "", DayKey: "", Note: ""}), false)); Clear(ddMailReview); UpdateContext({ddMailStatus: "", ddReviewOpen: false});
+                                          UpdateContext({ddName: "", ddDay: "", ddShift: "", ddMapStatus: m.ModeName & " | עובד " & m.NamePos & " | ימים " & m.P1 & "," & m.P2 & "," & m.P3 & "," & m.P4 & "," & m.P5 & "," & m.P6 & "," & m.P7});
+                                          Notify("נוצרה טבלה: " & CountRows(ddMappedRows) & " עובדים. " & If(m.ModeName = "הערכה לפי תוכן", "יש לוודא שהימים מתחילים בראשון.", "מיפוי: " & m.ModeName), If(m.ModeName = "הערכה לפי תוכן", NotificationType.Warning, NotificationType.Success))
+                                      )
+                                  )
+                              )
+                          )
+                      )
+                  )
+              )
+            Fill: |-
+              =RGBA(12,125,86,1)
+            Color: |-
+              =Color.White
+            BorderThickness: |-
+              =0
+            Size: |-
+              =12
+            RadiusTopLeft: |-
+              =5
+            RadiusTopRight: |-
+              =5
+            RadiusBottomLeft: |-
+              =5
+            RadiusBottomRight: |-
+              =5
+      - ddMerge:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Text: |-
+              ="שייך פעילויות"
+            X: |-
+              =Parent.Width / 2 - 166
+            Y: |-
+              =208
+            Width: |-
+              =146
+            Height: |-
+              =36
+            OnSelect: |-
+              =If(CountRows(ddRows) < 2,
+                  Notify("יש ליצור תחילה טבלת משמרות", NotificationType.Warning),
+                  If(IsBlank(TrimEnds(ddNotes.Text)),
+                      Notify("יש להדביק את תוכן המייל", NotificationType.Warning),
+                      ClearCollect(ddMailRaw,
+                          With({lines: Split(Substitute(Substitute(Substitute(Substitute(ddNotes.Text, Char(13) & Char(10), Char(10)), Char(13), Char(10)), UniChar(8206), ""), UniChar(8207), ""), Char(10))},
+                              ForAll(Sequence(CountRows(lines)) As n,
+                                  With({raw: Index(lines, n.Value).Value},
+                                      With({cells: Split(raw, Char(9))},
+                                          If(!IsBlank(TrimEnds(Substitute(raw, Char(9), ""))),
+                                              {LineNo: n.Value, Raw: raw, Cells: cells, N: CountRows(cells),
+                                               C1: Coalesce(IfError(TrimEnds(Index(cells, 1).Value), ""), ""), C2: Coalesce(IfError(TrimEnds(Index(cells, 2).Value), ""), ""), C3: Coalesce(IfError(TrimEnds(Index(cells, 3).Value), ""), ""), C4: Coalesce(IfError(TrimEnds(Index(cells, 4).Value), ""), ""), C5: Coalesce(IfError(TrimEnds(Index(cells, 5).Value), ""), "")}
+                                          )
+                                      )
+                                  )
+                              )
+                          )
+                      );
+                      ClearCollect(ddMailDates,
+                          ForAll(Filter(ddMailRaw As r, IsMatch(r.C1, "[0-9]{1,2}[-./][א-תa-zA-Z0-9]+([-./][0-9]{2,4})?") && IsMatch(r.C4, "[0-9]{1,2}:[0-9]{2}[ ]*[-–][ ]*[0-9]{1,2}:[0-9]{2}.*")) As r,
+                              With({d: Switch(true, IsMatch(r.C2, "((יום[ ]*)?(ראשון|א[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 1, IsMatch(r.C2, "((יום[ ]*)?(שני|ב[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 2, IsMatch(r.C2, "((יום[ ]*)?(שלישי|ג[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 3, IsMatch(r.C2, "((יום[ ]*)?(רביעי|ד[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 4, IsMatch(r.C2, "((יום[ ]*)?(חמישי|ה[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 5, IsMatch(r.C2, "((יום[ ]*)?(שישי|ו[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 6, IsMatch(r.C2, "((יום[ ]*)?(שבת|ש[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 7, 0)},
+                                  If(d > 0, {DateKey: Lower(r.C1), DayNo: d})
+                              )
+                          )
+                      );
+                      ClearCollect(ddMailMeta,
+                          ForAll(ddMailRaw As r,
+                              With({tags: ForAll(Sequence(r.N) As p,
+                                  With({t: Lower(Coalesce(IfError(TrimEnds(Index(r.Cells, p.Value).Value), ""), ""))},
+                                      With({d: Coalesce(LookUp(ddMailDates As dt, dt.DateKey = t, dt.DayNo), Switch(true, IsMatch(t, "((יום[ ]*)?(ראשון|א[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 1, IsMatch(t, "((יום[ ]*)?(שני|ב[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 2, IsMatch(t, "((יום[ ]*)?(שלישי|ג[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 3, IsMatch(t, "((יום[ ]*)?(רביעי|ד[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 4, IsMatch(t, "((יום[ ]*)?(חמישי|ה[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 5, IsMatch(t, "((יום[ ]*)?(שישי|ו[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 6, IsMatch(t, "((יום[ ]*)?(שבת|ש[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 7, 0))},
+                                          If(d > 0, {Pos: p.Value, DayNo: d})
+                                      )
+                                  )
+                              )},
+                                  With({daily: IsMatch(r.C1, "[0-9]{1,2}[-./][א-תa-zA-Z0-9]+([-./][0-9]{2,4})?") && Switch(true, IsMatch(r.C2, "((יום[ ]*)?(ראשון|א[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 1, IsMatch(r.C2, "((יום[ ]*)?(שני|ב[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 2, IsMatch(r.C2, "((יום[ ]*)?(שלישי|ג[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 3, IsMatch(r.C2, "((יום[ ]*)?(רביעי|ד[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 4, IsMatch(r.C2, "((יום[ ]*)?(חמישי|ה[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 5, IsMatch(r.C2, "((יום[ ]*)?(שישי|ו[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 6, IsMatch(r.C2, "((יום[ ]*)?(שבת|ש[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 7, 0) > 0 && IsMatch(r.C4, "[0-9]{1,2}:[0-9]{2}[ ]*[-–][ ]*[0-9]{1,2}:[0-9]{2}.*"),
+                                        weekend: If(IsMatch(r.Raw, "(שבת[ ]*(בוקר|ערב|לילה)|שבת[ ]*מוקד)", MatchOptions.Contains), 7, If(IsMatch(r.Raw, "שישי[ ]*(בוקר|ערב|לילה|מוקד)", MatchOptions.Contains), 6, 0)),
+                                        times: CountIf(r.Cells As cell, IsMatch(TrimEnds(cell.Value), "[0-9]{1,2}:[0-9]{2}[ ]*[-–][ ]*[0-9]{1,2}:[0-9]{2}")) >= 2},
+                                      {LineNo: r.LineNo, Raw: r.Raw, Cells: r.Cells, N: r.N, C1: r.C1, C2: r.C2, C3: r.C3, C4: r.C4, C5: r.C5,
+                                       Tags: tags, WeekendNo: weekend, IsTimes: times,
+                                       AnchorKind: If(daily, "daily", CountRows(Distinct(tags, DayNo)) >= 3, "matrix", weekend > 0 && r.N >= 3, "weekend", "")}
+                                  )
+                              )
+                          )
+                      );
+                      ClearCollect(ddMailCandidates,
+                          Ungroup(
+                              ForAll(ddMailMeta As r,
+                                  With({a: First(SortByColumns(Filter(ddMailMeta As q, q.LineNo <= r.LineNo && !IsBlank(q.AnchorKind)), "LineNo", SortOrder.Descending))},
+                                      {Items:
+                                          If(r.AnchorKind = "matrix" || r.AnchorKind = "weekend",
+                                              If(r.AnchorKind = "weekend", ForAll(Filter(Sequence(r.N) As p, IsMatch(Coalesce(IfError(Index(r.Cells, p.Value).Value, ""), ""), "\(00:00\)", MatchOptions.Contains)) As p,
+                                                      With({person: TrimEnds(Index(r.Cells, p.Value).Value)},
+                                                          {RowId: r.LineNo, DayNo: r.WeekendNo, PersonText: person, Note: "סוף שבוע | הערה מהמייל | " & person, Kind: "weekend"})), Filter(Table({RowId: 0, DayNo: 0, PersonText: "", Note: "", Kind: ""}), false)),
+                                              If(r.AnchorKind = "daily" || (a.AnchorKind = "daily" && IsBlank(r.C1) && IsBlank(r.C2) && IsBlank(r.C3) && IsMatch(r.C4, "[0-9]{1,2}:[0-9]{2}[ ]*[-–][ ]*[0-9]{1,2}:[0-9]{2}.*")),
+                                                  With({people: Trim(Concat(ForAll(Sequence(Max(0, r.N - 5)) As p, {T: Coalesce(IfError(TrimEnds(Index(r.Cells, p.Value + 5).Value), ""), "")}), T, " "))},
+                                                      Table({RowId: r.LineNo, DayNo: Switch(true, IsMatch(a.C2, "((יום[ ]*)?(ראשון|א[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 1, IsMatch(a.C2, "((יום[ ]*)?(שני|ב[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 2, IsMatch(a.C2, "((יום[ ]*)?(שלישי|ג[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 3, IsMatch(a.C2, "((יום[ ]*)?(רביעי|ד[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 4, IsMatch(a.C2, "((יום[ ]*)?(חמישי|ה[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 5, IsMatch(a.C2, "((יום[ ]*)?(שישי|ו[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 6, IsMatch(a.C2, "((יום[ ]*)?(שבת|ש[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 7, 0), PersonText: people,
+                                                             Note: "הדרכות ופעילויות | " & r.C4 & " | " & r.C5 & If(IsBlank(a.C3), "", " | " & a.C3),
+                                                             Kind: If(IsBlank(people), "general", "daily")})
+                                                  ),
+                                                  If(r.N = 3 && Switch(true, IsMatch(r.C2, "((יום[ ]*)?(ראשון|א[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 1, IsMatch(r.C2, "((יום[ ]*)?(שני|ב[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 2, IsMatch(r.C2, "((יום[ ]*)?(שלישי|ג[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 3, IsMatch(r.C2, "((יום[ ]*)?(רביעי|ד[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 4, IsMatch(r.C2, "((יום[ ]*)?(חמישי|ה[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 5, IsMatch(r.C2, "((יום[ ]*)?(שישי|ו[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 6, IsMatch(r.C2, "((יום[ ]*)?(שבת|ש[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 7, 0) > 0 && !IsBlank(r.C1) && !IsBlank(r.C3),
+                                                      Table({RowId: r.LineNo, DayNo: Switch(true, IsMatch(r.C2, "((יום[ ]*)?(ראשון|א[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 1, IsMatch(r.C2, "((יום[ ]*)?(שני|ב[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 2, IsMatch(r.C2, "((יום[ ]*)?(שלישי|ג[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 3, IsMatch(r.C2, "((יום[ ]*)?(רביעי|ד[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 4, IsMatch(r.C2, "((יום[ ]*)?(חמישי|ה[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 5, IsMatch(r.C2, "((יום[ ]*)?(שישי|ו[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 6, IsMatch(r.C2, "((יום[ ]*)?(שבת|ש[׳']?))([ ]*[-–][ ]*.+)?", MatchOptions.Complete & MatchOptions.IgnoreCase), 7, 0), PersonText: r.C1, Note: r.C3, Kind: If(r.C1 = "*", "general", "legacy")}),
+                                                      If(a.AnchorKind = "matrix",
+                                                          If(r.N < 3,
+                                                              Table({RowId: r.LineNo, DayNo: 0, PersonText: "", Note: r.Raw, Kind: "review"}),
+                                                              With({category: Coalesce(r.C1, First(SortByColumns(Filter(ddMailMeta As q, q.LineNo >= a.LineNo && q.LineNo < r.LineNo && !IsBlank(q.C1) && q.AnchorKind <> "daily"), "LineNo", SortOrder.Descending)).C1, a.C1, ""),
+                                                                    prevRole: First(SortByColumns(Filter(ddMailMeta As q, q.LineNo > a.LineNo && q.LineNo < r.LineNo && !IsBlank(q.C2)), "LineNo", SortOrder.Descending)).C2,
+                                                                    nDays: CountRows(a.Tags),
+                                                                    headStart: Min(a.Tags, Pos)},
+                                                                  With({startCol: If(
+                                                                      IsMatch(r.C3, "DAY[ ]*2", MatchOptions.Complete & MatchOptions.IgnoreCase) ||
+                                                                      (Upper(r.C2) = "VC" && (IsMatch(r.C3, "[0-9]{1,2}:[0-9]{2}[ ]*[-–][ ]*[0-9]{1,2}:[0-9]{2}.*") || IsMatch(r.C3, "מתגבר.*", MatchOptions.Complete & MatchOptions.IgnoreCase))) ||
+                                                                      (IsMatch(a.C1, "לילות.*", MatchOptions.Complete & MatchOptions.IgnoreCase) && !IsBlank(r.C2) && IsBlank(r.C3)) ||
+                                                                      (IsBlank(r.C1) && IsBlank(r.C2) && IsBlank(r.C3) && r.N >= 8 && (IsMatch(prevRole, ".*OFFLINE.*", MatchOptions.Complete & MatchOptions.IgnoreCase) || IsMatch(a.C1, ".*OFFLINE.*", MatchOptions.Complete & MatchOptions.IgnoreCase))),
+                                                                      4, 3)},
+                                                                      With({role: Trim(Coalesce(r.C2, If(startCol = 4 && !IsBlank(r.C3), r.C3, prevRole), If(IsMatch(a.C2, "(חופשים|חופשות|היעדרויות|העדרויות)", MatchOptions.Complete), a.C2, ""), "") & If(startCol = 4 && !IsBlank(r.C3) && !IsBlank(r.C2), " | " & r.C3, ""))},
+                                                                          ForAll(Sequence(nDays) As p,
+                                                                              With({person: Coalesce(IfError(TrimEnds(Index(r.Cells, startCol + p.Value - 1).Value), ""), ""), d: Index(SortByColumns(a.Tags, "Pos", SortOrder.Ascending), p.Value).DayNo},
+                                                                                  If(!IsBlank(person),
+                                                                                      {RowId: r.LineNo, DayNo: d, PersonText: person,
+                                                                                       Note: Coalesce(category, "תורנויות ופעילויות") & If(IsBlank(role), "", " | " & role) & " | " & person,
+                                                                                       Kind: If(IsMatch(person, "חובת ישיבה.*", MatchOptions.Complete & MatchOptions.IgnoreCase), "review", "matrix")}
+                                                                                  )
+                                                                              )
+                                                                          )
+                                                                      )
+                                                                  )
+                                                              )
+                                                          ),
+                                                          If(a.AnchorKind = "weekend",
+                                                              If(r.IsTimes, ForAll(Filter(Sequence(r.N) As p, IsMatch(Coalesce(IfError(Index(r.Cells, p.Value).Value, ""), ""), "\(00:00\)", MatchOptions.Contains)) As p,
+                                                      With({person: TrimEnds(Index(r.Cells, p.Value).Value)},
+                                                          {RowId: r.LineNo, DayNo: a.WeekendNo, PersonText: person, Note: "סוף שבוע | הערה מהמייל | " & person, Kind: "weekend"})),
+                                                                  If(r.N < 3, Table({RowId: r.LineNo, DayNo: 0, PersonText: "", Note: r.Raw, Kind: "review"}),
+                                                                      With({clockRow: First(SortByColumns(Filter(ddMailMeta As q, q.LineNo > a.LineNo && q.LineNo < r.LineNo && q.IsTimes), "LineNo", SortOrder.Descending))},
+                                                                          With({firstClock: Coalesce(First(Filter(Sequence(clockRow.N) As p, IsMatch(Coalesce(IfError(TrimEnds(Index(clockRow.Cells, p.Value).Value), ""), ""), "[0-9]{1,2}:[0-9]{2}[ ]*[-–][ ]*[0-9]{1,2}:[0-9]{2}"))).Value, 4)},
+                                                                              ForAll(Filter(Sequence(r.N) As p, p.Value >= firstClock) As p,
+                                                                                  With({person: Coalesce(IfError(TrimEnds(Index(r.Cells, p.Value).Value), ""), ""), slot: Coalesce(IfError(TrimEnds(Index(clockRow.Cells, p.Value).Value), ""), "")},
+                                                                                      If(!IsBlank(person),
+                                                                                          {RowId: r.LineNo, DayNo: a.WeekendNo, PersonText: person,
+                                                                                           Note: "סוף שבוע | " & If(IsMatch(slot, "[0-9]{1,2}:[0-9]{2}[ ]*[-–][ ]*[0-9]{1,2}:[0-9]{2}"), slot & " | ", "") & person, Kind: "weekend"}
+                                                                                      )
+                                                                                  )
+                                                                              )
+                                                                          )
+                                                                      )
+                                                                  )
+                                                              ),
+                                                              If(a.AnchorKind = "daily" && r.N > 2, Table({RowId: r.LineNo, DayNo: 0, PersonText: "", Note: r.Raw, Kind: "review"}), Filter(Table({RowId: 0, DayNo: 0, PersonText: "", Note: "", Kind: ""}), false))
+                                                          )
+                                                      )
+                                                  )
+                                              )
+                                          )
+                                      }
+                                  )
+                              ), Items
+                          )
+                      );
+                      ClearCollect(ddMailRoster,
+                          ForAll(Distinct(Filter(ddRows, RowNo > 1), Employee) As e,
+                              With({k: Lower(Trim(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(e.Value, "'", ""), "׳", ""), "’", ""), """", ""), "״", ""), ",", " "), "+", " "), "-", " "), "–", " "), "/", " "), "(", " "), ")", " "), ":", " "), ";", " "), "־", " "), ".", " "), UniChar(160), " ")))},
+                                  If(!IsBlank(k), {EmployeeKey: Lower(TrimEnds(e.Value)), Norm: k, FirstName: First(Split(k, " ")).Value})
+                              )
+                          )
+                      );
+                      ClearCollect(ddMailMatches,
+                          ForAll(ddMailCandidates As e,
+                              With({s: Lower(Trim(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(e.PersonText, "'", ""), "׳", ""), "’", ""), """", ""), "״", ""), ",", " "), "+", " "), "-", " "), "–", " "), "/", " "), "(", " "), ")", " "), ":", " "), ";", " "), "־", " "), ".", " "), UniChar(160), " ")))},
+                                  With({full: Filter(ddMailRoster As emp, (" " & emp.Norm & " ") in (" " & s & " "))},
+                                      {RowId: e.RowId, DayNo: e.DayNo, PersonText: e.PersonText, Note: e.Note, Kind: e.Kind,
+                                       Matched: If(e.Kind = "general" || e.Kind = "review", Filter(ddMailRoster, false),
+                                          Filter(ddMailRoster As emp,
+                                              emp.EmployeeKey in full.EmployeeKey ||
+                                              (CountIf(ddMailRoster As other, other.FirstName = emp.FirstName) = 1 &&
+                                               !(emp.FirstName in ForAll(full As matched, {Value: matched.FirstName})) &&
+                                               (s = emp.FirstName ||
+                                                (e.Kind = "daily" && (" " & emp.FirstName & " ") in (" " & s & " ") &&
+                                                  CountIf(full As matched, (" " & emp.FirstName & " ") in (" " & matched.Norm & " ")) = 0) ||
+                                                ((e.Kind = "matrix" || e.Kind = "weekend") &&
+                                                  (StartsWith(Lower(Trim(e.PersonText)), emp.FirstName & " -") || StartsWith(Lower(Trim(e.PersonText)), emp.FirstName & "-") || StartsWith(Lower(Trim(e.PersonText)), emp.FirstName & " –")))))
+                                          )
+                                       )}
+                                  )
+                              )
+                          )
+                      );
+                      ClearCollect(ddStageEvents,
+                          Ungroup(ForAll(Filter(ddMailMatches, DayNo > 0 && Kind <> "review") As e,
+                              {Items: If(e.Kind = "general",
+                                  Table({EmployeeKey: "*", DayKey: Switch(e.DayNo, 1, "ראשון", 2, "שני", 3, "שלישי", 4, "רביעי", 5, "חמישי", 6, "שישי", 7, "שבת", ""), Note: "מידע כללי — ללא שיוך אישי | " & e.Note}),
+                                  ForAll(e.Matched As emp, {EmployeeKey: emp.EmployeeKey, DayKey: Switch(e.DayNo, 1, "ראשון", 2, "שני", 3, "שלישי", 4, "רביעי", 5, "חמישי", 6, "שישי", 7, "שבת", ""), Note: e.Note})
+                              )}
+                          ), Items)
+                      );
+                      ClearCollect(ddMailReview,
+                          ForAll(Filter(ddMailMatches As e,
+                              e.Kind = "review" || (e.Kind <> "general" && IsEmpty(e.Matched)) ||
+                              (e.Kind = "daily" && CountIf(Split(Lower(Trim(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(e.PersonText, "'", ""), "׳", ""), "’", ""), """", ""), "״", ""), ",", " "), "+", " "), "-", " "), "–", " "), "/", " "), "(", " "), ")", " "), ":", " "), ";", " "), "־", " "), ".", " "), UniChar(160), " "))), " ") As token,
+                                  !IsBlank(token.Value) && CountIf(e.Matched As emp, (" " & token.Value & " ") in (" " & emp.Norm & " ")) = 0) > 0)
+                          ) As e,
+                              {ReviewText: "שורה " & e.RowId & " | " & Coalesce(Switch(e.DayNo, 1, "ראשון", 2, "שני", 3, "שלישי", 4, "רביעי", 5, "חמישי", 6, "שישי", 7, "שבת", ""), "") & " | " & e.Note & If(IsBlank(e.PersonText), "", " | משתתפים: " & e.PersonText)}
+                          )
+                      );
+                      If(IsEmpty(ddStageEvents),
+                          UpdateContext({ddMailStatus: "לא נמצאו שיוכים; לבדיקה: " & CountRows(ddMailReview), ddReviewOpen: true});
+                          Notify("לא נמצאו שיוכים בטוחים. בדקו את ההעתקה ורשימת הבדיקה.", NotificationType.Warning),
+                          ClearCollect(ddEvents, ForAll(GroupBy(Filter(ddStageEvents, EmployeeKey <> "*"), EmployeeKey, DayKey, Note, Duplicates) As ev, {EmployeeKey: ev.EmployeeKey, DayKey: ev.DayKey, Note: ev.Note}));
+                          UpdateContext({ddMailStatus: "שוייכו: " & CountRows(ddEvents) & " | לבדיקה: " & CountRows(ddMailReview), ddReviewOpen: false});
+                          Notify("פעילויות שויכו: " & CountRows(ddEvents) & " | לבדיקה: " & CountRows(ddMailReview), If(IsEmpty(ddMailReview), NotificationType.Success, NotificationType.Warning)); Select(ddShowReport)
+                      );
+                      Reset(ddDetail)
+                  )
+              )
+            Fill: |-
+              =RGBA(12,125,86,1)
+            Color: |-
+              =Color.White
+            BorderThickness: |-
+              =0
+            Size: |-
+              =12
+            RadiusTopLeft: |-
+              =5
+            RadiusTopRight: |-
+              =5
+            RadiusBottomLeft: |-
+              =5
+            RadiusBottomRight: |-
+              =5
+      - ddMailReviewButton:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Text: |-
+              =If(ddReviewOpen, "חזרה לפרטים", "בדיקת שיוכים")
+            X: |-
+              =20
+            Y: |-
+              =208
+            Width: |-
+              =112
+            Height: |-
+              =36
+            OnSelect: |-
+              =UpdateContext({ddReviewOpen: !ddReviewOpen}); Reset(ddDetail)
+            Fill: |-
+              =RGBA(245,249,247,1)
+            Color: |-
+              =RGBA(24,42,35,1)
+            BorderColor: |-
+              =RGBA(213,225,219,1)
+            BorderThickness: |-
+              =1
+            Size: |-
+              =10
+      - ddMailStatusLabel:
+          Control: Label@2.5.1
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Text: |-
+              =Coalesce(ddMailStatus, "הדבק את המייל")
+            X: |-
+              =140
+            Y: |-
+              =208
+            Width: |-
+              =Max(0, Parent.Width / 2 - 312)
+            Height: |-
+              =36
+            Align: |-
+              =Align.Right
+            Size: |-
+              =10
+            Color: |-
+              =RGBA(93,112,131,1)
+      - ddClear:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Text: |-
+              ="נקה"
+            X: |-
+              =150
+            Y: |-
+              =252
+            Width: |-
+              =75
+            Height: |-
+              =34
+            OnSelect: |-
+              =Clear(ddRows); Clear(ddEvents); Clear(ddStageEvents); Clear(ddMailReview); UpdateContext({ddMailStatus: "", ddReviewOpen: false}); UpdateContext({ddName: "", ddDay: "", ddShift: ""}); Reset(ddExcel); Reset(ddNotes); Reset(ddMapInput); Reset(ddMetaCols); UpdateContext({ddMapStatus: ""}); Clear(ddRawRows); Clear(ddMappedRows); Clear(ddActiveMap)
+            Fill: |-
+              =Color.White
+            Color: |-
+              =RGBA(30,47,65,1)
+            BorderThickness: |-
+              =1
+            Size: |-
+              =12
+            RadiusTopLeft: |-
+              =5
+            RadiusTopRight: |-
+              =5
+            RadiusBottomLeft: |-
+              =5
+            RadiusBottomRight: |-
+              =5
+            BorderColor: |-
+              =RGBA(213,225,219,1)
+      - ddShowReport:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Text: |-
+              ="הצג סידור עבודה"
+            X: |-
+              =232
+            Y: |-
+              =252
+            Width: |-
+              =158
+            Height: |-
+              =36
+            OnSelect: |-
+              =If(CountRows(ddRows) < 2, Notify("יש ליצור תחילה טבלת משמרות", NotificationType.Warning),
+                  UpdateContext({ddReportBusy: true});
+                  With({m: First(ddActiveMap), maxCols: Max(ddRawRows, CountRows(Cells)), override: Split(Substitute(ddMetaCols.Text, " ", ""), ",")},
+                      ClearCollect(ddMetaCandidates,
+                        ForAll(Filter(Sequence(maxCols) As p, !(p.Value in [m.NamePos,m.P1,m.P2,m.P3,m.P4,m.P5,m.P6,m.P7])) As p,
+                          With({samples: ForAll(Filter(ddRawRows As rr, rr.SourceRow > m.HeaderRow && !IsBlank(LookUp(ddRows As er, er.RowNo = rr.SourceRow + 1, er.Employee))) As rr,
+                                   {T: Coalesce(IfError(TrimEnds(Index(rr.Cells, p.Value).Value), ""), "")}),
+                                headers: ForAll(FirstN(ddRawRows, If(m.HeaderRow > 0, m.HeaderRow, Min(3,CountRows(ddRawRows)))) As rr, {T: Lower(Coalesce(IfError(TrimEnds(Index(rr.Cells, p.Value).Value), ""), ""))})},
+                            With({nonblank: Filter(samples, !IsBlank(T))},
+                              {Pos:p.Value,
+                               ManagerHeader: CountIf(headers, IsMatch(T, "(מנהל|מנהלת|מנהל/ת|מנהל צוות|מנהלת צוות|מנהל ישיר|שם מנהל|שם מנהל צוות|ראש צוות|ר""צ|ר״צ|team leader|manager|team manager|supervisor)", MatchOptions.Complete & MatchOptions.IgnoreCase)) > 0,
+                               RoleHeader: CountIf(headers, IsMatch(T, "(תפקיד|סוג תפקיד|רמה|מחלקה|תחום|צוות|role|position|department)", MatchOptions.Complete & MatchOptions.IgnoreCase)) > 0,
+                               Filled: CountRows(nonblank), UniqueCount: CountRows(Distinct(nonblank,T)),
+                               RoleHits: CountIf(nonblank, IsMatch(T, "(רמה[ ]*[123]|מענה[ ]*IP|IP[ ]*מענה|תמיכה|שירות|שרות|בק אופיס|SOC|סייבר|ניטור|מומחה|תומך|נציג|מוקד|תפקיד|בקרת לקוחות|בקרת|Helpdesk|NOC|FW|VC|BB)", MatchOptions.Contains & MatchOptions.IgnoreCase)),
+                               NameHits: CountIf(nonblank, IsMatch(T, "[א-ת]+([ ]+[א-ת]+){0,3}")),
+                               ShiftHits: CountIf(nonblank, IsMatch(T, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains))}
+                            )
+                          )
+                        )
+                      );
+                      With({roleHeader: First(Filter(ddMetaCandidates,RoleHeader)).Pos,
+                            managerHeader: First(Filter(ddMetaCandidates,ManagerHeader)).Pos,
+                            roleGuess: Filter(ddMetaCandidates, Filled >= 2 && RoleHits * 2 >= Filled && ShiftHits = 0)},
+                        With({rp: Coalesce(roleHeader, If(CountRows(roleGuess)=1,First(roleGuess).Pos,0),0)},
+                          With({mg: Filter(ddMetaCandidates, Pos <> rp && Filled >= 3 && NameHits * 5 >= Filled * 4 && RoleHits = 0 && ShiftHits = 0 && UniqueCount >= 1 && UniqueCount <= Min(15,RoundUp(Filled/2,0)))},
+                            With({autoManager: Coalesce(managerHeader,If(CountRows(mg)=1,First(mg).Pos,0),0)},
+                              If(IsBlank(TrimEnds(ddMetaCols.Text)),
+                                UpdateContext({ddManagerCol:autoManager, ddRoleCol:rp}),
+                                If(CountRows(override)=2 && CountIf(override,!IsMatch(Value,"[0-9]+"))=0,
+                                  With({mc: Value(First(override).Value), rc: Value(Last(override).Value)},
+                                    If((mc=0 || !IsBlank(LookUp(ddMetaCandidates,Pos=mc,Pos))) && (rc=0 || !IsBlank(LookUp(ddMetaCandidates,Pos=rc,Pos))) && (mc=0 || mc<>rc),
+                                      UpdateContext({ddManagerCol:mc,ddRoleCol:rc}),
+                                      UpdateContext({ddManagerCol:autoManager,ddRoleCol:rp}); Notify("מיפוי מנהל/תפקיד לא תקין; נעשה שימוש בזיהוי האוטומטי.",NotificationType.Warning)
+                                    )
+                                  ),
+                                  UpdateContext({ddManagerCol:autoManager,ddRoleCol:rp}); Notify("מיפוי מנהל/תפקיד: הזן שני מספרים, למשל 1,2; 0 = לא קיים.",NotificationType.Warning)
+                                )
+                              )
+                            )
+                          )
+                        )
+                      )
+                  );
+                  ClearCollect(ddReportRows,
+                    ForAll(SortByColumns(Filter(ddRows, RowNo > 1), "RowNo", SortOrder.Ascending) As r,
+                      With({days: ForAll(Sequence(7) As d,
+                        With({shift: Coalesce(Switch(d.Value, 1, r.D1, 2, r.D2, 3, r.D3, 4, r.D4, 5, r.D5, 6, r.D6, 7, r.D7), ""), dayKey: Switch(d.Value, 1, "ראשון", 2, "שני", 3, "שלישי", 4, "רביעי", 5, "חמישי", 6, "שישי", 7, "שבת"), n: d.Value},
+                          With({notes: Filter(ddEvents As e, e.EmployeeKey = Lower(TrimEnds(r.Employee)) && e.DayKey = dayKey && !StartsWith(e.Note, "מידע כללי")),
+                                ranges: MatchAll(shift, "[0-9]{1,2}:[0-9]{2}[ ]*[-–—][ ]*[0-9]{1,2}:[0-9]{2}")},
+                            With({minutes: IfError(Sum(ranges As rg,
+                                  With({a: With({part: First(Split(Substitute(Substitute(rg.FullMatch, "–", "-"), "—", "-"), "-")).Value}, With({t: TimeValue(TrimEnds(part), "en-US")}, Hour(t)*60 + Minute(t))), b: With({part: Last(Split(Substitute(Substitute(rg.FullMatch, "–", "-"), "—", "-"), "-")).Value}, With({t: TimeValue(TrimEnds(part), "en-US")}, Hour(t)*60 + Minute(t)))}, Mod(b-a+1440,1440))), 0),
+                                  shiftRange: First(ranges).FullMatch},
+                              {N: n, Shift: shift, Minutes: minutes,
+                               Cards: ForAll(notes As e,
+                                 With({nr: MatchAll(e.Note, "[0-9]{1,2}:[0-9]{2}[ ]*[-–—][ ]*[0-9]{1,2}:[0-9]{2}")},
+                                   With({outside: IfError(If(CountRows(ranges)=1 && CountRows(nr)=1 && e.EmployeeKey <> "*" && StartsWith(e.Note, "הדרכות ופעילויות"),
+                                     With({ss: With({part: First(Split(Substitute(Substitute(shiftRange, "–", "-"), "—", "-"), "-")).Value}, With({t: TimeValue(TrimEnds(part), "en-US")}, Hour(t)*60 + Minute(t))), se: With({part: Last(Split(Substitute(Substitute(shiftRange, "–", "-"), "—", "-"), "-")).Value}, With({t: TimeValue(TrimEnds(part), "en-US")}, Hour(t)*60 + Minute(t))), es: With({part: First(Split(Substitute(Substitute(First(nr).FullMatch, "–", "-"), "—", "-"), "-")).Value}, With({t: TimeValue(TrimEnds(part), "en-US")}, Hour(t)*60 + Minute(t))), ee: With({part: Last(Split(Substitute(Substitute(First(nr).FullMatch, "–", "-"), "—", "-"), "-")).Value}, With({t: TimeValue(TrimEnds(part), "en-US")}, Hour(t)*60 + Minute(t)))},
+                                       With({sd: Mod(se-ss+1440,1440), ed: Mod(ee-es+1440,1440), offset: If(se < ss && es < ss, es + 1440 - ss, es - ss)},
+                                         offset < 0 || offset + ed > sd)),
+                                     false), false)},
+                                     With({parts: Split(e.Note, " | "), empName: Trim(r.Employee), firstName: First(Split(Trim(r.Employee), " ")).Value},
+                                                         With({category: TrimEnds(First(parts).Value),
+                                                               roleText: If(CountRows(parts)=2 && !StartsWith(e.Note,"סוף שבוע | "), "", Coalesce(IfError(TrimEnds(Index(parts,2).Value),""),"")),
+                                                               thirdText: Coalesce(IfError(TrimEnds(Index(parts,3).Value),""),""),
+                                                               personText: TrimEnds(Last(parts).Value),
+                                                               isDaily: StartsWith(e.Note,"הדרכות ופעילויות | "),
+                                                               isWeekend: StartsWith(e.Note,"סוף שבוע | "),
+                                                               oneRange: If(CountRows(nr)=1,First(nr).FullMatch,"")},
+                                                           With({prefixName: If(Lower(Trim(personText))=Lower(empName),"exact",
+                                                                   If(StartsWith(Lower(Trim(personText)), Lower(empName) & " -") || StartsWith(Lower(Trim(personText)), Lower(empName) & "-"),empName,
+                                                                   If(StartsWith(Lower(Trim(personText)), Lower(firstName) & " -") || StartsWith(Lower(Trim(personText)), Lower(firstName) & "-"),firstName,""))),
+                                                                 roleRange: If(!IsBlank(oneRange) && oneRange in roleText,oneRange,"")},
+                                                             With({personDetails: If(prefixName="exact","",If(IsBlank(prefixName),personText,TrimEnds(Mid(Trim(personText),Find("-",Trim(personText),Len(prefixName)+1)+1)))),
+                                                                   shortRole: If(IsBlank(roleRange),roleText,TrimEnds(Substitute(roleText,roleRange,""))),
+                                                                   location: If(CountRows(parts)>3,personText,"")},
+                                                               With({titleText: If(isDaily,Coalesce(thirdText,"פעילות"),
+                                                                         If(isWeekend,If(roleText="הערה מהמייל","סוף שבוע","תורנות סוף שבוע"),
+                                                                         If(CountRows(parts)=1,e.Note,
+                                                                           If(category="תורנויות ופעילויות",Coalesce(shortRole,"משימה"),
+                                                                             If(IsBlank(shortRole)||Lower(shortRole)=Lower(category)||StartsWith(Lower(shortRole),Lower(category)),Coalesce(shortRole,category),category & " · " & shortRole))))),
+                                                                     timeText: If(isDaily,roleText,roleRange),
+                                                                     detailText: If(isDaily,If(StartsWith(location,"יום הדרכות "),TrimEnds(Substitute(location,"יום הדרכות ","")),location),
+                                                                       If(CountRows(parts)=1,"",personDetails))},
+                                                                 {Title: titleText, TimeLabel: timeText, Details: detailText,
+                                                                  Note: titleText & If(IsBlank(timeText),"",Char(10)&timeText) & If(IsBlank(detailText),"",Char(10)&detailText),
+                                                                  SortMinute: IfError(If(IsBlank(oneRange),9999,With({t:TimeValue(TrimEnds(First(Split(Substitute(Substitute(oneRange,"–","-"),"—","-"),"-")).Value),"en-US")},Hour(t)*60+Minute(t))),9999),
+                                                                  Outside: outside}
+                                                               )
+                                                             )
+                                                           )
+                                                         )
+                                                       )
+                                   )
+                                 )
+                               )}
+                            )
+                          )
+                        )
+                      )},
+                      With({total: Sum(days, Minutes), rawCells: LookUp(ddRawRows, SourceRow = r.RowNo - 1, Cells)},
+                      With({manager: Coalesce(IfError(TrimEnds(Index(rawCells, ddManagerCol).Value), ""), ""), role: Coalesce(IfError(TrimEnds(Index(rawCells, ddRoleCol).Value), ""), "")},
+                        {RowNo: r.RowNo, Employee: r.Employee, Manager: manager, Role: role, TotalMinutes: total, ImageDays: days,
+                         EstHeight: Max(56, Max(days As d, 35 + Sum(d.Cards As card, 22 + 15 * RoundUp(Len(card.Note)/17,0)))),
+                         HtmlRow: "<tr style='break-inside:avoid;page-break-inside:avoid'>" &
+                           "<td style='width:15%;border:1px solid #dce3df;vertical-align:top;padding:5px;overflow-wrap:anywhere;word-break:break-word;'><b>" & Substitute(Substitute(Substitute(Coalesce(r.Employee, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</b>" & If(IsBlank(manager), "", "<div style='font-size:10px;color:#64748b;margin-top:4px'>" & Substitute(Substitute(Substitute(Coalesce(manager, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div>") & If(IsBlank(role),"","<div style='font-size:10px;color:#64748b;margin-top:2px'>" & Substitute(Substitute(Substitute(Coalesce(role, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div>") & "</td>" &
+                           Concat(days As d,
+                             "<td style='width:11.25%;border:1px solid #dce3df;vertical-align:top;padding:5px;overflow-wrap:anywhere;word-break:break-word;'>" &
+                             If(IsBlank(d.Shift), "<span style='color:#9ca3af'>—</span>",
+                               If(IsMatch(d.Shift, "(day off|off|חופש|חופשה|מחלה|מילואים|חג|לא משובץ|vacation|sick)", MatchOptions.Contains & MatchOptions.IgnoreCase),
+                                 "<span style='background:#edf0f2;border-radius:6px;padding:3px 6px;color:#64748b;display:inline-block'>" & Substitute(Substitute(Substitute(Coalesce(d.Shift, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</span>",
+                                 "<div dir='ltr' style='text-align:center;font-weight:700;color:#101820;font-size:14px;margin-bottom:6px'>" & Substitute(Substitute(Substitute(Coalesce(d.Shift, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div>")) &
+                             Concat(SortByColumns(d.Cards, "SortMinute", SortOrder.Ascending, "Title", SortOrder.Ascending) As card,
+                               "<div style='margin:4px 0;padding:6px;border-radius:6px;line-height:1.3;font-size:12px;text-align:right;white-space:pre-wrap;" &
+                               If(card.Outside, "background:#fff0f1;border:1px solid #d98593;color:#872a3a", "background:#eaf5ef;color:#244c3c;border:1px solid #dceee3") &
+                               "'>" &
+                               "<div style='font-weight:700;font-size:12px;line-height:1.3'>" & Substitute(Substitute(Substitute(Coalesce(card.Title, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div>" &
+                               If(IsBlank(card.TimeLabel),"","<div dir='ltr' style='font-weight:600;font-size:11px;text-align:right;margin-top:3px;color:inherit'>" & Substitute(Substitute(Substitute(Coalesce(card.TimeLabel, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div>") &
+                               If(IsBlank(card.Details),"","<div style='font-size:10px;line-height:1.35;margin-top:3px;color:inherit'>" & Substitute(Substitute(Substitute(Coalesce(card.Details, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div>") &
+                               If(card.Outside,"<div style='font-weight:700;color:#ae2842;margin-top:4px'>לא תואם למשמרת</div>","") & "</div>") &
+                             "</td>") &
+                           "<td style='width:6.25%;border:1px solid #dce3df;vertical-align:top;padding:5px;overflow-wrap:anywhere;word-break:break-word;'><div dir='ltr' style='text-align:center;font-weight:700'>" &
+                             If(total=0,"—",Text(RoundDown(total/60,0),"0","en-US") & ":" & Text(Mod(total,60),"00","en-US")) & "</div></td></tr>"
+                        }
+                      )))
+                    )
+                  );
+                  UpdateContext({ddReportMode: !IsEmpty(ddReportRows), ddReportBusy: false}); Reset(ddFilterEmployee); Reset(ddFilterManager); Reset(ddFilterRole);
+                  If(IsEmpty(ddReportRows), Notify("אין עובדים בתוצאות החיפוש", NotificationType.Warning))
+              )
+            Fill: |-
+              =RGBA(12,125,86,1)
+            Color: |-
+              =Color.White
+            BorderThickness: |-
+              =0
+            Size: |-
+              =11
+            RadiusTopLeft: |-
+              =7
+            RadiusTopRight: |-
+              =7
+            RadiusBottomLeft: |-
+              =7
+            RadiusBottomRight: |-
+              =7
+            DisplayMode: |-
+              =If(Coalesce(ddReportBusy,false) || CountRows(ddRows)<2,DisplayMode.Disabled,DisplayMode.Edit)
+      - ddCount:
+          Control: Label@2.5.1
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Text: |-
+              ="עובדים: " & Max(0, CountRows(ddRows)-1) & If(IsBlank(ddMapStatus), "", " | " & ddMapStatus)
+            X: |-
+              =400
+            Y: |-
+              =252
+            Width: |-
+              =Max(0, Parent.Width - 680)
+            Height: |-
+              =34
+            Color: |-
+              =RGBA(93,112,131,1)
+            Size: |-
+              =11
+            Align: |-
+              =Align.Right
+      - ddMetaCols:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+            Default: |-
+              =""
+            HintText: |-
+              ="מנהל,תפקיד — מספרי עמודות (אופציונלי)"
+            X: |-
+              =20
+            Y: |-
+              =302
+            Width: |-
+              =Parent.Width / 2 - 26
+            Height: |-
+              =36
+            Mode: |-
+              =TextMode.SingleLine
+            Align: |-
+              =Align.Right
+            Size: |-
+              =12
+            Fill: |-
+              =Color.White
+            Color: |-
+              =RGBA(25,42,37,1)
+            BorderColor: |-
+              =RGBA(212,226,220,1)
+            BorderThickness: |-
+              =1
+            RadiusTopLeft: |-
+              =6
+            RadiusTopRight: |-
+              =6
+            RadiusBottomLeft: |-
+              =6
+            RadiusBottomRight: |-
+              =6
+      - ddMetaHelp:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              ="סינון לפי מנהל ותפקיד: זיהוי אוטומטי מהאקסל. אם לא זוהה, הזן למשל 1,2 לפי סדר העמודות שהועתקו. 0 = לא קיים."
+            X: |-
+              =20
+            Y: |-
+              =345
+            Width: |-
+              =Parent.Width - 40
+            Height: |-
+              =35
+            Align: |-
+              =Align.Right
+            Color: |-
+              =RGBA(61,86,74,1)
+            Size: |-
+              =10
+            Visible: |-
+              =!Coalesce(ddReportMode,false)
+      - ddDetailTitle:
+          Control: Label@2.5.1
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false) && Coalesce(ddReviewOpen,false)
+            Text: |-
+              =If(ddReviewOpen, "פריטים לבדיקה — לא שויכו או דורשים אימות", If(IsBlank(ddName), "פרטי משמרת — לחצו על יום בטבלה", ddName & " | " & ddDay & " | " & Coalesce(ddShift, "ללא משמרת")))
+            X: |-
+              =20
+            Y: |-
+              =Parent.Height - 128
+            Width: |-
+              =Parent.Width - 40
+            Height: |-
+              =30
+            Color: |-
+              =Color.White
+            Size: |-
+              =12
+            Align: |-
+              =Align.Right
+            Fill: |-
+              =RGBA(24,42,35,1)
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddDetail:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Visible: |-
+              =!Coalesce(ddReportMode,false) && Coalesce(ddReviewOpen,false)
+            Default: |-
+              =If(ddReviewOpen, Coalesce(Concat(ddMailReview, ReviewText, Char(10) & Char(10)), "אין פריטים לבדיקה"), If(IsBlank(ddName), "הפעילויות המשויכות ליום יוצגו כאן", Coalesce(Concat(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ddName)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(ddDay))), Note, Char(10)), "אין פעילויות משויכות")))
+            HintText: |-
+              =""
+            X: |-
+              =20
+            Y: |-
+              =Parent.Height - 98
+            Width: |-
+              =Parent.Width - 40
+            Height: |-
+              =82
+            Mode: |-
+              =TextMode.MultiLine
+            Align: |-
+              =Align.Right
+            Size: |-
+              =11
+            Color: |-
+              =RGBA(30,47,65,1)
+            Fill: |-
+              =Color.White
+            BorderColor: |-
+              =RGBA(213,225,219,1)
+            BorderThickness: |-
+              =1
+            RadiusTopLeft: |-
+              =5
+            RadiusTopRight: |-
+              =5
+            RadiusBottomLeft: |-
+              =5
+            RadiusBottomRight: |-
+              =5
+            DisplayMode: |-
+              =DisplayMode.View
+      - ddReportOverlay:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =0
+            Y: |-
+              =0
+            Width: |-
+              =Parent.Width
+            Height: |-
+              =Parent.Height
+            Fill: |-
+              =RGBA(247,249,248,1)
+            Visible: |-
+              =Coalesce(ddReportMode,false)
+          Children:
+          - ddReportBack:
+              Control: Classic/Button@2.2.0
+              Properties:
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+                Text: |-
+                  ="עריכת ייבוא"
+                X: |-
+                  =246
+                Y: |-
+                  =12
+                Width: |-
+                  =106
+                Height: |-
+                  =36
+                OnSelect: |-
+                  =UpdateContext({ddReportMode:false})
+                Fill: |-
+                  =RGBA(33,49,43,1)
+                Color: |-
+                  =Color.White
+                BorderThickness: |-
+                  =0
+                Size: |-
+                  =11
+                RadiusTopLeft: |-
+                  =7
+                RadiusTopRight: |-
+                  =7
+                RadiusBottomLeft: |-
+                  =7
+                RadiusBottomRight: |-
+                  =7
+          - ddCreatePDF:
+              Control: Classic/Button@2.2.0
+              Properties:
+                DisplayMode: |-
+                  =If(Coalesce(ddPdfBusy,false) || IsEmpty(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))),DisplayMode.Disabled,DisplayMode.Edit)
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+                Text: |-
+                  =If(Coalesce(ddPdfBusy,false),"מפיק PDF...","הורד PDF מלא")
+                X: |-
+                  =16
+                Y: |-
+                  =12
+                Width: |-
+                  =124
+                Height: |-
+                  =36
+                OnSelect: |-
+                  =If(Coalesce(ddPdfBusy,false),Blank(),
+                      If(IsEmpty(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))),
+                          Notify("אין עובדים בסינון הנוכחי",NotificationType.Warning),
+                          UpdateContext({ddPdfBusy:true,ddPdfDownloadUrl:"",ddPdfViewUrl:""});
+                          IfError(
+                              With({header:ddReportHeader.HtmlText},
+                                  With({reportHtml:"<!doctype html><html lang='he' dir='rtl'><head><meta charset='utf-8'><title>סידור עבודה</title><style>@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;margin:0;color:#17251f}table{width:100%;border-collapse:collapse;table-layout:fixed}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}td{overflow-wrap:anywhere} @media screen{body{max-width:1350px;margin:24px auto;padding:12px}} </style></head><body>" & Substitute(header, "</thead></table>", "</thead><tbody>") & Concat(SortByColumns(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)), "RowNo", SortOrder.Ascending), HtmlRow) & "</tbody></table><p style='font-size:10px;color:#64748b'>שעות ברוטו לפי טווחי השעות באקסל; ללא ניכוי הפסקות. סימון חריגה מבוסס על פעילות עם טווח שעות יחיד מול משמרת בעלת טווח יחיד. יש לאמת מול המקור.</p></body></html>", filename:"DashDash-" & Text(Now(),"yyyymmdd-hhmmss","en-US") & "-" & Left(Text(GUID()),8)},
+                                      With({result:dashdash.Run(filename,reportHtml)},
+                                          If(IsBlank(result.fileurl) && IsBlank(result.downloadurl),
+                                              Notify("לא התקבל קישור לקובץ. בדוק את ה-Flow.",NotificationType.Error),
+                                              UpdateContext({ddPdfDownloadUrl:Coalesce(result.downloadurl,""),ddPdfViewUrl:Coalesce(result.fileurl,"")});
+                                              Notify("קובץ PDF נוצר. אם ההורדה לא נפתחה, לחץ על הקובץ האחרון.",NotificationType.Success);
+                                              Launch(Coalesce(ddPdfDownloadUrl,ddPdfViewUrl))
+                                          )
+                                      )
+                                  )
+                              ),
+                              Notify("יצירת PDF נכשלה או שהפתיחה נחסמה. " & Coalesce(FirstError.Message,"בדוק את החיבור ל-Flow"),NotificationType.Error)
+                          );
+                          UpdateContext({ddPdfBusy:false})
+                      )
+                  )
+                Fill: |-
+                  =RGBA(12,125,86,1)
+                Color: |-
+                  =Color.White
+                BorderThickness: |-
+                  =0
+                Size: |-
+                  =11
+                RadiusTopLeft: |-
+                  =7
+                RadiusTopRight: |-
+                  =7
+                RadiusBottomLeft: |-
+                  =7
+                RadiusBottomRight: |-
+                  =7
+          - ddOpenLastPDF:
+              Control: Classic/Button@2.2.0
+              Properties:
+                Visible: |-
+                  =!App.ActiveScreen.Printing && (!IsBlank(ddPdfViewUrl) || !IsBlank(ddPdfDownloadUrl))
+                Text: |-
+                  ="פתח PDF אחרון"
+                X: |-
+                  =148
+                Y: |-
+                  =12
+                Width: |-
+                  =90
+                Height: |-
+                  =36
+                OnSelect: |-
+                  =Launch(Coalesce(ddPdfViewUrl,ddPdfDownloadUrl))
+                Fill: |-
+                  =RGBA(232,241,236,1)
+                Color: |-
+                  =RGBA(24,42,35,1)
+                BorderThickness: |-
+                  =0
+                Size: |-
+                  =10
+                RadiusTopLeft: |-
+                  =6
+                RadiusTopRight: |-
+                  =6
+                RadiusBottomLeft: |-
+                  =6
+                RadiusBottomRight: |-
+                  =6
+          - ddReportTitleInput:
+              Control: Classic/TextInput@2.3.2
+              Properties:
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+                Default: |-
+                  ="סידור עבודה"
+                HintText: |-
+                  ="שם הדוח"
+                X: |-
+                  =Parent.Width - 244
+                Y: |-
+                  =12
+                Width: |-
+                  =228
+                Height: |-
+                  =36
+                Mode: |-
+                  =TextMode.SingleLine
+                Align: |-
+                  =Align.Right
+                Size: |-
+                  =11
+                Fill: |-
+                  =Color.White
+                Color: |-
+                  =RGBA(25,42,37,1)
+                BorderColor: |-
+                  =RGBA(212,226,220,1)
+                BorderThickness: |-
+                  =1
+                RadiusTopLeft: |-
+                  =6
+                RadiusTopRight: |-
+                  =6
+                RadiusBottomLeft: |-
+                  =6
+                RadiusBottomRight: |-
+                  =6
+          - ddReportDateInput:
+              Control: Classic/TextInput@2.3.2
+              Properties:
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+                Default: |-
+                  =""
+                HintText: |-
+                  ="תאריך ראשון dd/mm/yyyy או טווח"
+                X: |-
+                  =Max(404, Parent.Width - 502)
+                Y: |-
+                  =12
+                Width: |-
+                  =Max(0, Min(248, Parent.Width - 244 - Max(404, Parent.Width - 502) - 8))
+                Height: |-
+                  =36
+                Mode: |-
+                  =TextMode.SingleLine
+                Align: |-
+                  =Align.Right
+                Size: |-
+                  =11
+                Fill: |-
+                  =Color.White
+                Color: |-
+                  =RGBA(25,42,37,1)
+                BorderColor: |-
+                  =RGBA(212,226,220,1)
+                BorderThickness: |-
+                  =1
+                RadiusTopLeft: |-
+                  =6
+                RadiusTopRight: |-
+                  =6
+                RadiusBottomLeft: |-
+                  =6
+                RadiusBottomRight: |-
+                  =6
+          - ddFilterEmployee:
+              Control: Classic/DropDown@2.3.1
+              Properties:
+                Items: |-
+                  =Table({Value:"כל העובדים"}, Sort(Distinct(Filter(Filter(ddReportRows As e, (Coalesce(ddFilterManager.Selected.Value,"כל המנהלים")="כל המנהלים" || Trim(e.Manager)=ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value,"כל התפקידים")="כל התפקידים" || Trim(e.Role)=ddFilterRole.Selected.Value)), !IsBlank(Trim(Employee))), Trim(Employee)), Value, SortOrder.Ascending))
+                Items.Value: |-
+                  =Value
+                Default: |-
+                  ="כל העובדים"
+                X: |-
+                  =Parent.Width - 16 - (Parent.Width - 164) / 3
+                Y: |-
+                  =58
+                Width: |-
+                  =(Parent.Width - 164) / 3
+                Height: |-
+                  =36
+                Size: |-
+                  =12
+                Fill: |-
+                  =Color.White
+                Color: |-
+                  =RGBA(25,42,37,1)
+                BorderColor: |-
+                  =RGBA(212,226,220,1)
+                BorderThickness: |-
+                  =1
+                ChevronBackground: |-
+                  =RGBA(12,125,86,1)
+                ChevronFill: |-
+                  =Color.White
+                SelectionFill: |-
+                  =RGBA(12,125,86,1)
+                SelectionColor: |-
+                  =Color.White
+                HoverFill: |-
+                  =RGBA(232,245,237,1)
+                AllowEmptySelection: |-
+                  =false
+                Tooltip: |-
+                  ="בחר עובד מתוך העובדים התואמים לסינון"
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+          - ddFilterManager:
+              Control: Classic/DropDown@2.3.1
+              Properties:
+                Items: |-
+                  =Table({Value:"כל המנהלים"}, Sort(Distinct(Filter(ddReportRows, !IsBlank(Trim(Manager))), Trim(Manager)), Value, SortOrder.Ascending))
+                Items.Value: |-
+                  =Value
+                Default: |-
+                  ="כל המנהלים"
+                X: |-
+                  =Parent.Width - 24 - 2 * (Parent.Width - 164) / 3
+                Y: |-
+                  =58
+                Width: |-
+                  =(Parent.Width - 164) / 3
+                Height: |-
+                  =36
+                Size: |-
+                  =12
+                Fill: |-
+                  =Color.White
+                Color: |-
+                  =RGBA(25,42,37,1)
+                BorderColor: |-
+                  =RGBA(212,226,220,1)
+                BorderThickness: |-
+                  =1
+                ChevronBackground: |-
+                  =RGBA(12,125,86,1)
+                ChevronFill: |-
+                  =Color.White
+                SelectionFill: |-
+                  =RGBA(12,125,86,1)
+                SelectionColor: |-
+                  =Color.White
+                HoverFill: |-
+                  =RGBA(232,245,237,1)
+                AllowEmptySelection: |-
+                  =false
+                Tooltip: |-
+                  ="בחר מנהל צוות מתוך האקסל"
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+                OnChange: |-
+                  =Reset(ddFilterEmployee)
+          - ddFilterRole:
+              Control: Classic/DropDown@2.3.1
+              Properties:
+                Items: |-
+                  =Table({Value:"כל התפקידים"}, Sort(Distinct(Filter(ddReportRows, !IsBlank(Trim(Role))), Trim(Role)), Value, SortOrder.Ascending))
+                Items.Value: |-
+                  =Value
+                Default: |-
+                  ="כל התפקידים"
+                X: |-
+                  =Parent.Width - 32 - 3 * (Parent.Width - 164) / 3
+                Y: |-
+                  =58
+                Width: |-
+                  =(Parent.Width - 164) / 3
+                Height: |-
+                  =36
+                Size: |-
+                  =12
+                Fill: |-
+                  =Color.White
+                Color: |-
+                  =RGBA(25,42,37,1)
+                BorderColor: |-
+                  =RGBA(212,226,220,1)
+                BorderThickness: |-
+                  =1
+                ChevronBackground: |-
+                  =RGBA(12,125,86,1)
+                ChevronFill: |-
+                  =Color.White
+                SelectionFill: |-
+                  =RGBA(12,125,86,1)
+                SelectionColor: |-
+                  =Color.White
+                HoverFill: |-
+                  =RGBA(232,245,237,1)
+                AllowEmptySelection: |-
+                  =false
+                Tooltip: |-
+                  ="בחר תפקיד מתוך האקסל"
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+                OnChange: |-
+                  =Reset(ddFilterEmployee)
+          - ddFilterClear:
+              Control: Classic/Button@2.2.0
+              Properties:
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+                Text: |-
+                  ="נקה סינון"
+                X: |-
+                  =16
+                Y: |-
+                  =58
+                Width: |-
+                  =110
+                Height: |-
+                  =36
+                OnSelect: |-
+                  =Reset(ddFilterEmployee); Reset(ddFilterManager); Reset(ddFilterRole)
+                Fill: |-
+                  =RGBA(232,241,236,1)
+                Color: |-
+                  =RGBA(24,42,35,1)
+                BorderThickness: |-
+                  =0
+                Size: |-
+                  =11
+                RadiusTopLeft: |-
+                  =6
+                RadiusTopRight: |-
+                  =6
+                RadiusBottomLeft: |-
+                  =6
+                RadiusBottomRight: |-
+                  =6
+          - ddReportHelp:
+              Control: Label@2.5.1
+              Properties:
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+                Text: |-
+                  ="PDF כולל את כל העובדים שבסינון · " & CountRows(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))) & " מתוך " & CountRows(ddReportRows) & " עובדים · ירוק: פעילות · אדום: חריגה אפשרית"
+                X: |-
+                  =176
+                Y: |-
+                  =98
+                Width: |-
+                  =Max(0, Parent.Width - 192)
+                Height: |-
+                  =24
+                Size: |-
+                  =10
+                Align: |-
+                  =Align.Right
+                Color: |-
+                  =RGBA(90,111,103,1)
+          - ddReportPaper:
+              Control: GroupContainer@1.3.0
+              Variant: ManualLayout
+              Properties:
+                X: |-
+                  =16
+                Y: |-
+                  =If(App.ActiveScreen.Printing, 12, 136)
+                Width: |-
+                  =Parent.Width - 32
+                Height: |-
+                  =Parent.Height - If(App.ActiveScreen.Printing, 24, 152)
+                Fill: |-
+                  =Color.White
+              Children:
+              - ddReportHeader:
+                  Control: HtmlViewer@2.1.0
+                  Properties:
+                    HtmlText: |-
+                      ="<div dir='rtl' style='font-family:Arial,sans-serif;text-align:right;color:#17251f'><div style='font-size:24px;font-weight:700;margin-bottom:5px'>" & Substitute(Substitute(Substitute(Coalesce(Coalesce(ddReportTitleInput.Text, "סידור עבודה"), ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div><div style='font-size:12px;color:#64748b;margin-bottom:12px'>" & If(IsBlank(TrimEnds(ddReportDateInput.Text)), "", If(IsMatch(TrimEnds(ddReportDateInput.Text), "[0-9]{2}/[0-9]{2}/[0-9]{4}") && !IsBlank(IfError(DateValue(ddReportDateInput.Text,"en-GB"),Blank())), Text(DateValue(ddReportDateInput.Text,"en-GB"),"dd/mm/yyyy","en-GB") & " – " & Text(DateAdd(DateValue(ddReportDateInput.Text,"en-GB"),6,TimeUnit.Days),"dd/mm/yyyy","en-GB"), Substitute(Substitute(Substitute(Coalesce(ddReportDateInput.Text, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & " · ") & CountRows(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))) & " עובדים" & If(Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים",""," · מנהל: " & Substitute(Substitute(Substitute(Coalesce(ddFilterManager.Selected.Value, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & If(Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים",""," · תפקיד: " & Substitute(Substitute(Substitute(Coalesce(ddFilterRole.Selected.Value, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & If(Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים",""," · עובד: " & Substitute(Substitute(Substitute(Coalesce(ddFilterEmployee.Selected.Value, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & " · הופק " & Text(Today(),"dd/mm/yyyy","en-GB") & "</div><div style='height:5px;background:#12a66b;border-radius:4px;margin-bottom:10px'></div></div><table dir='rtl' style='border-collapse:collapse;table-layout:fixed;width:100%;font-family:Arial,sans-serif;font-size:12px;color:#17251f;direction:rtl;text-align:right'><colgroup><col style='width:15%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:6.25%'></colgroup><thead><tr><th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>עובד</th>" & Concat(Sequence(7) As d, "<th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>" & Switch(d.Value, 1, "ראשון", 2, "שני", 3, "שלישי", 4, "רביעי", 5, "חמישי", 6, "שישי", 7, "שבת") & If(IsMatch(TrimEnds(ddReportDateInput.Text), "[0-9]{2}/[0-9]{2}/[0-9]{4}") && !IsBlank(IfError(DateValue(ddReportDateInput.Text,"en-GB"),Blank())), "<div style='font-size:9px;font-weight:normal;margin-top:3px'>" & Text(DateAdd(DateValue(ddReportDateInput.Text,"en-GB"), d.Value-1, TimeUnit.Days), "dd/mm", "en-GB") & "</div>", "") & "</th>") & "<th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>שעות</th></tr></thead></table>"
+                    X: |-
+                      =0
+                    Y: |-
+                      =0
+                    Width: |-
+                      =Parent.Width - 16
+                    Height: |-
+                      =132
+                    AutoHeight: |-
+                      =true
+                    PaddingTop: |-
+                      =0
+                    PaddingBottom: |-
+                      =0
+                    PaddingLeft: |-
+                      =0
+                    PaddingRight: |-
+                      =0
+              - ddReportGallery:
+                  Control: Gallery@2.15.0
+                  Variant: VariableHeight
+                  Properties:
+                    Items: |-
+                      =SortByColumns(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)), "RowNo", SortOrder.Ascending)
+                    X: |-
+                      =0
+                    Y: |-
+                      =ddReportHeader.Height
+                    Width: |-
+                      =Parent.Width
+                    Height: |-
+                      =Max(80, Parent.Height - ddReportHeader.Height)
+                    TemplateSize: |-
+                      =56
+                    TemplatePadding: |-
+                      =0
+                    ShowScrollbar: |-
+                      =true
+                    AccessibleLabel: |-
+                      ="דוח משמרות מפורט"
+                  Children:
+                  - ddReportRowHtml:
+                      Control: HtmlViewer@2.1.0
+                      Properties:
+                        HtmlText: |-
+                          ="<table dir='rtl' style='border-collapse:collapse;table-layout:fixed;width:100%;font-family:Arial,sans-serif;font-size:12px;color:#17251f;direction:rtl;text-align:right'><colgroup><col style='width:15%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:6.25%'></colgroup><tbody>" & ThisItem.HtmlRow & "</tbody></table>"
+                        X: |-
+                          =0
+                        Y: |-
+                          =0
+                        Width: |-
+                          =Parent.Width - 16
+                        Height: |-
+                          =56
+                        AutoHeight: |-
+                          =true
+                        PaddingTop: |-
+                          =0
+                        PaddingBottom: |-
+                          =0
+                        PaddingLeft: |-
+                          =0
+                        PaddingRight: |-
+                          =0
+          - ddCreateImages:
+              Control: Classic/Button@2.2.0
+              Properties:
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+                Fill: |-
+                  =RGBA(12,125,86,1)
+                Color: |-
+                  =Color.White
+                BorderThickness: |-
+                  =0
+                Size: |-
+                  =11
+                RadiusTopLeft: |-
+                  =6
+                RadiusTopRight: |-
+                  =6
+                RadiusBottomLeft: |-
+                  =6
+                RadiusBottomRight: |-
+                  =6
+                Text: |-
+                  =If(Coalesce(ddImgBusy,false),"מפיק תמונה...","הורד SVG מלא")
+                X: |-
+                  =16
+                Y: |-
+                  =98
+                Width: |-
+                  =150
+                Height: |-
+                  =28
+                OnSelect: |-
+                  =If(Coalesce(ddImgBusy,false),Blank(),With({selectedRows:SortByColumns(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)),"RowNo",SortOrder.Ascending)},If(IsEmpty(selectedRows),Notify("אין עובדים בסינון הנוכחי",NotificationType.Warning),
+                  UpdateContext({ddImgBusy:true,ddImgOpen:true});
+                  ClearCollect(ddImageResults,Filter(Table({Page:0,Employees:0,FileName:"",DownloadUrl:"",ViewUrl:"",ErrorText:""}),false));
+                  IfError(With({layout:ForAll(selectedRows As rr,With({cc:ForAll(rr.ImageDays As d,With({ll:Table(ForAll(MatchAll(Coalesce(Coalesce(d.Shift,"—"),""),".{1,14}") As m,{L:m.FullMatch,K:"shift"}),Ungroup(ForAll(SortByColumns(d.Cards,"SortMinute",SortOrder.Ascending,"Title",SortOrder.Ascending) As k,{Part:ForAll(MatchAll(Coalesce(k.Note & If(k.Outside,Char(10)&"לא תואם למשמרת",""),""),".{1,14}") As m,{L:m.FullMatch,K:If(k.Outside,"warn","activity")})}),Part))},{N:d.N,Lines:ll,H:CountRows(ll)*26+20})),nl:Table(ForAll(MatchAll(Coalesce(rr.Employee,""),".{1,14}") As m,{L:m.FullMatch,K:"name"}),ForAll(MatchAll(Coalesce(rr.Manager,""),".{1,14}") As m,{L:m.FullMatch,K:"meta"}),ForAll(MatchAll(Coalesce(rr.Role,""),".{1,14}") As m,{L:m.FullMatch,K:"meta"}))},{RowNo:rr.RowNo,Cells:cc,NameLines:nl,TotalMinutes:rr.TotalMinutes,H:Max(70,Max(cc,H),CountRows(nl)*26+20)})),fileName:"DashDash-SVG-" & Text(Now(),"yyyymmdd-hhmmss","en-US") & "-" & Left(Text(GUID()),8)},With({height:Sum(layout,H)+210},With({svgText:"<svg xmlns='http://www.w3.org/2000/svg' width='2200' height='" &
+                  Text(height,"0","en-US") &
+                  "' viewBox='0 0 2200 " &
+                  Text(height,"0","en-US") &
+                  "' font-family='Arial,sans-serif'><rect width='100%' height='100%' fill='white'/>" &
+                  "<text x='" &
+                  Text(2180,"0","en-US") &
+                  "' y='" &
+                  Text(38,"0","en-US") &
+                  "' fill='" &
+                  "#17251f" &
+                  "' font-size='28' font-weight='700' direction='rtl' unicode-bidi='embed' text-anchor='start'>" &
+                  Substitute(Substitute(Substitute(Coalesce(Coalesce(ddReportTitleInput.Text,"סידור עבודה"),""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  "</text>" &
+                  "<text x='" &
+                  Text(2180,"0","en-US") &
+                  "' y='" &
+                  Text(70,"0","en-US") &
+                  "' fill='" &
+                  "#52665d" &
+                  "' font-size='20' font-weight='400' direction='rtl' unicode-bidi='embed' text-anchor='start'>" &
+                  Substitute(Substitute(Substitute(Coalesce(Coalesce(ddReportDateInput.Text,"") & " | " & CountRows(selectedRows) & " עובדים | " & ddFilterManager.Selected.Value & " | " & ddFilterRole.Selected.Value,""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  "</text>" &
+                  "<rect x='20' y='85' width='2160' height='5' fill='#12a66b'/>" &
+                  "<rect x='" &
+                  Text(1900,"0","en-US") &
+                  "' y='" &
+                  Text(102,"0","en-US") &
+                  "' width='" &
+                  Text(280,"0","en-US") &
+                  "' height='" &
+                  Text(50,"0","en-US") &
+                  "' fill='" &
+                  "#182a23" &
+                  "' stroke='#dce3df'/>" &
+                  "<text x='" &
+                  Text(1900+280/2,"0","en-US") &
+                  "' y='" &
+                  Text(133,"0","en-US") &
+                  "' fill='" &
+                  "#ffffff" &
+                  "' font-size='20' font-weight='700' direction='ltr' unicode-bidi='embed' text-anchor='middle'>" &
+                  Substitute(Substitute(Substitute(Coalesce("עובד",""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  "</text>" &
+                  Concat(Sequence(7) As d,With({cx:1900-250*d.Value},"<rect x='" &
+                  Text(cx,"0","en-US") &
+                  "' y='" &
+                  Text(102,"0","en-US") &
+                  "' width='" &
+                  Text(250,"0","en-US") &
+                  "' height='" &
+                  Text(50,"0","en-US") &
+                  "' fill='" &
+                  "#182a23" &
+                  "' stroke='#dce3df'/>" &
+                  "<text x='" &
+                  Text(cx+250/2,"0","en-US") &
+                  "' y='" &
+                  Text(133,"0","en-US") &
+                  "' fill='" &
+                  "#ffffff" &
+                  "' font-size='20' font-weight='700' direction='ltr' unicode-bidi='embed' text-anchor='middle'>" &
+                  Substitute(Substitute(Substitute(Coalesce(Switch(d.Value,1,"ראשון",2,"שני",3,"שלישי",4,"רביעי",5,"חמישי",6,"שישי",7,"שבת"),""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  "</text>")) &
+                  "<rect x='" &
+                  Text(20,"0","en-US") &
+                  "' y='" &
+                  Text(102,"0","en-US") &
+                  "' width='" &
+                  Text(130,"0","en-US") &
+                  "' height='" &
+                  Text(50,"0","en-US") &
+                  "' fill='" &
+                  "#182a23" &
+                  "' stroke='#dce3df'/>" &
+                  "<text x='" &
+                  Text(20+130/2,"0","en-US") &
+                  "' y='" &
+                  Text(133,"0","en-US") &
+                  "' fill='" &
+                  "#ffffff" &
+                  "' font-size='20' font-weight='700' direction='ltr' unicode-bidi='embed' text-anchor='middle'>" &
+                  Substitute(Substitute(Substitute(Coalesce("שעות",""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  "</text>" &
+                  Concat(Sequence(CountRows(layout)) As ri,With({row:Index(layout,ri.Value),ry:152+Sum(FirstN(layout,ri.Value-1),H),bg:If(Mod(ri.Value,2)=0,"#f8faf9","#ffffff")},"<rect x='" &
+                  Text(1900,"0","en-US") &
+                  "' y='" &
+                  Text(ry,"0","en-US") &
+                  "' width='" &
+                  Text(280,"0","en-US") &
+                  "' height='" &
+                  Text(row.H,"0","en-US") &
+                  "' fill='" &
+                  bg &
+                  "' stroke='#dce3df'/>" &
+                  Concat(Sequence(CountRows(row.NameLines)) As li,With({ln:Index(row.NameLines,li.Value)},If(ln.K="name","<text x='" &
+                  Text(2166,"0","en-US") &
+                  "' y='" &
+                  Text(ry+26*li.Value,"0","en-US") &
+                  "' fill='" &
+                  "#17251f" &
+                  "' font-size='20' font-weight='700' direction='rtl' unicode-bidi='embed' text-anchor='start'>" &
+                  Substitute(Substitute(Substitute(Coalesce(ln.L,""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  "</text>","<text x='" &
+                  Text(2166,"0","en-US") &
+                  "' y='" &
+                  Text(ry+26*li.Value,"0","en-US") &
+                  "' fill='" &
+                  "#52665d" &
+                  "' font-size='17' font-weight='400' direction='rtl' unicode-bidi='embed' text-anchor='start'>" &
+                  Substitute(Substitute(Substitute(Coalesce(ln.L,""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  "</text>"))) &
+                  Concat(row.Cells As cell,With({cx:1900-250*cell.N},"<rect x='" &
+                  Text(cx,"0","en-US") &
+                  "' y='" &
+                  Text(ry,"0","en-US") &
+                  "' width='" &
+                  Text(250,"0","en-US") &
+                  "' height='" &
+                  Text(row.H,"0","en-US") &
+                  "' fill='" &
+                  bg &
+                  "' stroke='#dce3df'/>" &
+                  Concat(Sequence(CountRows(cell.Lines)) As li,With({ln:Index(cell.Lines,li.Value),ly:ry+26*(li.Value-1)+5},If(ln.K="shift","<text x='" &
+                  Text(cx+125,"0","en-US") &
+                  "' y='" &
+                  Text(ly+20,"0","en-US") &
+                  "' fill='" &
+                  "#17251f" &
+                  "' font-size='18' font-weight='700' direction='ltr' unicode-bidi='embed' text-anchor='middle'>" &
+                  Substitute(Substitute(Substitute(Coalesce(ln.L,""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  "</text>","<rect x='" &
+                  Text(cx+5,"0","en-US") &
+                  "' y='" &
+                  Text(ly,"0","en-US") &
+                  "' width='" &
+                  Text(240,"0","en-US") &
+                  "' height='" &
+                  Text(26,"0","en-US") &
+                  "' fill='" &
+                  If(ln.K="warn","#fff0f1","#eaf5ef") &
+                  "' stroke='#dce3df'/>" &
+                  "<text x='" &
+                  Text(cx+235,"0","en-US") &
+                  "' y='" &
+                  Text(ly+20,"0","en-US") &
+                  "' fill='" &
+                  If(ln.K="warn","#9e2640","#244c3c") &
+                  "' font-size='17' font-weight='400' direction='rtl' unicode-bidi='embed' text-anchor='start'>" &
+                  Substitute(Substitute(Substitute(Coalesce(ln.L,""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  "</text>"))))) &
+                  "<rect x='" &
+                  Text(20,"0","en-US") &
+                  "' y='" &
+                  Text(ry,"0","en-US") &
+                  "' width='" &
+                  Text(130,"0","en-US") &
+                  "' height='" &
+                  Text(row.H,"0","en-US") &
+                  "' fill='" &
+                  bg &
+                  "' stroke='#dce3df'/>" &
+                  "<text x='" &
+                  Text(85,"0","en-US") &
+                  "' y='" &
+                  Text(ry+30,"0","en-US") &
+                  "' fill='" &
+                  "#17251f" &
+                  "' font-size='20' font-weight='700' direction='ltr' unicode-bidi='embed' text-anchor='middle'>" &
+                  Substitute(Substitute(Substitute(Coalesce(If(row.TotalMinutes=0,"—",Text(RoundDown(row.TotalMinutes/60,0),"0","en-US") & ":" & Text(Mod(row.TotalMinutes,60),"00","en-US")),""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  "</text>")) &
+                  "<text x='" &
+                  Text(2180,"0","en-US") &
+                  "' y='" &
+                  Text(height-20,"0","en-US") &
+                  "' fill='" &
+                  "#52665d" &
+                  "' font-size='20' font-weight='700' direction='rtl' unicode-bidi='embed' text-anchor='start'>" &
+                  Substitute(Substitute(Substitute(Coalesce("סוף הטבלה | " & CountRows(selectedRows) & " עובדים",""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  "</text>" &
+                  "</svg>"},With({res:dashdashsvg.Run(fileName,svgText)},Collect(ddImageResults,{Page:1,Employees:CountRows(selectedRows),FileName:fileName & ".svg",DownloadUrl:Coalesce(res.downloadurl,""),ViewUrl:Coalesce(res.fileurl,""),ErrorText:If(StartsWith(Coalesce(res.downloadurl,""),"https://") || StartsWith(Coalesce(res.fileurl,""),"https://"),"","לא התקבל קישור תקין")}); Notify(If(IsBlank(First(ddImageResults).ErrorText),"קובץ SVG נוצר","לא התקבל קישור תקין"),If(IsBlank(First(ddImageResults).ErrorText),NotificationType.Success,NotificationType.Error)))))),
+                  Collect(ddImageResults,{Page:1,Employees:CountRows(selectedRows),FileName:"",DownloadUrl:"",ViewUrl:"",ErrorText:Coalesce(FirstError.Message,"יצירת התמונה נכשלה")}); Notify("יצירת SVG נכשלה",NotificationType.Error));
+                  UpdateContext({ddImgBusy:false});
+                  If(CountRows(ddImageResults)=1 && IsBlank(First(ddImageResults).ErrorText) && (StartsWith(Coalesce(First(ddImageResults).DownloadUrl,""),"https://") || StartsWith(Coalesce(First(ddImageResults).ViewUrl,""),"https://")),IfError(Launch(If(StartsWith(First(ddImageResults).DownloadUrl,"https://"),First(ddImageResults).DownloadUrl,First(ddImageResults).ViewUrl)),Notify("השתמש בכפתור הורד SVG",NotificationType.Warning))))))
+                DisplayMode: |-
+                  =If(Coalesce(ddImgBusy,false) || Coalesce(ddPdfBusy,false) || IsEmpty(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))),DisplayMode.Disabled,DisplayMode.Edit)
+          - ddImagesPanel:
+              Control: GroupContainer@1.3.0
+              Variant: ManualLayout
+              Properties:
+                Visible: |-
+                  =Coalesce(ddImgOpen,false)
+                X: |-
+                  =0
+                Y: |-
+                  =0
+                Width: |-
+                  =Parent.Width
+                Height: |-
+                  =Parent.Height
+                Fill: |-
+                  =RGBA(247,249,248,1)
+              Children:
+                - ddImageHeading:
+                    Control: Label@2.5.1
+                    Properties:
+                      Align: |-
+                        =Align.Right
+                      Color: |-
+                        =RGBA(24,42,35,1)
+                      Size: |-
+                        =20
+                      Text: |-
+                        ="תמונת סידור עבודה | DashDash"
+                      X: |-
+                        =16
+                      Y: |-
+                        =14
+                      Width: |-
+                        =Parent.Width-160
+                      Height: |-
+                        =36
+                      FontWeight: |-
+                        =FontWeight.Semibold
+                - ddImageClose:
+                    Control: Classic/Button@2.2.0
+                    Properties:
+                      Fill: |-
+                        =RGBA(33,49,43,1)
+                      Color: |-
+                        =Color.White
+                      BorderThickness: |-
+                        =0
+                      Size: |-
+                        =11
+                      RadiusTopLeft: |-
+                        =6
+                      RadiusTopRight: |-
+                        =6
+                      RadiusBottomLeft: |-
+                        =6
+                      RadiusBottomRight: |-
+                        =6
+                      Text: |-
+                        ="חזרה לטבלה"
+                      X: |-
+                        =16
+                      Y: |-
+                        =14
+                      Width: |-
+                        =124
+                      Height: |-
+                        =36
+                      OnSelect: |-
+                        =UpdateContext({ddImgOpen:false})
+                      DisplayMode: |-
+                        =If(Coalesce(ddImgBusy,false),DisplayMode.Disabled,DisplayMode.Edit)
+                - ddImageInfo:
+                    Control: Label@2.5.1
+                    Properties:
+                      Align: |-
+                        =Align.Right
+                      Color: |-
+                        =RGBA(24,42,35,1)
+                      Size: |-
+                        =12
+                      Text: |-
+                        =If(Coalesce(ddImgBusy,false),"מכין תמונה אחת של כל העובדים בסינון.","עובדים בקובץ: " & Sum(ddImageResults,Employees) & " | תמונה וקטורית – ניתן להגדיל בדפדפן.")
+                      X: |-
+                        =16
+                      Y: |-
+                        =60
+                      Width: |-
+                        =Parent.Width-32
+                      Height: |-
+                        =52
+                - ddImageGallery:
+                    Control: Gallery@2.15.0
+                    Variant: Vertical
+                    Properties:
+                      Items: |-
+                        =SortByColumns(ddImageResults,"Page",SortOrder.Ascending)
+                      X: |-
+                        =16
+                      Y: |-
+                        =118
+                      Width: |-
+                        =Parent.Width-32
+                      Height: |-
+                        =Max(100,Parent.Height-134)
+                      TemplateSize: |-
+                        =56
+                      TemplatePadding: |-
+                        =2
+                      ShowScrollbar: |-
+                        =true
+                    Children:
+                    - ddImageGet:
+                        Control: Classic/Button@2.2.0
+                        Properties:
+                          Fill: |-
+                            =RGBA(12,125,86,1)
+                          Color: |-
+                            =Color.White
+                          BorderThickness: |-
+                            =0
+                          Size: |-
+                            =11
+                          RadiusTopLeft: |-
+                            =6
+                          RadiusTopRight: |-
+                            =6
+                          RadiusBottomLeft: |-
+                            =6
+                          RadiusBottomRight: |-
+                            =6
+                          Text: |-
+                            ="הורד SVG"
+                          X: |-
+                            =12
+                          Y: |-
+                            =10
+                          Width: |-
+                            =110
+                          Height: |-
+                            =34
+                          OnSelect: |-
+                            =Launch(If(StartsWith(ThisItem.DownloadUrl,"https://"),ThisItem.DownloadUrl,ThisItem.ViewUrl))
+                          DisplayMode: |-
+                            =If(IsBlank(ThisItem.ErrorText) && (StartsWith(Coalesce(ThisItem.DownloadUrl,""),"https://") || StartsWith(Coalesce(ThisItem.ViewUrl,""),"https://")),DisplayMode.Edit,DisplayMode.Disabled)
+                    - ddImageName:
+                        Control: Label@2.5.1
+                        Properties:
+                          Align: |-
+                            =Align.Right
+                          Color: |-
+                            =If(IsBlank(ThisItem.ErrorText),RGBA(24,42,35,1),RGBA(174,40,66,1))
+                          Size: |-
+                            =12
+                          Text: |-
+                            ="תמונה מלאה | " & ThisItem.Employees & " עובדים שנשלחו | " & If(IsBlank(ThisItem.ErrorText),ThisItem.FileName,ThisItem.ErrorText)
+                          X: |-
+                            =134
+                          Y: |-
+                            =2
+                          Width: |-
+                            =Parent.TemplateWidth-150
+                          Height: |-
+                            =50
