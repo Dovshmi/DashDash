@@ -65,6 +65,10 @@ function prepare(ctx, report, week, source) {
     ctx.font = '18px ' + FONT;
     push('warning', Math.max(48, wrapped(ctx, report.warning, WIDTH - PAD * 2 - 45).length * 25 + 22), {message:report.warning});
   }
+  for (const notice of report.notices || []) {
+    ctx.font = '18px ' + FONT;
+    push('notice', Math.max(54, wrapped(ctx, notice, WIDTH - PAD * 2 - 42).length * 24 + 22), {message:notice});
+  }
   for (const group of report.groups) {
     push('group', 66, {group});
     for (const person of group.rows) {
@@ -118,6 +122,9 @@ export async function downloadShiftReportPng(report, week, source) {
     } else if (block.type === 'warning') {
       p.fillStyle = '#fff1db'; p.fillRect(PAD, top + 4, WIDTH - PAD * 2, h - 9);
       text(p, '⚠ ' + block.message, WIDTH - PAD - 12, top + 15, '#85470c', '18px ' + FONT, 25, 1230);
+    } else if (block.type === 'notice') {
+      p.fillStyle = '#e8f6ff'; p.fillRect(PAD, top + 2, WIDTH - PAD * 2, h - 7);
+      text(p, 'חשוב: ' + block.message, WIDTH - PAD - 13, top + 12, '#145b82', '18px ' + FONT, 24, WIDTH - PAD * 2 - 42);
     } else if (block.type === 'group') {
       p.fillStyle = '#e6f3fc'; p.fillRect(PAD, top + 6, WIDTH - PAD * 2, h - 13);
       text(p, 'צוות ' + block.group.manager + '  ·  ' + block.group.rows.length + ' עובדים', WIDTH - PAD - 20, top + 23, '#104673', 'bold 23px ' + FONT, 28, 1250);
