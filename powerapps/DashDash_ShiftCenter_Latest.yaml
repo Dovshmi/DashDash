@@ -1465,7 +1465,7 @@
                 RadiusBottomRight: |-
                   =6
                 Text: |-
-                  =If(Coalesce(ddImgBusy,false),"מפיק תמונות...","הורד תמונות JPG")
+                  =If(Coalesce(ddImgBusy,false),"מפיק תמונה...","הורד תמונה אחת")
                 X: |-
                   =16
                 Y: |-
@@ -1475,49 +1475,39 @@
                 Height: |-
                   =28
                 OnSelect: |-
-                  =If(Coalesce(ddImgBusy,false), Blank(),
-                      If(IsEmpty(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))),
-                          Notify("אין עובדים בסינון הנוכחי",NotificationType.Warning),
-                          UpdateContext({ddImgBusy:true,ddImgOpen:true});
-                          ClearCollect(ddImageResults, Filter(Table({Page:0,Employees:0,FileName:"",DownloadUrl:"",ViewUrl:"",ErrorText:""}),false));
-                          IfError(
-                              With({selectedRows:SortByColumns(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)), "RowNo", SortOrder.Ascending), reportHeader:ddReportHeader.HtmlText, stamp:"DashDash-IMG-" & Text(Now(),"yyyymmdd-hhmmss","en-US") & "-" & Left(Text(GUID()),8)},
-                                  With({weighted: AddColumns(selectedRows, ImageWeight, Max(150,Coalesce(EstHeight,150)))},
-                                      With({numbered: ForAll(Sequence(CountRows(weighted)) As n,
-                                          With({r:Index(weighted,n.Value)},
-                                              {RowNo:r.RowNo,HtmlRow:r.HtmlRow,ImageGroup:1+RoundDown(Sum(FirstN(weighted,n.Value-1),ImageWeight)/400,0)}
-                                          )
-                                      )},
-                                          With({groups:SortByColumns(GroupBy(numbered,ImageGroup,ImageRows),"ImageGroup",SortOrder.Ascending)},
-                                              ClearCollect(ddImageResults,
-                                                  ForAll(Sequence(CountRows(groups)) As page,
-                                                      With({group:Index(groups,page.Value), fileName:stamp & "-" & Text(page.Value,"00","en-US")},
-                                                          With({reportHtml:"<!doctype html><html lang='he' dir='rtl'><head><meta charset='utf-8'><style>@page{size:A4 landscape;margin:8mm}body{font-family:Arial,sans-serif;color:#17251f;margin:8px}table{width:100%;border-collapse:collapse;table-layout:fixed}td{overflow-wrap:anywhere}tr{break-inside:avoid;page-break-inside:avoid}</style></head><body>" &
-                                                              Substitute(reportHeader,"</thead></table>","</thead><tbody>") &
-                                                              Concat(SortByColumns(group.ImageRows,"RowNo",SortOrder.Ascending),HtmlRow) &
-                                                              "</tbody></table><p style='font-size:11px;color:#64748b'>תמונה " & page.Value & " / " & CountRows(groups) & " | " & CountRows(group.ImageRows) & " עובדים בתמונה</p></body></html>"},
-                                                              IfError(
-                                                                  With({result:dashdashimage.Run(fileName,reportHtml)},
-                                                                      {Page:page.Value, Employees:CountRows(group.ImageRows),FileName:fileName & ".jpg",
-                                                                       DownloadUrl:Coalesce(result.downloadurl,""), ViewUrl:Coalesce(result.fileurl,""),
-                                                                       ErrorText:If(StartsWith(Coalesce(result.downloadurl,""),"https://") || StartsWith(Coalesce(result.fileurl,""),"https://"),"","לא התקבל קישור תקין")}
-                                                                  ),
-                                                                  {Page:page.Value, Employees:CountRows(group.ImageRows),FileName:fileName & ".jpg",DownloadUrl:"",ViewUrl:"",ErrorText:Coalesce(FirstError.Message,"יצירת התמונה נכשלה")}
-                                                              )
-                                                          )
-                                                      )
-                                                  )
+                  =If(Coalesce(ddImgBusy,false),Blank(),
+                      With({selectedRows:SortByColumns(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)), "RowNo", SortOrder.Ascending)},
+                          If(IsEmpty(selectedRows),
+                              Notify("אין עובדים בסינון הנוכחי",NotificationType.Warning),
+                              UpdateContext({ddImgBusy:true,ddImgOpen:true});
+                              ClearCollect(ddImageResults,Filter(Table({Page:0,Employees:0,FileName:"",DownloadUrl:"",ViewUrl:"",ErrorText:""}),false));
+                              IfError(
+                                  With({fileName:"DashDash-IMG-" & Text(Now(),"yyyymmdd-hhmmss","en-US") & "-" & Left(Text(GUID()),8),
+                                        pageHeight:Max(800,RoundUp(300 + Sum(selectedRows,Max(100,Coalesce(EstHeight,100))) * 1.5,0)),
+                                        reportHeader:ddReportHeader.HtmlText},
+                                      With({reportHtml:"<!doctype html><html lang='he' dir='rtl'><head><meta charset='utf-8'><style>@page{size:1400px " & Text(pageHeight,"0","en-US") & "px;margin:8px}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{font-family:Arial,sans-serif;color:#17251f;margin:0;background:#fff;min-width:1380px}body{padding:8px}table{width:100%;border-collapse:collapse;table-layout:fixed}td{overflow-wrap:anywhere}tr{break-inside:avoid;page-break-inside:avoid}</style></head><body>" &
+                                          Substitute(reportHeader,"</thead></table>","</thead><tbody>") &
+                                          Concat(selectedRows,HtmlRow) &
+                                          "</tbody></table><p style='font-size:12px;color:#64748b'>סידור עבודה מלא | " & CountRows(selectedRows) & " עובדים | סוף הטבלה</p></body></html>"},
+                                          With({result:dashdashimage.Run(fileName,reportHtml)},
+                                              Collect(ddImageResults,{Page:1,Employees:CountRows(selectedRows),FileName:fileName & ".jpg",
+                                                  DownloadUrl:Coalesce(result.downloadurl,""),ViewUrl:Coalesce(result.fileurl,""),
+                                                  ErrorText:If(StartsWith(Coalesce(result.downloadurl,""),"https://") || StartsWith(Coalesce(result.fileurl,""),"https://"),"","לא התקבל קישור תקין")});
+                                              If(IsBlank(First(ddImageResults).ErrorText),
+                                                  Notify("התמונה נוצרה. יש לוודא שמופיעה השורה האחרונה וסימון סוף הטבלה.",NotificationType.Success),
+                                                  Notify("לא התקבל קישור תקין לתמונה.",NotificationType.Error)
                                               )
                                           )
                                       )
-                                  )
-                              ),
-                              Notify("יצירת התמונות נכשלה: " & Coalesce(FirstError.Message,"בדוק את החיבור"),NotificationType.Error)
-                          );
-                          UpdateContext({ddImgBusy:false});
-                          If(CountRows(ddImageResults)=1 && IsBlank(First(ddImageResults).ErrorText) && (StartsWith(Coalesce(First(ddImageResults).DownloadUrl,""),"https://") || StartsWith(Coalesce(First(ddImageResults).ViewUrl,""),"https://")),
-                              Launch(If(StartsWith(First(ddImageResults).DownloadUrl,"https://"),First(ddImageResults).DownloadUrl,First(ddImageResults).ViewUrl)),
-                              Notify("נוצרו קישורים ל-" & CountIf(ddImageResults,IsBlank(ErrorText) && (StartsWith(Coalesce(DownloadUrl,""),"https://") || StartsWith(Coalesce(ViewUrl,""),"https://"))) & " תמונות מתוך " & CountRows(ddImageResults) & ". יש לבדוק את שלמות התמונה לפני שליחה.",If(CountIf(ddImageResults,!IsBlank(ErrorText))>0,NotificationType.Warning,NotificationType.Success))
+                                  ),
+                                  Collect(ddImageResults,{Page:1,Employees:CountRows(selectedRows),FileName:"",DownloadUrl:"",ViewUrl:"",ErrorText:Coalesce(FirstError.Message,"יצירת התמונה נכשלה")});
+                                  Notify("יצירת התמונה נכשלה. ניתן להוריד את הדוח המלא כ-PDF.",NotificationType.Error)
+                              );
+                              UpdateContext({ddImgBusy:false});
+                              If(CountRows(ddImageResults)=1 && IsBlank(First(ddImageResults).ErrorText) && (StartsWith(Coalesce(First(ddImageResults).DownloadUrl,""),"https://") || StartsWith(Coalesce(First(ddImageResults).ViewUrl,""),"https://")),
+                                  IfError(Launch(If(StartsWith(First(ddImageResults).DownloadUrl,"https://"),First(ddImageResults).DownloadUrl,First(ddImageResults).ViewUrl)),
+                                      Notify("אם ההורדה לא נפתחה, השתמש בכפתור הורד JPG.",NotificationType.Warning))
+                              )
                           )
                       )
                   )
@@ -1550,7 +1540,7 @@
                       Size: |-
                         =20
                       Text: |-
-                        ="תמונות סידור עבודה | DashDash"
+                        ="תמונת סידור עבודה | DashDash"
                       X: |-
                         =16
                       Y: |-
@@ -1604,7 +1594,7 @@
                       Size: |-
                         =12
                       Text: |-
-                        =If(Coalesce(ddImgBusy,false),"מכין תמונות של כל העובדים בסינון. אין לבצע שינוי בסינון בזמן ההפקה.","קישורי הורדה שהתקבלו: " & CountIf(ddImageResults,IsBlank(ErrorText)) & " / " & CountRows(ddImageResults) & " | עובדים בקבוצות: " & Sum(ddImageResults,Employees) & " | בדוק שכל השורות מופיעות בתמונות.")
+                        =If(Coalesce(ddImgBusy,false),"מכין תמונה אחת של כל העובדים בסינון.","עובדים שנשלחו להמרה: " & Sum(ddImageResults,Employees) & " | ודא שמופיע סימון סוף הטבלה. אם נחתך תוכן, השתמש ב-PDF המלא.")
                       X: |-
                         =16
                       Y: |-
@@ -1677,7 +1667,7 @@
                           Size: |-
                             =12
                           Text: |-
-                            ="תמונה " & ThisItem.Page & " | " & ThisItem.Employees & " עובדים | " & If(IsBlank(ThisItem.ErrorText),ThisItem.FileName,ThisItem.ErrorText)
+                            ="תמונה מלאה | " & ThisItem.Employees & " עובדים שנשלחו | " & If(IsBlank(ThisItem.ErrorText),ThisItem.FileName,ThisItem.ErrorText)
                           X: |-
                             =134
                           Y: |-
