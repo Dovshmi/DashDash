@@ -972,17 +972,54 @@
             Visible: |-
               =Coalesce(ddReportMode,false)
           Children:
-          - ddReportBack:
+          - ddNativePrint:
               Control: Classic/Button@2.2.0
               Properties:
                 Text: |-
-                  ="עריכת ייבוא"
+                  ="הדפס / PDF"
                 X: |-
                   =16
                 Y: |-
                   =12
                 Width: |-
-                  =122
+                  =110
+                Height: |-
+                  =36
+                OnSelect: |-
+                  =With({selectedRows: Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))}, If(IsEmpty(selectedRows), Notify("אין תוצאות בסינון",NotificationType.Warning), If(Sum(selectedRows, EstHeight) > Max(0, ddReportPaper.Height - ddReportHeader.Height - 24), Notify("הדוח ארוך מדי להדפסה בעמוד אחד. השתמש בייצוא המלא כדי לכלול את כל העובדים.",NotificationType.Warning), Print())))
+                Tooltip: |-
+                  ="פותח את חלון ההדפסה של הדפדפן. לדוחות ארוכים השתמש בייצוא מלא."
+                Fill: |-
+                  =RGBA(12,125,86,1)
+                Color: |-
+                  =Color.White
+                BorderThickness: |-
+                  =0
+                Size: |-
+                  =11
+                RadiusTopLeft: |-
+                  =7
+                RadiusTopRight: |-
+                  =7
+                RadiusBottomLeft: |-
+                  =7
+                RadiusBottomRight: |-
+                  =7
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+          - ddReportBack:
+              Control: Classic/Button@2.2.0
+              Properties:
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+                Text: |-
+                  ="עריכת ייבוא"
+                X: |-
+                  =134
+                Y: |-
+                  =12
+                Width: |-
+                  =106
                 Height: |-
                   =36
                 OnSelect: |-
@@ -1006,18 +1043,20 @@
           - ddReportCopyHtml:
               Control: Classic/Button@2.2.0
               Properties:
+                Visible: |-
+                  =!App.ActiveScreen.Printing
                 Text: |-
-                  ="הדפס / ייצוא"
+                  ="ייצוא מלא PDF/PNG"
                 X: |-
-                  =148
+                  =248
                 Y: |-
                   =12
                 Width: |-
-                  =154
+                  =146
                 Height: |-
                   =36
                 OnSelect: |-
-                  =If(IsEmpty(Filter(ddReportRows As rr, (IsBlank(Trim(ddFilterEmployee.Text)) || Lower(Trim(ddFilterEmployee.Text)) in Lower(rr.Employee)) && (IsBlank(Trim(ddFilterManager.Text)) || Lower(Trim(ddFilterManager.Text)) in Lower(rr.Manager)) && (IsBlank(Trim(ddFilterRole.Text)) || Lower(Trim(ddFilterRole.Text)) in Lower(rr.Role)))),Notify("אין תוצאות בסינון",NotificationType.Warning),With({header: ddReportHeader.HtmlText}, Copy("<!doctype html><html lang='he' dir='rtl'><head><meta charset='utf-8'><title>סידור עבודה</title><style>@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;margin:0;color:#17251f}table{width:100%;border-collapse:collapse;table-layout:fixed}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}td{overflow-wrap:anywhere} @media screen{body{max-width:1350px;margin:24px auto;padding:12px}} </style></head><body>" & Substitute(header, "</thead></table>", "</thead><tbody>") & Concat(SortByColumns(Filter(ddReportRows As rr, (IsBlank(Trim(ddFilterEmployee.Text)) || Lower(Trim(ddFilterEmployee.Text)) in Lower(rr.Employee)) && (IsBlank(Trim(ddFilterManager.Text)) || Lower(Trim(ddFilterManager.Text)) in Lower(rr.Manager)) && (IsBlank(Trim(ddFilterRole.Text)) || Lower(Trim(ddFilterRole.Text)) in Lower(rr.Role))), "RowNo", SortOrder.Ascending), HtmlRow) & "</tbody></table><p style='font-size:10px;color:#64748b'>שעות ברוטו לפי טווחי השעות באקסל; ללא ניכוי הפסקות. סימון חריגה מבוסס על פעילות עם טווח שעות יחיד מול משמרת בעלת טווח יחיד. יש לאמת מול המקור.</p></body></html>"); Notify("הדוח המסונן הועתק. הדבק בכלי הייצוא המקומי ובחר PDF או PNG.",NotificationType.Success)))
+                  =If(IsEmpty(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))),Notify("אין תוצאות בסינון",NotificationType.Warning),With({header: ddReportHeader.HtmlText}, Copy("<!doctype html><html lang='he' dir='rtl'><head><meta charset='utf-8'><title>סידור עבודה</title><style>@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;margin:0;color:#17251f}table{width:100%;border-collapse:collapse;table-layout:fixed}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}td{overflow-wrap:anywhere} @media screen{body{max-width:1350px;margin:24px auto;padding:12px}} </style></head><body>" & Substitute(header, "</thead></table>", "</thead><tbody>") & Concat(SortByColumns(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)), "RowNo", SortOrder.Ascending), HtmlRow) & "</tbody></table><p style='font-size:10px;color:#64748b'>שעות ברוטו לפי טווחי השעות באקסל; ללא ניכוי הפסקות. סימון חריגה מבוסס על פעילות עם טווח שעות יחיד מול משמרת בעלת טווח יחיד. יש לאמת מול המקור.</p></body></html>"); Notify("הדוח המסונן הועתק. הדבק בכלי הייצוא המקומי ובחר PDF או PNG.",NotificationType.Success)))
                 Fill: |-
                   =RGBA(12,125,86,1)
                 Color: |-
@@ -1037,6 +1076,8 @@
           - ddReportTitleInput:
               Control: Classic/TextInput@2.3.2
               Properties:
+                Visible: |-
+                  =!App.ActiveScreen.Printing
                 Default: |-
                   ="סידור עבודה"
                 HintText: |-
@@ -1074,16 +1115,18 @@
           - ddReportDateInput:
               Control: Classic/TextInput@2.3.2
               Properties:
+                Visible: |-
+                  =!App.ActiveScreen.Printing
                 Default: |-
                   =""
                 HintText: |-
                   ="תאריך ראשון dd/mm/yyyy או טווח"
                 X: |-
-                  =Max(312, Parent.Width - 502)
+                  =Max(404, Parent.Width - 502)
                 Y: |-
                   =12
                 Width: |-
-                  =Min(248, Max(0, Parent.Width-560))
+                  =Max(0, Min(248, Parent.Width - 244 - Max(404, Parent.Width - 502) - 8))
                 Height: |-
                   =36
                 Mode: |-
@@ -1109,14 +1152,14 @@
                 RadiusBottomRight: |-
                   =6
           - ddFilterEmployee:
-              Control: Classic/TextInput@2.3.2
+              Control: Classic/DropDown@2.3.1
               Properties:
-                Tooltip: |-
-                  ="חיפוש חלקי של שם עובד; ניתן לשלב עם מנהל ותפקיד."
+                Items: |-
+                  =Table({Value:"כל העובדים"}, Sort(Distinct(Filter(Filter(ddReportRows As e, (Coalesce(ddFilterManager.Selected.Value,"כל המנהלים")="כל המנהלים" || Trim(e.Manager)=ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value,"כל התפקידים")="כל התפקידים" || Trim(e.Role)=ddFilterRole.Selected.Value)), !IsBlank(Trim(Employee))), Trim(Employee)), Value, SortOrder.Ascending))
+                Items.Value: |-
+                  =Value
                 Default: |-
-                  =""
-                HintText: |-
-                  ="חיפוש עובד"
+                  ="כל העובדים"
                 X: |-
                   =Parent.Width - 16 - (Parent.Width - 164) / 3
                 Y: |-
@@ -1125,10 +1168,6 @@
                   =(Parent.Width - 164) / 3
                 Height: |-
                   =36
-                Mode: |-
-                  =TextMode.SingleLine
-                Align: |-
-                  =Align.Right
                 Size: |-
                   =12
                 Fill: |-
@@ -1139,23 +1178,31 @@
                   =RGBA(212,226,220,1)
                 BorderThickness: |-
                   =1
-                RadiusTopLeft: |-
-                  =6
-                RadiusTopRight: |-
-                  =6
-                RadiusBottomLeft: |-
-                  =6
-                RadiusBottomRight: |-
-                  =6
-          - ddFilterManager:
-              Control: Classic/TextInput@2.3.2
-              Properties:
+                ChevronBackground: |-
+                  =RGBA(12,125,86,1)
+                ChevronFill: |-
+                  =Color.White
+                SelectionFill: |-
+                  =RGBA(12,125,86,1)
+                SelectionColor: |-
+                  =Color.White
+                HoverFill: |-
+                  =RGBA(232,245,237,1)
+                AllowEmptySelection: |-
+                  =false
                 Tooltip: |-
-                  =If(ddManagerCol=0,"לא זוהתה עמודת מנהל. ניתן למפות במסך הייבוא.","מנהלים: " & Concat(Sort(Distinct(Filter(ddReportRows,!IsBlank(Manager)),Manager),Value),Value,", "))
+                  ="בחר עובד מתוך העובדים התואמים לסינון"
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+          - ddFilterManager:
+              Control: Classic/DropDown@2.3.1
+              Properties:
+                Items: |-
+                  =Table({Value:"כל המנהלים"}, Sort(Distinct(Filter(ddReportRows, !IsBlank(Trim(Manager))), Trim(Manager)), Value, SortOrder.Ascending))
+                Items.Value: |-
+                  =Value
                 Default: |-
-                  =""
-                HintText: |-
-                  ="סנן לפי מנהל"
+                  ="כל המנהלים"
                 X: |-
                   =Parent.Width - 24 - 2 * (Parent.Width - 164) / 3
                 Y: |-
@@ -1164,10 +1211,6 @@
                   =(Parent.Width - 164) / 3
                 Height: |-
                   =36
-                Mode: |-
-                  =TextMode.SingleLine
-                Align: |-
-                  =Align.Right
                 Size: |-
                   =12
                 Fill: |-
@@ -1178,23 +1221,33 @@
                   =RGBA(212,226,220,1)
                 BorderThickness: |-
                   =1
-                RadiusTopLeft: |-
-                  =6
-                RadiusTopRight: |-
-                  =6
-                RadiusBottomLeft: |-
-                  =6
-                RadiusBottomRight: |-
-                  =6
-          - ddFilterRole:
-              Control: Classic/TextInput@2.3.2
-              Properties:
+                ChevronBackground: |-
+                  =RGBA(12,125,86,1)
+                ChevronFill: |-
+                  =Color.White
+                SelectionFill: |-
+                  =RGBA(12,125,86,1)
+                SelectionColor: |-
+                  =Color.White
+                HoverFill: |-
+                  =RGBA(232,245,237,1)
+                AllowEmptySelection: |-
+                  =false
                 Tooltip: |-
-                  =If(ddRoleCol=0,"לא זוהתה עמודת תפקיד. ניתן למפות במסך הייבוא.","תפקידים: " & Concat(Sort(Distinct(Filter(ddReportRows,!IsBlank(Role)),Role),Value),Value,", "))
+                  ="בחר מנהל צוות מתוך האקסל"
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+                OnChange: |-
+                  =Reset(ddFilterEmployee)
+          - ddFilterRole:
+              Control: Classic/DropDown@2.3.1
+              Properties:
+                Items: |-
+                  =Table({Value:"כל התפקידים"}, Sort(Distinct(Filter(ddReportRows, !IsBlank(Trim(Role))), Trim(Role)), Value, SortOrder.Ascending))
+                Items.Value: |-
+                  =Value
                 Default: |-
-                  =""
-                HintText: |-
-                  ="סנן לפי תפקיד"
+                  ="כל התפקידים"
                 X: |-
                   =Parent.Width - 32 - 3 * (Parent.Width - 164) / 3
                 Y: |-
@@ -1203,10 +1256,6 @@
                   =(Parent.Width - 164) / 3
                 Height: |-
                   =36
-                Mode: |-
-                  =TextMode.SingleLine
-                Align: |-
-                  =Align.Right
                 Size: |-
                   =12
                 Fill: |-
@@ -1217,17 +1266,29 @@
                   =RGBA(212,226,220,1)
                 BorderThickness: |-
                   =1
-                RadiusTopLeft: |-
-                  =6
-                RadiusTopRight: |-
-                  =6
-                RadiusBottomLeft: |-
-                  =6
-                RadiusBottomRight: |-
-                  =6
+                ChevronBackground: |-
+                  =RGBA(12,125,86,1)
+                ChevronFill: |-
+                  =Color.White
+                SelectionFill: |-
+                  =RGBA(12,125,86,1)
+                SelectionColor: |-
+                  =Color.White
+                HoverFill: |-
+                  =RGBA(232,245,237,1)
+                AllowEmptySelection: |-
+                  =false
+                Tooltip: |-
+                  ="בחר תפקיד מתוך האקסל"
+                Visible: |-
+                  =!App.ActiveScreen.Printing
+                OnChange: |-
+                  =Reset(ddFilterEmployee)
           - ddFilterClear:
               Control: Classic/Button@2.2.0
               Properties:
+                Visible: |-
+                  =!App.ActiveScreen.Printing
                 Text: |-
                   ="נקה סינון"
                 X: |-
@@ -1259,8 +1320,10 @@
           - ddReportHelp:
               Control: Label@2.5.1
               Properties:
+                Visible: |-
+                  =!App.ActiveScreen.Printing
                 Text: |-
-                  ="מנהל: " & If(ddManagerCol>0,"עמודה " & ddManagerCol,"לא זוהה") & " | תפקיד: " & If(ddRoleCol>0,"עמודה " & ddRoleCol,"לא זוהה") & " | " & CountRows(Filter(ddReportRows As rr, (IsBlank(Trim(ddFilterEmployee.Text)) || Lower(Trim(ddFilterEmployee.Text)) in Lower(rr.Employee)) && (IsBlank(Trim(ddFilterManager.Text)) || Lower(Trim(ddFilterManager.Text)) in Lower(rr.Manager)) && (IsBlank(Trim(ddFilterRole.Text)) || Lower(Trim(ddFilterRole.Text)) in Lower(rr.Role)))) & " מתוך " & CountRows(ddReportRows) & " עובדים · ירוק: פעילות · אדום: חריגה אפשרית"
+                  ="סינון לפי ערכים מהאקסל · " & CountRows(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))) & " מתוך " & CountRows(ddReportRows) & " עובדים · ירוק: פעילות · אדום: חריגה אפשרית"
                 X: |-
                   =16
                 Y: |-
@@ -1282,11 +1345,11 @@
                 X: |-
                   =16
                 Y: |-
-                  =128
+                  =If(App.ActiveScreen.Printing, 12, 128)
                 Width: |-
                   =Parent.Width - 32
                 Height: |-
-                  =Parent.Height - 144
+                  =Parent.Height - If(App.ActiveScreen.Printing, 24, 144)
                 Fill: |-
                   =Color.White
               Children:
@@ -1294,7 +1357,7 @@
                   Control: HtmlViewer@2.1.0
                   Properties:
                     HtmlText: |-
-                      ="<div dir='rtl' style='font-family:Arial,sans-serif;text-align:right;color:#17251f'><div style='font-size:24px;font-weight:700;margin-bottom:5px'>" & Substitute(Substitute(Substitute(Coalesce(Coalesce(ddReportTitleInput.Text, "סידור עבודה"), ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div><div style='font-size:12px;color:#64748b;margin-bottom:12px'>" & If(IsBlank(TrimEnds(ddReportDateInput.Text)), "", If(IsMatch(TrimEnds(ddReportDateInput.Text), "[0-9]{2}/[0-9]{2}/[0-9]{4}") && !IsBlank(IfError(DateValue(ddReportDateInput.Text,"en-GB"),Blank())), Text(DateValue(ddReportDateInput.Text,"en-GB"),"dd/mm/yyyy","en-GB") & " – " & Text(DateAdd(DateValue(ddReportDateInput.Text,"en-GB"),6,TimeUnit.Days),"dd/mm/yyyy","en-GB"), Substitute(Substitute(Substitute(Coalesce(ddReportDateInput.Text, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & " · ") & CountRows(Filter(ddReportRows As rr, (IsBlank(Trim(ddFilterEmployee.Text)) || Lower(Trim(ddFilterEmployee.Text)) in Lower(rr.Employee)) && (IsBlank(Trim(ddFilterManager.Text)) || Lower(Trim(ddFilterManager.Text)) in Lower(rr.Manager)) && (IsBlank(Trim(ddFilterRole.Text)) || Lower(Trim(ddFilterRole.Text)) in Lower(rr.Role)))) & " עובדים" & If(IsBlank(Trim(ddFilterManager.Text)),""," · מנהל: " & Substitute(Substitute(Substitute(Coalesce(Trim(ddFilterManager.Text), ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & If(IsBlank(Trim(ddFilterRole.Text)),""," · תפקיד: " & Substitute(Substitute(Substitute(Coalesce(Trim(ddFilterRole.Text), ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & If(IsBlank(Trim(ddFilterEmployee.Text)),""," · עובד: " & Substitute(Substitute(Substitute(Coalesce(Trim(ddFilterEmployee.Text), ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & " · הופק " & Text(Today(),"dd/mm/yyyy","en-GB") & "</div><div style='height:5px;background:#12a66b;border-radius:4px;margin-bottom:10px'></div></div><table dir='rtl' style='border-collapse:collapse;table-layout:fixed;width:100%;font-family:Arial,sans-serif;font-size:12px;color:#17251f;direction:rtl;text-align:right'><colgroup><col style='width:15%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:6.25%'></colgroup><thead><tr><th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>עובד</th>" & Concat(Sequence(7) As d, "<th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>" & Switch(d.Value, 1, "ראשון", 2, "שני", 3, "שלישי", 4, "רביעי", 5, "חמישי", 6, "שישי", 7, "שבת") & If(IsMatch(TrimEnds(ddReportDateInput.Text), "[0-9]{2}/[0-9]{2}/[0-9]{4}") && !IsBlank(IfError(DateValue(ddReportDateInput.Text,"en-GB"),Blank())), "<div style='font-size:9px;font-weight:normal;margin-top:3px'>" & Text(DateAdd(DateValue(ddReportDateInput.Text,"en-GB"), d.Value-1, TimeUnit.Days), "dd/mm", "en-GB") & "</div>", "") & "</th>") & "<th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>שעות</th></tr></thead></table>"
+                      ="<div dir='rtl' style='font-family:Arial,sans-serif;text-align:right;color:#17251f'><div style='font-size:24px;font-weight:700;margin-bottom:5px'>" & Substitute(Substitute(Substitute(Coalesce(Coalesce(ddReportTitleInput.Text, "סידור עבודה"), ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div><div style='font-size:12px;color:#64748b;margin-bottom:12px'>" & If(IsBlank(TrimEnds(ddReportDateInput.Text)), "", If(IsMatch(TrimEnds(ddReportDateInput.Text), "[0-9]{2}/[0-9]{2}/[0-9]{4}") && !IsBlank(IfError(DateValue(ddReportDateInput.Text,"en-GB"),Blank())), Text(DateValue(ddReportDateInput.Text,"en-GB"),"dd/mm/yyyy","en-GB") & " – " & Text(DateAdd(DateValue(ddReportDateInput.Text,"en-GB"),6,TimeUnit.Days),"dd/mm/yyyy","en-GB"), Substitute(Substitute(Substitute(Coalesce(ddReportDateInput.Text, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & " · ") & CountRows(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))) & " עובדים" & If(Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים",""," · מנהל: " & Substitute(Substitute(Substitute(Coalesce(ddFilterManager.Selected.Value, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & If(Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים",""," · תפקיד: " & Substitute(Substitute(Substitute(Coalesce(ddFilterRole.Selected.Value, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & If(Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים",""," · עובד: " & Substitute(Substitute(Substitute(Coalesce(ddFilterEmployee.Selected.Value, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & " · הופק " & Text(Today(),"dd/mm/yyyy","en-GB") & "</div><div style='height:5px;background:#12a66b;border-radius:4px;margin-bottom:10px'></div></div><table dir='rtl' style='border-collapse:collapse;table-layout:fixed;width:100%;font-family:Arial,sans-serif;font-size:12px;color:#17251f;direction:rtl;text-align:right'><colgroup><col style='width:15%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:6.25%'></colgroup><thead><tr><th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>עובד</th>" & Concat(Sequence(7) As d, "<th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>" & Switch(d.Value, 1, "ראשון", 2, "שני", 3, "שלישי", 4, "רביעי", 5, "חמישי", 6, "שישי", 7, "שבת") & If(IsMatch(TrimEnds(ddReportDateInput.Text), "[0-9]{2}/[0-9]{2}/[0-9]{4}") && !IsBlank(IfError(DateValue(ddReportDateInput.Text,"en-GB"),Blank())), "<div style='font-size:9px;font-weight:normal;margin-top:3px'>" & Text(DateAdd(DateValue(ddReportDateInput.Text,"en-GB"), d.Value-1, TimeUnit.Days), "dd/mm", "en-GB") & "</div>", "") & "</th>") & "<th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>שעות</th></tr></thead></table>"
                     X: |-
                       =0
                     Y: |-
@@ -1318,7 +1381,7 @@
                   Variant: VariableHeight
                   Properties:
                     Items: |-
-                      =SortByColumns(Filter(ddReportRows As rr, (IsBlank(Trim(ddFilterEmployee.Text)) || Lower(Trim(ddFilterEmployee.Text)) in Lower(rr.Employee)) && (IsBlank(Trim(ddFilterManager.Text)) || Lower(Trim(ddFilterManager.Text)) in Lower(rr.Manager)) && (IsBlank(Trim(ddFilterRole.Text)) || Lower(Trim(ddFilterRole.Text)) in Lower(rr.Role))), "RowNo", SortOrder.Ascending)
+                      =SortByColumns(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)), "RowNo", SortOrder.Ascending)
                     X: |-
                       =0
                     Y: |-
