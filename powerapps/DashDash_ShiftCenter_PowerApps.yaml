@@ -972,41 +972,6 @@
             Visible: |-
               =Coalesce(ddReportMode,false)
           Children:
-          - ddNativePrint:
-              Control: Classic/Button@2.2.0
-              Properties:
-                Text: |-
-                  ="הדפס / PDF"
-                X: |-
-                  =16
-                Y: |-
-                  =12
-                Width: |-
-                  =110
-                Height: |-
-                  =36
-                OnSelect: |-
-                  =With({selectedRows: Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))}, If(IsEmpty(selectedRows), Notify("אין תוצאות בסינון",NotificationType.Warning), If(Sum(selectedRows, EstHeight) > Max(0, ddReportPaper.Height - ddReportHeader.Height - 24), Notify("הדוח ארוך מדי להדפסה בעמוד אחד. השתמש בייצוא המלא כדי לכלול את כל העובדים.",NotificationType.Warning), Print())))
-                Tooltip: |-
-                  ="פותח את חלון ההדפסה של הדפדפן. לדוחות ארוכים השתמש בייצוא מלא."
-                Fill: |-
-                  =RGBA(12,125,86,1)
-                Color: |-
-                  =Color.White
-                BorderThickness: |-
-                  =0
-                Size: |-
-                  =11
-                RadiusTopLeft: |-
-                  =7
-                RadiusTopRight: |-
-                  =7
-                RadiusBottomLeft: |-
-                  =7
-                RadiusBottomRight: |-
-                  =7
-                Visible: |-
-                  =!App.ActiveScreen.Printing
           - ddReportBack:
               Control: Classic/Button@2.2.0
               Properties:
@@ -1015,7 +980,7 @@
                 Text: |-
                   ="עריכת ייבוא"
                 X: |-
-                  =134
+                  =246
                 Y: |-
                   =12
                 Width: |-
@@ -1046,17 +1011,17 @@
                 Visible: |-
                   =!App.ActiveScreen.Printing
                 Text: |-
-                  ="ייצוא מלא PDF/PNG"
+                  ="הפקת קובץ PDF/PNG"
                 X: |-
-                  =248
+                  =16
                 Y: |-
                   =12
                 Width: |-
-                  =146
+                  =220
                 Height: |-
                   =36
                 OnSelect: |-
-                  =If(IsEmpty(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))),Notify("אין תוצאות בסינון",NotificationType.Warning),With({header: ddReportHeader.HtmlText}, Copy("<!doctype html><html lang='he' dir='rtl'><head><meta charset='utf-8'><title>סידור עבודה</title><style>@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;margin:0;color:#17251f}table{width:100%;border-collapse:collapse;table-layout:fixed}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}td{overflow-wrap:anywhere} @media screen{body{max-width:1350px;margin:24px auto;padding:12px}} </style></head><body>" & Substitute(header, "</thead></table>", "</thead><tbody>") & Concat(SortByColumns(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)), "RowNo", SortOrder.Ascending), HtmlRow) & "</tbody></table><p style='font-size:10px;color:#64748b'>שעות ברוטו לפי טווחי השעות באקסל; ללא ניכוי הפסקות. סימון חריגה מבוסס על פעילות עם טווח שעות יחיד מול משמרת בעלת טווח יחיד. יש לאמת מול המקור.</p></body></html>"); Notify("הדוח המסונן הועתק. הדבק בכלי הייצוא המקומי ובחר PDF או PNG.",NotificationType.Success)))
+                  =If(IsEmpty(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))),Notify("אין תוצאות בסינון",NotificationType.Warning),With({header: ddReportHeader.HtmlText}, Copy("<!doctype html><html lang='he' dir='rtl'><head><meta charset='utf-8'><title>סידור עבודה</title><style>@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;margin:0;color:#17251f}table{width:100%;border-collapse:collapse;table-layout:fixed}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}td{overflow-wrap:anywhere} @media screen{body{max-width:1350px;margin:24px auto;padding:12px}} </style></head><body>" & Substitute(header, "</thead></table>", "</thead><tbody>") & Concat(SortByColumns(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)), "RowNo", SortOrder.Ascending), HtmlRow) & "</tbody></table><p style='font-size:10px;color:#64748b'>שעות ברוטו לפי טווחי השעות באקסל; ללא ניכוי הפסקות. סימון חריגה מבוסס על פעילות עם טווח שעות יחיד מול משמרת בעלת טווח יחיד. יש לאמת מול המקור.</p></body></html>"); Notify("כל השורות המסוננות הועתקו. הדבק בכלי V8 ולחץ הורד PDF מלא או צור תמונות PNG.",NotificationType.Success)))
                 Fill: |-
                   =RGBA(12,125,86,1)
                 Color: |-
@@ -1323,7 +1288,7 @@
                 Visible: |-
                   =!App.ActiveScreen.Printing
                 Text: |-
-                  ="סינון לפי ערכים מהאקסל · " & CountRows(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))) & " מתוך " & CountRows(ddReportRows) & " עובדים · ירוק: פעילות · אדום: חריגה אפשרית"
+                  ="ייצוא כולל את כל העובדים שבסינון, גם מעבר לגלילה · " & CountRows(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))) & " מתוך " & CountRows(ddReportRows) & " עובדים · ירוק: פעילות · אדום: חריגה אפשרית"
                 X: |-
                   =16
                 Y: |-
