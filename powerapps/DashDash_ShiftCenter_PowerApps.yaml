@@ -38,13 +38,13 @@
           Control: Label@2.5.1
           Properties:
             Text: |-
-              ="הדביקו טווח מאקסל: שם עובד + שבעה ימים. פעילויות נוספות ניתן לשייך לפי עובד ויום."
+              ="הדבק טווח מלא מאקסל. זיהוי אוטומטי לפי כותרות או תוכן."
             X: |-
-              =20
+              =Parent.Width / 2 + 6
             Y: |-
               =48
             Width: |-
-              =Parent.Width - 40
+              =Parent.Width / 2 - 26
             Height: |-
               =25
             Color: |-
@@ -53,6 +53,33 @@
               =11
             Align: |-
               =Align.Right
+      - ddMapInput:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: |-
+              =""
+            HintText: |-
+              ="מיפוי ידני (אופציונלי): עובד, א, ב, ג, ד, ה, ו, שבת"
+            Tooltip: |-
+              ="מספרי עמודות מהטווח שהועתק, למשל 3,4,5,6,7,8,9,10. 0 ליום חסר. השאר ריק לזיהוי אוטומטי."
+            X: |-
+              =20
+            Y: |-
+              =47
+            Width: |-
+              =Parent.Width / 2 - 26
+            Height: |-
+              =27
+            Align: |-
+              =Align.Right
+            Size: |-
+              =10
+            Mode: |-
+              =TextMode.SingleLine
+            BorderColor: |-
+              =RGBA(214,224,234,1)
+            BorderThickness: |-
+              =1
       - ddExcelLabel:
           Control: Label@2.5.1
           Properties:
@@ -101,7 +128,7 @@
             Default: |-
               =""
             HintText: |-
-              ="Ctrl+V — כולל שורת הכותרות"
+              ="Ctrl+V — כל הטבלה, כולל כותרות ועמודות נוספות"
             X: |-
               =Parent.Width / 2 + 6
             Y: |-
@@ -184,33 +211,115 @@
               =36
             OnSelect: |-
               =With(
-                  {rows: Filter(Split(Substitute(ddExcel.Text, Char(13), ""), Char(10)), !IsBlank(TrimEnds(Value)))},
-                  If(CountRows(rows) < 2,
-                      Notify("יש להדביק כותרת ולפחות שורת עובד אחת", NotificationType.Warning),
-                      If(CountRows(Split(First(rows).Value, Char(9))) <> 8 || CountIf(rows, CountRows(Split(Value, Char(9))) > 8) > 0,
-                          Notify("נדרשות 8 עמודות: עובד ועוד 7 ימים. יש להעתיק טווח מתאים מאקסל.", NotificationType.Error),
-                          With({head: Split(First(rows).Value, Char(9))},
-                              If(CountIf(head, IsBlank(TrimEnds(Value))) > 0 || CountRows(Distinct(head, TrimEnds(Value))) <> 8,
-                                  Notify("יש להשתמש בכותרות מלאות וייחודיות", NotificationType.Error),
-                                  ClearCollect(ddRows,
-                                      ForAll(Sequence(CountRows(rows)) As n,
-                                          With({cells: Split(Index(rows, n.Value).Value, Char(9))},
-                                              {RowNo: n.Value,
-                                  Employee: Coalesce(IfError(Index(cells, 1).Value, ""), ""),
-                                  D1: Coalesce(IfError(Index(cells, 2).Value, ""), ""),
-                                  D2: Coalesce(IfError(Index(cells, 3).Value, ""), ""),
-                                  D3: Coalesce(IfError(Index(cells, 4).Value, ""), ""),
-                                  D4: Coalesce(IfError(Index(cells, 5).Value, ""), ""),
-                                  D5: Coalesce(IfError(Index(cells, 6).Value, ""), ""),
-                                  D6: Coalesce(IfError(Index(cells, 7).Value, ""), ""),
-                                  D7: Coalesce(IfError(Index(cells, 8).Value, ""), "")}
+                  {lines: Filter(Split(Substitute(Substitute(ddExcel.Text, Char(13) & Char(10), Char(10)), Char(13), Char(10)), Char(10)), !IsBlank(TrimEnds(Value)))},
+                  If(IsEmpty(lines),
+                      Notify("יש להדביק טווח מאקסל", NotificationType.Warning),
+                      ClearCollect(ddRawRows,
+                          ForAll(Sequence(CountRows(lines)) As rr,
+                              {SourceRow: rr.Value, Cells: Split(Substitute(Substitute(Index(lines, rr.Value).Value, Char(8206), ""), Char(8207), ""), Char(9))}
+                          )
+                      );
+                      With({width: Max(ddRawRows, CountRows(Cells)), manual: Split(Substitute(ddMapInput.Text, " ", ""), ",")},
+                          If(width < 2,
+                              Notify("לא נמצאו טאבים בין התאים. יש להעתיק תאים ישירות מאקסל, לא טקסט רגיל או צילום.", NotificationType.Error),
+                              ClearCollect(ddHeaderCandidates,
+                                  ForAll(FirstN(ddRawRows, 15) As r,
+                                      With({tags: ForAll(Sequence(CountRows(r.Cells)) As p,
+                                          With({t: Lower(TrimEnds(Index(r.Cells, p.Value).Value))},
+                                              {Pos: p.Value,
+                                               IsEmployee: IsMatch(t, "(שם|עובד|עובד/ת|עובדים|שם עובד|שם העובד|שם העובד/ת|שם העובדת|שם מלא|שם נציג|שם הנציג|נציג|נציג/ה|נציגים|שם פרטי ומשפחה|שם ושם משפחה|שם משפחה ופרטי|employee|employee name|full name|name|agent|agent name)", MatchOptions.IgnoreCase),
+                                               DayNo: Switch(true,
+                                  IsMatch(t, "((יום[ ]*)?(ראשון|א[׳']?)|sun(day)?)([ ,.:/()-]+.*)?", MatchOptions.IgnoreCase), 1,
+                                  IsMatch(t, "((יום[ ]*)?(שני|ב[׳']?)|mon(day)?)([ ,.:/()-]+.*)?", MatchOptions.IgnoreCase), 2,
+                                  IsMatch(t, "((יום[ ]*)?(שלישי|ג[׳']?)|tue(sday)?)([ ,.:/()-]+.*)?", MatchOptions.IgnoreCase), 3,
+                                  IsMatch(t, "((יום[ ]*)?(רביעי|ד[׳']?)|wed(nesday)?)([ ,.:/()-]+.*)?", MatchOptions.IgnoreCase), 4,
+                                  IsMatch(t, "((יום[ ]*)?(חמישי|ה[׳']?)|thu(rsday)?)([ ,.:/()-]+.*)?", MatchOptions.IgnoreCase), 5,
+                                  IsMatch(t, "((יום[ ]*)?(שישי|ו[׳']?)|fri(day)?)([ ,.:/()-]+.*)?", MatchOptions.IgnoreCase), 6,
+                                  IsMatch(t, "((יום[ ]*)?(שבת|ש[׳']?)|sat(urday)?)([ ,.:/()-]+.*)?", MatchOptions.IgnoreCase), 7,
+                                  IsMatch(t, "[0-9]{1,2}[./-][0-9]{1,2}[./-][0-9]{2,4}"), IfError(Weekday(DateValue(Substitute(Substitute(t, ".", "/"), "-", "/"), "he-IL"), StartOfWeek.Sunday), 0),
+                                  0)}
+                                          )
+                                      )},
+                                      {HeaderRow: r.SourceRow, NamePos: Coalesce(LookUp(tags, IsEmployee, Pos), 0),
+                                       DayCount: CountRows(Distinct(Filter(tags, DayNo > 0), DayNo)),
+                                       P1: Coalesce(LookUp(tags, DayNo = 1, Pos), 0), P2: Coalesce(LookUp(tags, DayNo = 2, Pos), 0), P3: Coalesce(LookUp(tags, DayNo = 3, Pos), 0), P4: Coalesce(LookUp(tags, DayNo = 4, Pos), 0), P5: Coalesce(LookUp(tags, DayNo = 5, Pos), 0), P6: Coalesce(LookUp(tags, DayNo = 6, Pos), 0), P7: Coalesce(LookUp(tags, DayNo = 7, Pos), 0)}
+                                      )
+                                  )
+                              );
+                              ClearCollect(ddActiveMap, Filter(Table({HeaderRow: 0, NamePos: 0, P1: 0, P2: 0, P3: 0, P4: 0, P5: 0, P6: 0, P7: 0, ModeName: ""}), false));
+                              If(!IsBlank(TrimEnds(ddMapInput.Text)),
+                                  If(CountRows(manual) <> 8 || CountIf(manual, !IsMatch(Value, "[0-9]+")) > 0,
+                                      Notify("מיפוי ידני: 8 מספרים מופרדים בפסיקים (עובד, ראשון עד שבת). 0 ליום חסר.", NotificationType.Error),
+                                      If(CountIf(manual As item, IfError(Value(item.Value) > width, true)) > 0 || Value(First(manual).Value) < 1 || CountRows(Distinct(Filter(manual As item, Value(item.Value) > 0), Value)) <> CountIf(manual As item, Value(item.Value) > 0) || CountIf(manual As item, Value(item.Value) > 0) < 2,
+                                          Notify("יש לבחור עמודות קיימות וייחודיות; 0 מותר רק ליום חסר.", NotificationType.Error),
+                                          Collect(ddActiveMap, {HeaderRow: 0, NamePos: Value(First(manual).Value), P1: Value(Index(manual, 2).Value), P2: Value(Index(manual, 3).Value), P3: Value(Index(manual, 4).Value), P4: Value(Index(manual, 5).Value), P5: Value(Index(manual, 6).Value), P6: Value(Index(manual, 7).Value), P7: Value(Index(manual, 8).Value), ModeName: "ידני"})
+                                      )
+                                  ),
+                                  With({header: First(SortByColumns(Filter(ddHeaderCandidates, NamePos > 0 && DayCount >= 5), "DayCount", SortOrder.Descending, "HeaderRow", SortOrder.Ascending))},
+                                      If(!IsBlank(header.NamePos),
+                                          Collect(ddActiveMap, {HeaderRow: header.HeaderRow, NamePos: header.NamePos, P1: header.P1, P2: header.P2, P3: header.P3, P4: header.P4, P5: header.P5, P6: header.P6, P7: header.P7, ModeName: "כותרות"}),
+                                          If(width >= 8,
+                                              ClearCollect(ddColumnStats,
+                                                  ForAll(Sequence(width) As p,
+                                                      With({samples: ForAll(ddRawRows As rr, {T: Coalesce(IfError(TrimEnds(Index(rr.Cells, p.Value).Value), ""), "")})},
+                                                          {Pos: p.Value,
+                                                           ShiftHits: CountIf(samples As a, (IsMatch(a.T, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(a.T, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase))),
+                                                           OtherHits: CountIf(samples As a, !IsBlank(a.T) && !(IsMatch(a.T, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(a.T, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase))),
+                                                           NameHits: CountIf(samples As a, IsMatch(a.T, "[א-ת]+([ -]+[א-ת]+)+") && !(IsMatch(a.T, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(a.T, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)))}
+                                                      )
+                                                  )
+                                              );
+                                              ClearCollect(ddWindows,
+                                                  Ungroup(ForAll(Sequence(width - 6) As w,
+                                                      With({block: Filter(ddColumnStats As c, c.Pos >= w.Value && c.Pos <= w.Value + 6)},
+                                                          {Candidates: ForAll(Filter(ddColumnStats As c, c.Pos = w.Value - 1 || c.Pos = w.Value + 7) As nm,
+                                                              {StartCol: w.Value, NamePos: nm.Pos,
+                                                               DayHits: CountIf(block, ShiftHits > 0),
+                                                               Score: Sum(block, ShiftHits) * 4 - Sum(block, OtherHits) * 3 + nm.NameHits * 2 - nm.ShiftHits * 5,
+                                                               NameHits: nm.NameHits, NameOther: nm.OtherHits, NameShift: nm.ShiftHits}
+                                                          )}
+                                                      )
+                                                  ), Candidates)
+                                              );
+                                              With({ranked: SortByColumns(Filter(ddWindows, DayHits >= 4 && NameHits >= 1 && NameHits * 2 >= NameOther && NameShift = 0), "Score", SortOrder.Descending)},
+                                                  If(!IsEmpty(ranked),
+                                                      With({best: First(ranked)},
+                                                          If(CountIf(ranked, Score = best.Score) = 1 && best.Score > 0,
+                                                              Collect(ddActiveMap, {HeaderRow: 0, NamePos: best.NamePos, P1: best.StartCol + 0, P2: best.StartCol + 1, P3: best.StartCol + 2, P4: best.StartCol + 3, P5: best.StartCol + 4, P6: best.StartCol + 5, P7: best.StartCol + 6, ModeName: "הערכה לפי תוכן"})
+                                                          )
+                                                      )
+                                                  )
+                                              )
                                           )
                                       )
-                                  );
-                                  RemoveIf(ddRows, RowNo > 1 && IsBlank(TrimEnds(Employee)));
-                                  ClearCollect(ddEvents, Filter(Table({EmployeeKey: "", DayKey: "", Note: ""}), false));
-                                  UpdateContext({ddName: "", ddDay: "", ddShift: ""});
-                                  Notify("טבלת המשמרות נוצרה", NotificationType.Success)
+                                  )
+                              );
+                              If(IsEmpty(ddActiveMap),
+                                  Notify("לא זוהה מבנה חד-משמעי. העתק גם כותרות ימים ושם עובד, או הזן מיפוי עמודות ידני.", NotificationType.Warning),
+                                  With({m: First(ddActiveMap)},
+                                      ClearCollect(ddMappedRows,
+                                          ForAll(Filter(ddRawRows, SourceRow > m.HeaderRow) As rr,
+                                              {RowNo: rr.SourceRow + 1, Employee: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.NamePos).Value), ""), ""),
+                                    D1: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.P1).Value), ""), ""),
+                                    D2: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.P2).Value), ""), ""),
+                                    D3: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.P3).Value), ""), ""),
+                                    D4: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.P4).Value), ""), ""),
+                                    D5: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.P5).Value), ""), ""),
+                                    D6: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.P6).Value), ""), ""),
+                                    D7: Coalesce(IfError(TrimEnds(Index(rr.Cells, m.P7).Value), ""), "")}
+                                          )
+                                      );
+                                      RemoveIf(ddMappedRows As s, IsBlank(s.Employee) || IsMatch(s.Employee, "(שם|עובד|עובד/ת|עובדים|שם עובד|שם העובד|שם העובד/ת|שם העובדת|שם מלא|שם נציג|שם הנציג|נציג|נציג/ה|נציגים|שם פרטי ומשפחה|שם ושם משפחה|שם משפחה ופרטי|employee|employee name|full name|name|agent|agent name)", MatchOptions.IgnoreCase) || IsMatch(s.Employee, "(סה.?כ|סך הכל|סיכום|total)", MatchOptions.IgnoreCase) ||
+                                          (m.HeaderRow = 0 && !((IsMatch(s.D1, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(s.D1, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)) || (IsMatch(s.D2, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(s.D2, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)) || (IsMatch(s.D3, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(s.D3, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)) || (IsMatch(s.D4, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(s.D4, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)) || (IsMatch(s.D5, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(s.D5, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)) || (IsMatch(s.D6, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(s.D6, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)) || (IsMatch(s.D7, "[0-9]{1,2}:[0-9]{2}", MatchOptions.Contains) || IsMatch(s.D7, "(חופש|חופשה|מחלה|חג|מילואים|שבתון|היעדרות|העדרות|יום חופש|לא עובד|off|vacation|sick|holiday|leave|יום חופשי|חופש שבועי|חופשה שנתית|לא משובץ)([ ]*\(.*\))?", MatchOptions.IgnoreCase)))));
+                                      If(IsEmpty(ddMappedRows),
+                                          Notify("לא נמצאו שורות עובדים במיפוי. יש לבדוק את מספרי העמודות.", NotificationType.Warning),
+                                          ClearCollect(ddRows, {RowNo: 1, Employee: "עובד", D1: "ראשון", D2: "שני", D3: "שלישי", D4: "רביעי", D5: "חמישי", D6: "שישי", D7: "שבת"});
+                                          Collect(ddRows, ddMappedRows);
+                                          ClearCollect(ddEvents, Filter(Table({EmployeeKey: "", DayKey: "", Note: ""}), false));
+                                          UpdateContext({ddName: "", ddDay: "", ddShift: "", ddMapStatus: m.ModeName & " | עובד " & m.NamePos & " | ימים " & m.P1 & "," & m.P2 & "," & m.P3 & "," & m.P4 & "," & m.P5 & "," & m.P6 & "," & m.P7});
+                                          Notify("נוצרה טבלה: " & CountRows(ddMappedRows) & " עובדים. " & If(m.ModeName = "הערכה לפי תוכן", "יש לוודא שהימים מתחילים בראשון.", "מיפוי: " & m.ModeName), If(m.ModeName = "הערכה לפי תוכן", NotificationType.Warning, NotificationType.Success))
+                                      )
+                                  )
                               )
                           )
                       )
@@ -336,7 +445,7 @@
             Height: |-
               =34
             OnSelect: |-
-              =Clear(ddRows); Clear(ddEvents); Clear(ddStageEvents); UpdateContext({ddName: "", ddDay: "", ddShift: ""}); Reset(ddExcel); Reset(ddNotes); Reset(ddSearch)
+              =Clear(ddRows); Clear(ddEvents); Clear(ddStageEvents); UpdateContext({ddName: "", ddDay: "", ddShift: ""}); Reset(ddExcel); Reset(ddNotes); Reset(ddSearch); Reset(ddMapInput); UpdateContext({ddMapStatus: ""}); Clear(ddRawRows); Clear(ddMappedRows); Clear(ddActiveMap)
             Fill: |-
               =Color.White
             Color: |-
@@ -396,7 +505,7 @@
           Control: Label@2.5.1
           Properties:
             Text: |-
-              ="עובדים: " & Max(0, CountRows(ddRows)-1)
+              ="עובדים: " & Max(0, CountRows(ddRows)-1) & If(IsBlank(ddMapStatus), "", " | " & ddMapStatus)
             X: |-
               =236
             Y: |-
