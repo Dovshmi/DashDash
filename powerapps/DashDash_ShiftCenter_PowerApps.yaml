@@ -1,0 +1,1033 @@
+- DashDashShiftCenter:
+    Control: GroupContainer@1.3.0
+    Variant: ManualLayout
+    Properties:
+      X: |-
+        =0
+      Y: |-
+        =0
+      Width: |-
+        =Parent.Width
+      Height: |-
+        =Parent.Height
+      Fill: |-
+        =RGBA(244,247,251,1)
+    Children:
+      - ddTitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              ="מרכז משמרות | DashDash"
+            X: |-
+              =20
+            Y: |-
+              =12
+            Width: |-
+              =Parent.Width - 40
+            Height: |-
+              =35
+            Color: |-
+              =RGBA(20,36,57,1)
+            Size: |-
+              =22
+            Align: |-
+              =Align.Right
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddSubtitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              ="הדביקו טווח מאקסל: שם עובד + שבעה ימים. פעילויות נוספות ניתן לשייך לפי עובד ויום."
+            X: |-
+              =20
+            Y: |-
+              =48
+            Width: |-
+              =Parent.Width - 40
+            Height: |-
+              =25
+            Color: |-
+              =RGBA(93,112,131,1)
+            Size: |-
+              =11
+            Align: |-
+              =Align.Right
+      - ddExcelLabel:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              ="1. טבלת משמרות (Excel)"
+            X: |-
+              =Parent.Width / 2 + 6
+            Y: |-
+              =78
+            Width: |-
+              =Parent.Width / 2 - 26
+            Height: |-
+              =24
+            Color: |-
+              =RGBA(30,47,65,1)
+            Size: |-
+              =12
+            Align: |-
+              =Align.Right
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddNotesLabel:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              ="2. פעילויות: עובד | יום | פעילות"
+            X: |-
+              =20
+            Y: |-
+              =78
+            Width: |-
+              =Parent.Width / 2 - 26
+            Height: |-
+              =24
+            Color: |-
+              =RGBA(30,47,65,1)
+            Size: |-
+              =12
+            Align: |-
+              =Align.Right
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddExcel:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: |-
+              =""
+            HintText: |-
+              ="Ctrl+V — כולל שורת הכותרות"
+            X: |-
+              =Parent.Width / 2 + 6
+            Y: |-
+              =104
+            Width: |-
+              =Parent.Width / 2 - 26
+            Height: |-
+              =96
+            Mode: |-
+              =TextMode.MultiLine
+            Align: |-
+              =Align.Right
+            Size: |-
+              =11
+            Color: |-
+              =RGBA(30,47,65,1)
+            Fill: |-
+              =Color.White
+            BorderColor: |-
+              =RGBA(214,224,234,1)
+            BorderThickness: |-
+              =1
+            RadiusTopLeft: |-
+              =5
+            RadiusTopRight: |-
+              =5
+            RadiusBottomLeft: |-
+              =5
+            RadiusBottomRight: |-
+              =5
+      - ddNotes:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: |-
+              =""
+            HintText: |-
+              ="Ctrl+V — שלוש עמודות מאקסל; * = כל העובדים"
+            X: |-
+              =20
+            Y: |-
+              =104
+            Width: |-
+              =Parent.Width / 2 - 26
+            Height: |-
+              =96
+            Mode: |-
+              =TextMode.MultiLine
+            Align: |-
+              =Align.Right
+            Size: |-
+              =11
+            Color: |-
+              =RGBA(30,47,65,1)
+            Fill: |-
+              =Color.White
+            BorderColor: |-
+              =RGBA(214,224,234,1)
+            BorderThickness: |-
+              =1
+            RadiusTopLeft: |-
+              =5
+            RadiusTopRight: |-
+              =5
+            RadiusBottomLeft: |-
+              =5
+            RadiusBottomRight: |-
+              =5
+      - ddGenerate:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: |-
+              ="צור טבלה"
+            X: |-
+              =Parent.Width - 166
+            Y: |-
+              =208
+            Width: |-
+              =146
+            Height: |-
+              =36
+            OnSelect: |-
+              =With(
+                  {rows: Filter(Split(Substitute(ddExcel.Text, Char(13), ""), Char(10)), !IsBlank(TrimEnds(Value)))},
+                  If(CountRows(rows) < 2,
+                      Notify("יש להדביק כותרת ולפחות שורת עובד אחת", NotificationType.Warning),
+                      If(CountRows(Split(First(rows).Value, Char(9))) <> 8 || CountIf(rows, CountRows(Split(Value, Char(9))) > 8) > 0,
+                          Notify("נדרשות 8 עמודות: עובד ועוד 7 ימים. יש להעתיק טווח מתאים מאקסל.", NotificationType.Error),
+                          With({head: Split(First(rows).Value, Char(9))},
+                              If(CountIf(head, IsBlank(TrimEnds(Value))) > 0 || CountRows(Distinct(head, TrimEnds(Value))) <> 8,
+                                  Notify("יש להשתמש בכותרות מלאות וייחודיות", NotificationType.Error),
+                                  ClearCollect(ddRows,
+                                      ForAll(Sequence(CountRows(rows)) As n,
+                                          With({cells: Split(Index(rows, n.Value).Value, Char(9))},
+                                              {RowNo: n.Value,
+                                  Employee: Coalesce(IfError(Index(cells, 1).Value, ""), ""),
+                                  D1: Coalesce(IfError(Index(cells, 2).Value, ""), ""),
+                                  D2: Coalesce(IfError(Index(cells, 3).Value, ""), ""),
+                                  D3: Coalesce(IfError(Index(cells, 4).Value, ""), ""),
+                                  D4: Coalesce(IfError(Index(cells, 5).Value, ""), ""),
+                                  D5: Coalesce(IfError(Index(cells, 6).Value, ""), ""),
+                                  D6: Coalesce(IfError(Index(cells, 7).Value, ""), ""),
+                                  D7: Coalesce(IfError(Index(cells, 8).Value, ""), "")}
+                                          )
+                                      )
+                                  );
+                                  RemoveIf(ddRows, RowNo > 1 && IsBlank(TrimEnds(Employee)));
+                                  ClearCollect(ddEvents, Filter(Table({EmployeeKey: "", DayKey: "", Note: ""}), false));
+                                  UpdateContext({ddName: "", ddDay: "", ddShift: ""});
+                                  Notify("טבלת המשמרות נוצרה", NotificationType.Success)
+                              )
+                          )
+                      )
+                  )
+              )
+            Fill: |-
+              =RGBA(0,107,178,1)
+            Color: |-
+              =Color.White
+            BorderThickness: |-
+              =0
+            Size: |-
+              =12
+            RadiusTopLeft: |-
+              =5
+            RadiusTopRight: |-
+              =5
+            RadiusBottomLeft: |-
+              =5
+            RadiusBottomRight: |-
+              =5
+      - ddMerge:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: |-
+              ="שייך פעילויות"
+            X: |-
+              =Parent.Width / 2 - 166
+            Y: |-
+              =208
+            Width: |-
+              =146
+            Height: |-
+              =36
+            OnSelect: |-
+              =If(CountRows(ddRows) < 2,
+                  Notify("יש ליצור תחילה טבלת משמרות", NotificationType.Warning),
+                  With({rows: Filter(Split(Substitute(ddNotes.Text, Char(13), ""), Char(10)), !IsBlank(TrimEnds(Value)))},
+                      If(IsEmpty(rows),
+                          Notify("יש להדביק פעילויות בפורמט עובד, יום, פעילות", NotificationType.Warning),
+                          If(CountIf(rows, CountRows(Split(Value, Char(9))) <> 3) > 0,
+                              Notify("כל שורת פעילות חייבת להכיל 3 עמודות מופרדות בטאב", NotificationType.Error),
+                              ClearCollect(ddStageEvents,
+                                  ForAll(rows As r,
+                                      With({c: Split(r.Value, Char(9))},
+                                          {EmployeeKey: Lower(TrimEnds(Index(c, 1).Value)), DayKey: Lower(TrimEnds(Index(c, 2).Value)), Note: TrimEnds(Index(c, 3).Value)}
+                                      )
+                                  )
+                              );
+                              RemoveIf(ddStageEvents, EmployeeKey = "עובד" && DayKey = "יום" && Note = "פעילות");
+                              With({h: LookUp(ddRows, RowNo = 1)},
+                                  If(CountIf(ddStageEvents As e,
+                                      IsBlank(e.Note) || !(e.DayKey in [Lower(TrimEnds(h.D1)), Lower(TrimEnds(h.D2)), Lower(TrimEnds(h.D3)), Lower(TrimEnds(h.D4)), Lower(TrimEnds(h.D5)), Lower(TrimEnds(h.D6)), Lower(TrimEnds(h.D7))]) ||
+                                      (e.EmployeeKey <> "*" && IsBlank(LookUp(ddRows As s, s.RowNo > 1 && Lower(TrimEnds(s.Employee)) = e.EmployeeKey, s.Employee)))
+                                  ) > 0,
+                                      Notify("נמצאו פעילויות ללא התאמה. בדקו שמות עובדים וכותרות ימים.", NotificationType.Error),
+                                      ClearCollect(ddEvents, ddStageEvents);
+                                      Notify("הפעילויות שויכו לטבלה", NotificationType.Success)
+                                  )
+                              )
+                          )
+                      )
+                  )
+              )
+            Fill: |-
+              =RGBA(0,107,178,1)
+            Color: |-
+              =Color.White
+            BorderThickness: |-
+              =0
+            Size: |-
+              =12
+            RadiusTopLeft: |-
+              =5
+            RadiusTopRight: |-
+              =5
+            RadiusBottomLeft: |-
+              =5
+            RadiusBottomRight: |-
+              =5
+      - ddCopy:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: |-
+              ="העתק טבלה"
+            X: |-
+              =20
+            Y: |-
+              =252
+            Width: |-
+              =122
+            Height: |-
+              =34
+            OnSelect: |-
+              =If(CountRows(ddRows) < 2, Notify("אין טבלה להעתקה", NotificationType.Warning), Copy(Concat(SortByColumns(ddRows, "RowNo", SortOrder.Ascending), Employee & Char(9) & D1 & Char(9) & D2 & Char(9) & D3 & Char(9) & D4 & Char(9) & D5 & Char(9) & D6 & Char(9) & D7, Char(10))))
+            Fill: |-
+              =RGBA(20,36,57,1)
+            Color: |-
+              =Color.White
+            BorderThickness: |-
+              =0
+            Size: |-
+              =12
+            RadiusTopLeft: |-
+              =5
+            RadiusTopRight: |-
+              =5
+            RadiusBottomLeft: |-
+              =5
+            RadiusBottomRight: |-
+              =5
+      - ddClear:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: |-
+              ="נקה"
+            X: |-
+              =150
+            Y: |-
+              =252
+            Width: |-
+              =75
+            Height: |-
+              =34
+            OnSelect: |-
+              =Clear(ddRows); Clear(ddEvents); Clear(ddStageEvents); UpdateContext({ddName: "", ddDay: "", ddShift: ""}); Reset(ddExcel); Reset(ddNotes); Reset(ddSearch)
+            Fill: |-
+              =Color.White
+            Color: |-
+              =RGBA(30,47,65,1)
+            BorderThickness: |-
+              =1
+            Size: |-
+              =12
+            RadiusTopLeft: |-
+              =5
+            RadiusTopRight: |-
+              =5
+            RadiusBottomLeft: |-
+              =5
+            RadiusBottomRight: |-
+              =5
+            BorderColor: |-
+              =RGBA(214,224,234,1)
+      - ddSearch:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: |-
+              =""
+            HintText: |-
+              ="חיפוש עובד או משמרת"
+            X: |-
+              =Parent.Width - 270
+            Y: |-
+              =252
+            Width: |-
+              =250
+            Height: |-
+              =34
+            Mode: |-
+              =TextMode.SingleLine
+            Align: |-
+              =Align.Right
+            Size: |-
+              =11
+            Color: |-
+              =RGBA(30,47,65,1)
+            Fill: |-
+              =Color.White
+            BorderColor: |-
+              =RGBA(214,224,234,1)
+            BorderThickness: |-
+              =1
+            RadiusTopLeft: |-
+              =5
+            RadiusTopRight: |-
+              =5
+            RadiusBottomLeft: |-
+              =5
+            RadiusBottomRight: |-
+              =5
+      - ddCount:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              ="עובדים: " & Max(0, CountRows(ddRows)-1)
+            X: |-
+              =236
+            Y: |-
+              =252
+            Width: |-
+              =Max(0, Parent.Width - 516)
+            Height: |-
+              =34
+            Color: |-
+              =RGBA(93,112,131,1)
+            Size: |-
+              =11
+            Align: |-
+              =Align.Right
+      - ddHeaderEmployee:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              =Coalesce(LookUp(ddRows, RowNo = 1, Employee), "עובד")
+            X: |-
+              =20 + (Parent.Width - 56) * 0.80
+            Y: |-
+              =294
+            Width: |-
+              =((Parent.Width - 56) * 0.20)
+            Height: |-
+              =34
+            Color: |-
+              =Color.White
+            Size: |-
+              =12
+            Align: |-
+              =Align.Right
+            Fill: |-
+              =RGBA(20,36,57,1)
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddHeader1:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              =Coalesce(LookUp(ddRows, RowNo = 1, D1), "ראשון")
+            X: |-
+              =20 + ((Parent.Width - 56) * 0.80 / 7) * 6
+            Y: |-
+              =294
+            Width: |-
+              =((Parent.Width - 56) * 0.80 / 7)
+            Height: |-
+              =34
+            Color: |-
+              =Color.White
+            Size: |-
+              =11
+            Align: |-
+              =Align.Center
+            Fill: |-
+              =RGBA(20,36,57,1)
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddHeader2:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              =Coalesce(LookUp(ddRows, RowNo = 1, D2), "שני")
+            X: |-
+              =20 + ((Parent.Width - 56) * 0.80 / 7) * 5
+            Y: |-
+              =294
+            Width: |-
+              =((Parent.Width - 56) * 0.80 / 7)
+            Height: |-
+              =34
+            Color: |-
+              =Color.White
+            Size: |-
+              =11
+            Align: |-
+              =Align.Center
+            Fill: |-
+              =RGBA(20,36,57,1)
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddHeader3:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              =Coalesce(LookUp(ddRows, RowNo = 1, D3), "שלישי")
+            X: |-
+              =20 + ((Parent.Width - 56) * 0.80 / 7) * 4
+            Y: |-
+              =294
+            Width: |-
+              =((Parent.Width - 56) * 0.80 / 7)
+            Height: |-
+              =34
+            Color: |-
+              =Color.White
+            Size: |-
+              =11
+            Align: |-
+              =Align.Center
+            Fill: |-
+              =RGBA(20,36,57,1)
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddHeader4:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              =Coalesce(LookUp(ddRows, RowNo = 1, D4), "רביעי")
+            X: |-
+              =20 + ((Parent.Width - 56) * 0.80 / 7) * 3
+            Y: |-
+              =294
+            Width: |-
+              =((Parent.Width - 56) * 0.80 / 7)
+            Height: |-
+              =34
+            Color: |-
+              =Color.White
+            Size: |-
+              =11
+            Align: |-
+              =Align.Center
+            Fill: |-
+              =RGBA(20,36,57,1)
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddHeader5:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              =Coalesce(LookUp(ddRows, RowNo = 1, D5), "חמישי")
+            X: |-
+              =20 + ((Parent.Width - 56) * 0.80 / 7) * 2
+            Y: |-
+              =294
+            Width: |-
+              =((Parent.Width - 56) * 0.80 / 7)
+            Height: |-
+              =34
+            Color: |-
+              =Color.White
+            Size: |-
+              =11
+            Align: |-
+              =Align.Center
+            Fill: |-
+              =RGBA(20,36,57,1)
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddHeader6:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              =Coalesce(LookUp(ddRows, RowNo = 1, D6), "שישי")
+            X: |-
+              =20 + ((Parent.Width - 56) * 0.80 / 7) * 1
+            Y: |-
+              =294
+            Width: |-
+              =((Parent.Width - 56) * 0.80 / 7)
+            Height: |-
+              =34
+            Color: |-
+              =Color.White
+            Size: |-
+              =11
+            Align: |-
+              =Align.Center
+            Fill: |-
+              =RGBA(20,36,57,1)
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddHeader7:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              =Coalesce(LookUp(ddRows, RowNo = 1, D7), "שבת")
+            X: |-
+              =20 + ((Parent.Width - 56) * 0.80 / 7) * 0
+            Y: |-
+              =294
+            Width: |-
+              =((Parent.Width - 56) * 0.80 / 7)
+            Height: |-
+              =34
+            Color: |-
+              =Color.White
+            Size: |-
+              =11
+            Align: |-
+              =Align.Center
+            Fill: |-
+              =RGBA(20,36,57,1)
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddGallery:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            Items: |-
+              =SortByColumns(Filter(ddRows, RowNo > 1 && (IsBlank(TrimEnds(ddSearch.Text)) || Lower(TrimEnds(ddSearch.Text)) in Lower(Employee & " " & D1 & " " & D2 & " " & D3 & " " & D4 & " " & D5 & " " & D6 & " " & D7))), "RowNo", SortOrder.Ascending)
+            X: |-
+              =20
+            Y: |-
+              =328
+            Width: |-
+              =Parent.Width - 40
+            Height: |-
+              =Max(80, Parent.Height - 466)
+            TemplateSize: |-
+              =46
+            TemplatePadding: |-
+              =0
+            ShowScrollbar: |-
+              =true
+            AccessibleLabel: |-
+              ="טבלת משמרות"
+          Children:
+            - ddEmployeeCell:
+                Control: Label@2.5.1
+                Properties:
+                  Text: |-
+                    =ThisItem.Employee
+                  X: |-
+                    =(Parent.Width - 16) * 0.80
+                  Y: |-
+                    =0
+                  Width: |-
+                    =((Parent.Width - 16) * 0.20)
+                  Height: |-
+                    =45
+                  Color: |-
+                    =RGBA(30,47,65,1)
+                  Size: |-
+                    =11
+                  Align: |-
+                    =Align.Right
+                  Fill: |-
+                    =Color.White
+                  BorderColor: |-
+                    =RGBA(214,224,234,1)
+                  BorderThickness: |-
+                    =1
+                  FontWeight: |-
+                    =FontWeight.Semibold
+            - ddCell1:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: |-
+                    =Coalesce(ThisItem.D1, "—") & If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D1))))) > 0, " •", "")
+                  X: |-
+                    =((Parent.Width - 16) * 0.80 / 7) * 6
+                  Y: |-
+                    =0
+                  Width: |-
+                    =((Parent.Width - 16) * 0.80 / 7)
+                  Height: |-
+                    =45
+                  OnSelect: |-
+                    =UpdateContext({ddName: ThisItem.Employee, ddDay: LookUp(ddRows, RowNo = 1, D1), ddShift: ThisItem.D1})
+                  Fill: |-
+                    =If(ddName = ThisItem.Employee && ddDay = LookUp(ddRows, RowNo = 1, D1), RGBA(189,225,250,1), If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D1))))) > 0, RGBA(230,244,253,1), If(Mod(ThisItem.RowNo, 2) = 0, Color.White, RGBA(244,247,251,1))))
+                  Color: |-
+                    =RGBA(30,47,65,1)
+                  BorderThickness: |-
+                    =1
+                  Size: |-
+                    =10
+                  RadiusTopLeft: |-
+                    =0
+                  RadiusTopRight: |-
+                    =0
+                  RadiusBottomLeft: |-
+                    =0
+                  RadiusBottomRight: |-
+                    =0
+                  HoverFill: |-
+                    =RGBA(206,231,248,1)
+                  HoverColor: |-
+                    =RGBA(30,47,65,1)
+                  PressedFill: |-
+                    =RGBA(173,216,243,1)
+                  PressedColor: |-
+                    =RGBA(30,47,65,1)
+                  BorderColor: |-
+                    =RGBA(214,224,234,1)
+                  Tooltip: |-
+                    =Coalesce(ThisItem.D1, "ללא משמרת") & If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D1))))) > 0, Char(10) & Concat(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D1)))), Note, Char(10)), "")
+            - ddCell2:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: |-
+                    =Coalesce(ThisItem.D2, "—") & If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D2))))) > 0, " •", "")
+                  X: |-
+                    =((Parent.Width - 16) * 0.80 / 7) * 5
+                  Y: |-
+                    =0
+                  Width: |-
+                    =((Parent.Width - 16) * 0.80 / 7)
+                  Height: |-
+                    =45
+                  OnSelect: |-
+                    =UpdateContext({ddName: ThisItem.Employee, ddDay: LookUp(ddRows, RowNo = 1, D2), ddShift: ThisItem.D2})
+                  Fill: |-
+                    =If(ddName = ThisItem.Employee && ddDay = LookUp(ddRows, RowNo = 1, D2), RGBA(189,225,250,1), If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D2))))) > 0, RGBA(230,244,253,1), If(Mod(ThisItem.RowNo, 2) = 0, Color.White, RGBA(244,247,251,1))))
+                  Color: |-
+                    =RGBA(30,47,65,1)
+                  BorderThickness: |-
+                    =1
+                  Size: |-
+                    =10
+                  RadiusTopLeft: |-
+                    =0
+                  RadiusTopRight: |-
+                    =0
+                  RadiusBottomLeft: |-
+                    =0
+                  RadiusBottomRight: |-
+                    =0
+                  HoverFill: |-
+                    =RGBA(206,231,248,1)
+                  HoverColor: |-
+                    =RGBA(30,47,65,1)
+                  PressedFill: |-
+                    =RGBA(173,216,243,1)
+                  PressedColor: |-
+                    =RGBA(30,47,65,1)
+                  BorderColor: |-
+                    =RGBA(214,224,234,1)
+                  Tooltip: |-
+                    =Coalesce(ThisItem.D2, "ללא משמרת") & If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D2))))) > 0, Char(10) & Concat(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D2)))), Note, Char(10)), "")
+            - ddCell3:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: |-
+                    =Coalesce(ThisItem.D3, "—") & If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D3))))) > 0, " •", "")
+                  X: |-
+                    =((Parent.Width - 16) * 0.80 / 7) * 4
+                  Y: |-
+                    =0
+                  Width: |-
+                    =((Parent.Width - 16) * 0.80 / 7)
+                  Height: |-
+                    =45
+                  OnSelect: |-
+                    =UpdateContext({ddName: ThisItem.Employee, ddDay: LookUp(ddRows, RowNo = 1, D3), ddShift: ThisItem.D3})
+                  Fill: |-
+                    =If(ddName = ThisItem.Employee && ddDay = LookUp(ddRows, RowNo = 1, D3), RGBA(189,225,250,1), If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D3))))) > 0, RGBA(230,244,253,1), If(Mod(ThisItem.RowNo, 2) = 0, Color.White, RGBA(244,247,251,1))))
+                  Color: |-
+                    =RGBA(30,47,65,1)
+                  BorderThickness: |-
+                    =1
+                  Size: |-
+                    =10
+                  RadiusTopLeft: |-
+                    =0
+                  RadiusTopRight: |-
+                    =0
+                  RadiusBottomLeft: |-
+                    =0
+                  RadiusBottomRight: |-
+                    =0
+                  HoverFill: |-
+                    =RGBA(206,231,248,1)
+                  HoverColor: |-
+                    =RGBA(30,47,65,1)
+                  PressedFill: |-
+                    =RGBA(173,216,243,1)
+                  PressedColor: |-
+                    =RGBA(30,47,65,1)
+                  BorderColor: |-
+                    =RGBA(214,224,234,1)
+                  Tooltip: |-
+                    =Coalesce(ThisItem.D3, "ללא משמרת") & If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D3))))) > 0, Char(10) & Concat(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D3)))), Note, Char(10)), "")
+            - ddCell4:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: |-
+                    =Coalesce(ThisItem.D4, "—") & If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D4))))) > 0, " •", "")
+                  X: |-
+                    =((Parent.Width - 16) * 0.80 / 7) * 3
+                  Y: |-
+                    =0
+                  Width: |-
+                    =((Parent.Width - 16) * 0.80 / 7)
+                  Height: |-
+                    =45
+                  OnSelect: |-
+                    =UpdateContext({ddName: ThisItem.Employee, ddDay: LookUp(ddRows, RowNo = 1, D4), ddShift: ThisItem.D4})
+                  Fill: |-
+                    =If(ddName = ThisItem.Employee && ddDay = LookUp(ddRows, RowNo = 1, D4), RGBA(189,225,250,1), If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D4))))) > 0, RGBA(230,244,253,1), If(Mod(ThisItem.RowNo, 2) = 0, Color.White, RGBA(244,247,251,1))))
+                  Color: |-
+                    =RGBA(30,47,65,1)
+                  BorderThickness: |-
+                    =1
+                  Size: |-
+                    =10
+                  RadiusTopLeft: |-
+                    =0
+                  RadiusTopRight: |-
+                    =0
+                  RadiusBottomLeft: |-
+                    =0
+                  RadiusBottomRight: |-
+                    =0
+                  HoverFill: |-
+                    =RGBA(206,231,248,1)
+                  HoverColor: |-
+                    =RGBA(30,47,65,1)
+                  PressedFill: |-
+                    =RGBA(173,216,243,1)
+                  PressedColor: |-
+                    =RGBA(30,47,65,1)
+                  BorderColor: |-
+                    =RGBA(214,224,234,1)
+                  Tooltip: |-
+                    =Coalesce(ThisItem.D4, "ללא משמרת") & If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D4))))) > 0, Char(10) & Concat(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D4)))), Note, Char(10)), "")
+            - ddCell5:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: |-
+                    =Coalesce(ThisItem.D5, "—") & If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D5))))) > 0, " •", "")
+                  X: |-
+                    =((Parent.Width - 16) * 0.80 / 7) * 2
+                  Y: |-
+                    =0
+                  Width: |-
+                    =((Parent.Width - 16) * 0.80 / 7)
+                  Height: |-
+                    =45
+                  OnSelect: |-
+                    =UpdateContext({ddName: ThisItem.Employee, ddDay: LookUp(ddRows, RowNo = 1, D5), ddShift: ThisItem.D5})
+                  Fill: |-
+                    =If(ddName = ThisItem.Employee && ddDay = LookUp(ddRows, RowNo = 1, D5), RGBA(189,225,250,1), If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D5))))) > 0, RGBA(230,244,253,1), If(Mod(ThisItem.RowNo, 2) = 0, Color.White, RGBA(244,247,251,1))))
+                  Color: |-
+                    =RGBA(30,47,65,1)
+                  BorderThickness: |-
+                    =1
+                  Size: |-
+                    =10
+                  RadiusTopLeft: |-
+                    =0
+                  RadiusTopRight: |-
+                    =0
+                  RadiusBottomLeft: |-
+                    =0
+                  RadiusBottomRight: |-
+                    =0
+                  HoverFill: |-
+                    =RGBA(206,231,248,1)
+                  HoverColor: |-
+                    =RGBA(30,47,65,1)
+                  PressedFill: |-
+                    =RGBA(173,216,243,1)
+                  PressedColor: |-
+                    =RGBA(30,47,65,1)
+                  BorderColor: |-
+                    =RGBA(214,224,234,1)
+                  Tooltip: |-
+                    =Coalesce(ThisItem.D5, "ללא משמרת") & If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D5))))) > 0, Char(10) & Concat(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D5)))), Note, Char(10)), "")
+            - ddCell6:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: |-
+                    =Coalesce(ThisItem.D6, "—") & If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D6))))) > 0, " •", "")
+                  X: |-
+                    =((Parent.Width - 16) * 0.80 / 7) * 1
+                  Y: |-
+                    =0
+                  Width: |-
+                    =((Parent.Width - 16) * 0.80 / 7)
+                  Height: |-
+                    =45
+                  OnSelect: |-
+                    =UpdateContext({ddName: ThisItem.Employee, ddDay: LookUp(ddRows, RowNo = 1, D6), ddShift: ThisItem.D6})
+                  Fill: |-
+                    =If(ddName = ThisItem.Employee && ddDay = LookUp(ddRows, RowNo = 1, D6), RGBA(189,225,250,1), If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D6))))) > 0, RGBA(230,244,253,1), If(Mod(ThisItem.RowNo, 2) = 0, Color.White, RGBA(244,247,251,1))))
+                  Color: |-
+                    =RGBA(30,47,65,1)
+                  BorderThickness: |-
+                    =1
+                  Size: |-
+                    =10
+                  RadiusTopLeft: |-
+                    =0
+                  RadiusTopRight: |-
+                    =0
+                  RadiusBottomLeft: |-
+                    =0
+                  RadiusBottomRight: |-
+                    =0
+                  HoverFill: |-
+                    =RGBA(206,231,248,1)
+                  HoverColor: |-
+                    =RGBA(30,47,65,1)
+                  PressedFill: |-
+                    =RGBA(173,216,243,1)
+                  PressedColor: |-
+                    =RGBA(30,47,65,1)
+                  BorderColor: |-
+                    =RGBA(214,224,234,1)
+                  Tooltip: |-
+                    =Coalesce(ThisItem.D6, "ללא משמרת") & If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D6))))) > 0, Char(10) & Concat(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D6)))), Note, Char(10)), "")
+            - ddCell7:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: |-
+                    =Coalesce(ThisItem.D7, "—") & If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D7))))) > 0, " •", "")
+                  X: |-
+                    =((Parent.Width - 16) * 0.80 / 7) * 0
+                  Y: |-
+                    =0
+                  Width: |-
+                    =((Parent.Width - 16) * 0.80 / 7)
+                  Height: |-
+                    =45
+                  OnSelect: |-
+                    =UpdateContext({ddName: ThisItem.Employee, ddDay: LookUp(ddRows, RowNo = 1, D7), ddShift: ThisItem.D7})
+                  Fill: |-
+                    =If(ddName = ThisItem.Employee && ddDay = LookUp(ddRows, RowNo = 1, D7), RGBA(189,225,250,1), If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D7))))) > 0, RGBA(230,244,253,1), If(Mod(ThisItem.RowNo, 2) = 0, Color.White, RGBA(244,247,251,1))))
+                  Color: |-
+                    =RGBA(30,47,65,1)
+                  BorderThickness: |-
+                    =1
+                  Size: |-
+                    =10
+                  RadiusTopLeft: |-
+                    =0
+                  RadiusTopRight: |-
+                    =0
+                  RadiusBottomLeft: |-
+                    =0
+                  RadiusBottomRight: |-
+                    =0
+                  HoverFill: |-
+                    =RGBA(206,231,248,1)
+                  HoverColor: |-
+                    =RGBA(30,47,65,1)
+                  PressedFill: |-
+                    =RGBA(173,216,243,1)
+                  PressedColor: |-
+                    =RGBA(30,47,65,1)
+                  BorderColor: |-
+                    =RGBA(214,224,234,1)
+                  Tooltip: |-
+                    =Coalesce(ThisItem.D7, "ללא משמרת") & If(CountRows(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D7))))) > 0, Char(10) & Concat(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ThisItem.Employee)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(LookUp(ddRows, RowNo = 1, D7)))), Note, Char(10)), "")
+      - ddEmpty:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              ="הטבלה תופיע כאן לאחר הדבקה ויצירה."
+            X: |-
+              =20
+            Y: |-
+              =340
+            Width: |-
+              =Parent.Width - 56
+            Height: |-
+              =70
+            Color: |-
+              =RGBA(93,112,131,1)
+            Size: |-
+              =12
+            Align: |-
+              =Align.Center
+            Visible: |-
+              =CountRows(ddRows) < 2
+            Fill: |-
+              =Color.White
+      - ddDetailTitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              =If(IsBlank(ddName), "פרטי משמרת — לחצו על יום בטבלה", ddName & " | " & ddDay & " | " & Coalesce(ddShift, "ללא משמרת"))
+            X: |-
+              =20
+            Y: |-
+              =Parent.Height - 128
+            Width: |-
+              =Parent.Width - 40
+            Height: |-
+              =30
+            Color: |-
+              =Color.White
+            Size: |-
+              =12
+            Align: |-
+              =Align.Right
+            Fill: |-
+              =RGBA(20,36,57,1)
+            FontWeight: |-
+              =FontWeight.Semibold
+      - ddDetail:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: |-
+              =If(IsBlank(ddName), "הפעילויות המשויכות ליום יוצגו כאן", Coalesce(Concat(Filter(ddEvents As ev, (ev.EmployeeKey = Lower(TrimEnds(ddName)) || ev.EmployeeKey = "*") && ev.DayKey = Lower(TrimEnds(ddDay))), Note, Char(10)), "אין פעילויות משויכות"))
+            HintText: |-
+              =""
+            X: |-
+              =20
+            Y: |-
+              =Parent.Height - 98
+            Width: |-
+              =Parent.Width - 40
+            Height: |-
+              =82
+            Mode: |-
+              =TextMode.MultiLine
+            Align: |-
+              =Align.Right
+            Size: |-
+              =11
+            Color: |-
+              =RGBA(30,47,65,1)
+            Fill: |-
+              =Color.White
+            BorderColor: |-
+              =RGBA(214,224,234,1)
+            BorderThickness: |-
+              =1
+            RadiusTopLeft: |-
+              =5
+            RadiusTopRight: |-
+              =5
+            RadiusBottomLeft: |-
+              =5
+            RadiusBottomRight: |-
+              =5
+            DisplayMode: |-
+              =DisplayMode.View
