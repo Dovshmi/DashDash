@@ -1,25 +1,62 @@
-# V7 – ייצוא PDF ישיר באמצעות Power Automate (אופציונלי)
+# DashDash V9 — יצירת PDF והורדה מתוך Power Apps
 
-הגרסה הראשית אינה מחייבת Flow. כפתור "הדפס / PDF" מפעיל Print() לדוח קצר בלבד; "ייצוא מלא PDF/PNG" משתמש בכלי המקומי. כדי ליצור קובץ PDF רב-עמודי בלחיצה מתוך Power Apps, יש לחבר Flow מאושר בארגון. אין להפעיל את הפתרון אם מדיניות הארגון אוסרת אחסון או המרה של סידורי עבודה ב-OneDrive או SharePoint.
+## מה מוכן ומה נדרש
 
-## הקמת Flow חד-פעמית
+הגרסה DashDash_ShiftCenter_V9_DirectPDF.yaml כוללת כפתור "הורד PDF מלא", חיווי עבודה, מניעת לחיצה כפולה וקישור לפתיחת הקובץ האחרון. היא שולחת את כל העובדים שעומדים בסינון, לא רק שורות גלויות בגלילה. מנגנוני Excel, Outlook ועיצוב הטבלה נשארו מ-V8.
 
-1. ב-Power Automate צור Instant cloud flow בשם DashDashCreatePDF עם Trigger מסוג Power Apps (V2).
-2. הוסף שני Text inputs בסדר הבא: filename, reportHtml.
-3. ב-OneDrive for Business Create file שמור את reportHtml בתיקייה זמנית מאושרת, בשם filename.html. השתמש ב-Dynamic content של ה-trigger.
-4. OneDrive for Business → Convert file: בחר את Id משלב Create file ויעד PDF. ייתכן שיידרש Delay קצר או retry אם הקובץ טרם זמין.
-5. SharePoint → Create file: בחר ספריית מסמכים ארגונית מאושרת בעלת הרשאות מתאימות. שם filename.pdf ותוכן File content משלב Convert file.
-6. SharePoint → Get file properties: בחר את אותה ספרייה וה-ItemId של הקובץ שנוצר.
-7. OneDrive for Business → Delete file: מחק את קובץ ה-HTML הזמני לפי Id. הגדירו גם מדיניות ניקוי לשגיאות/ביטולים בהתאם לדרישות הארגון.
-8. Respond to a Power App or flow: הוסף Text output בשם fileurl והעבר אליו Link to item משלב Get file properties. אין לייצר קישור אנונימי או ציבורי.
-9. שמור את ה-Flow וחבר אותו לאפליקציה באמצעות Power Automate pane. ודא ששם ה-Flow באפליקציה DashDashCreatePDF ושחתימת Run כוללת את שני הטקסטים בסדר שהוגדר. אם השם או החתימה שונים, התאימו אותם לנוסחה.
+לפני הדבקת V9 יש ליצור ולחבר Flow בשם DashDashCreatePDF בסביבת Power Platform הארגונית. זהו חיבור תלוי סביבה, חשבון, ספרייה והרשאות, שאינו ניתן להגדרה מתוך YAML. V8 נשאר זמין ללא שינוי. לא נדרשת תוכנה מקומית או העתקה ידנית בשימוש השוטף לאחר החיבור.
 
-## חיבור לכפתור
+## 1. הגדרת Flow (פעם אחת)
 
-צור כפתור נוסף בתצוגת הדוח, בשם "צור PDF מלא", והדבק את כל הקוד מתוך DashDash_CreatePDF_OnSelect.txt במאפיין OnSelect. אין להחליף את כפתור הייצוא המקומי עד שהבדיקה הצליחה. הנוסחה שולחת את אותו HTML מסונן המשמש את הייצוא המקומי, יוצרת שם ייחודי ופותחת את הקישור המוגן שחזר. המשתמש יכול להוריד את ה-PDF מתוך SharePoint.
+פתח https://make.powerautomate.com ובחר את אותה Environment של האפליקציה. Create → Instant cloud flow → Power Apps (V2). שם: DashDashCreatePDF.
 
-## בדיקות
+הוסף שני Text inputs ל-trigger בסדר הבא: filename, reportHtml. בחר ערכים באמצעות Dynamic content; אין להניח שהמפתחות הפנימיים של ה-trigger זהים לשם התצוגה.
 
-בדוק עם נתונים פיקטיביים תחילה: עובד אחד, מנהל אחד, דוח ארוך, כותרות בעברית, התאמת צבעים, עימוד לרוחב, וכל השורות המסוננות. המרת HTML ל-PDF של Microsoft אינה מבטיחה תמיכה מלאה ב-CSS של הדפדפן; אם העיצוב או העימוד אינם תקינים, השתמש בייצוא המקומי המלא. Flow זה לא הוקם בסביבת בזק ולא נבדק בה. הגדרה והרשאות ארגוניות נדרשות. אין הורדת PNG ישירה בגרסה זו; PNG נשאר בכלי המקומי.
+הוסף את הפעולות בסדר זה:
 
-מקורות: https://learn.microsoft.com/en-us/connectors/onedriveforbusiness/ ; https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/how-to/trigger-flow ; https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-print
+| פעולה | הגדרה |
+|---|---|
+| Compose, שנה שם ל-FileName | Dynamic content: filename |
+| Compose, שנה שם ל-SiteUrl | כתובת האתר הארגוני המאושר ללא / בסוף |
+| Compose, שנה שם ל-FolderPath | הנתיב היחסי לשרת של תיקיית PDF מאושרת, ללא / בסוף. למשל /sites/YourSite/Shared Documents/DashDash |
+| OneDrive for Business – Create file | תיקייה זמנית מאושרת. File name: concat(outputs('FileName'), '.html'). File content: reportHtml |
+| Delay (רק אם נדרש) | אם ההמרה מחזירה resource not found, נסה מספר שניות והגדר retry |
+| OneDrive for Business – Convert file | File: Id משלב Create file; Target type: PDF |
+| SharePoint – Create file | Site Address: האתר המאושר; Folder Path: בחר אותה תיקייה שמשמשת ב-FolderPath (באמצעות בורר התיקיות); File Name: concat(outputs('FileName'), '.pdf'); File Content: File content מההמרה |
+| SharePoint – Get file properties | אותו Site ואותה ספרייה; Id: ItemId משלב SharePoint Create file |
+| Respond to a Power App or flow | שני Text outputs: fileurl ו-downloadurl |
+
+ל-fileurl בחר Link to item מהפעולה Get file properties.
+
+ל-downloadurl השתמש בביטוי הבא (Expression):
+```
+concat(outputs('SiteUrl'), '/_layouts/15/download.aspx?SourceUrl=', uriComponent(concat(outputs('FolderPath'), '/', outputs('FileName'), '.pdf')))
+```
+ודא שהנתיב FolderPath מדויק: זהו הנתיב היחסי לשרת של התיקייה, לא שם תצוגה של ספריית SharePoint בלבד. SiteUrl ו-FolderPath הם ערכים שמגדירים פעם אחת, לא כתובות ציבוריות ולא קישור אנונימי.
+
+הוסף מחיקת קובץ ה-HTML הזמני לפי Id של OneDrive Create file. ניתן לבצע אותה לפני התגובה עם Run after מתאים כך שכשל בניקוי לא ימנע החזרת קובץ שכבר נוצר; הגדר גם ניקוי במקרה כשל בהמרה. אין למחוק את ה-PDF לפני שהמשתמש הספיק להוריד אותו. מדיניות שמירה וניקוי של קבצים והיסטוריית ריצות תיקבע לפי הארגון. השתמש ב-Secure inputs/outputs כאשר הארגון מאפשר והמידע רגיש.
+
+חשוב: חבר חשבונות ארגוניים מאושרים בלבד. הגדר Run-only users והרשאות ספרייה כך שכל משתמש יוכל לגשת רק לנתונים ולקבצים שהוא מורשה לראות. אל תשתמש בקישור Anyone או בהרחבת הרשאות כללית. אישור מנהל עשוי להידרש.
+
+## 2. חיבור האפליקציה
+
+שמור את ה-Flow. פתח את האפליקציה הקיימת, גבה אותה, ובצד שמאל Power Automate → Add flow → DashDashCreatePDF. ודא שהשם בנוסחה הוא בדיוק DashDashCreatePDF, ושני הקלטים ושני הפלטים קיימים. אם ה-Flow השתנה, Refresh או הסר והוסף מחדש לפני ההדבקה.
+
+אפשרות א (מומלצת לשמירת האפליקציה הקיימת): בחר את כפתור הייצוא הקיים, ושנה את OnSelect לקוד מתוך DashDash_CreatePDF_OnSelect.txt. שנה את Text ל- "הורד PDF מלא". לצורך חיווי עבודה ניתן לשנות Text ל- If(Coalesce(ddPdfBusy,false),"מפיק PDF...","הורד PDF מלא") ואת DisplayMode ל- If(Coalesce(ddPdfBusy,false),DisplayMode.Disabled,DisplayMode.Edit). פתח PDF אחרון באמצעות כפתור נוסף עם OnSelect: Launch(Coalesce(ddPdfViewUrl,ddPdfDownloadUrl)).
+
+אפשרות ב: לאחר חיבור ה-Flow, החלף את קבוצת DashDashShiftCenter ב-YAML המלא V9. כפתורי ההורדה והפתיחה האחרונה כבר כלולים.
+
+## 3. בדיקות בסביבה הארגונית
+
+התחל עם נתונים פיקטיביים. בדוק עובד אחד, מנהל אחד וכל 61 העובדים; בדוק מספר שורות, צבעים, כותרות, טווח תאריכים ועימוד. בדוק שהורדה פותחת קובץ מקומי תקין ושהגישה חסומה למשתמש שאינו מורשה. אם הורדה אוטומטית נחסמת, לחץ "פתח PDF אחרון" ובחר Download מתוך SharePoint או מציג PDF.
+
+המרת HTML של OneDrive תומכת ב-PDF אך עשויה להתנהג אחרת מדפדפן מבחינת CSS, רוחב, כותרות חוזרות וחלוקה לעמודים. אין הבטחה לעיצוב זהה או לרוחב A4 לפני בדיקה בפועל. ההמרה אינה מדפיסה את הגלריה אלא מקבלת את כל שורות HTML. אם הקובץ גדול ממגבלות ההמרה או ה-Flow מסתיים ב-timeout, יש לפצל את הייצוא או להשתמש בפתרון ארגוני מאושר אחר. PNG ישיר אינו כלול ב-V9.
+
+הקוד וההוראות נבדקו מבנית בלבד; אין גישה לסביבת בזק ולכן ה-Flow לא נוצר, לא חובר ולא נבדק בהרצה. הגרסה V8 נשארה ללא שינוי כדי לאפשר חזרה לגרסה עובדת.
+
+## Microsoft documentation
+
+- https://learn.microsoft.com/en-us/connectors/onedriveforbusiness/
+- https://learn.microsoft.com/en-us/graph/api/driveitem-get-content-format
+- https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/working-with-flows
+- https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-download
