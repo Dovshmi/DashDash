@@ -1,34 +1,18 @@
-# DashDash Shift Center V5 — Power Apps
+# DashDash Shift Center V8 — full PDF / PNG export
 
-## התקנה
+## Installation
+1. Back up your Canvas App. Replace the DashDashShiftCenter group via Paste code with the updated YAML.
+2. Paste Excel and Outlook as before. Choose all employees, a team manager, a role, or an employee from the dropdowns.
+3. Click "הפקת קובץ PDF/PNG". This copies **all filtered rows**, not only the visible gallery items.
+4. Download DashDash_Print_Report.html once from GitHub (Download raw file). Open the local HTML file in an approved browser, paste the report, and click "הורד PDF מלא". A real .pdf file is generated and downloaded; no print dialog is required. PNG export generates separate downloadable page images. The browser print action is optional.
 
-1. שמור עותק של ה-Canvas App הקיים לפני החלפת הרכיב.
-2. פתח את `DashDash_ShiftCenter_PowerApps.yaml` באמצעות Raw והעתק את כולו.
-3. מחק את הקבוצה הישנה DashDashShiftCenter והדבק את הקוד במסך Tablet באמצעות Paste code.
-4. הדבק Excel וצור טבלה; הדבק את המייל ולחץ שייך פעילויות. אם נמצאו שיוכים, הטבלה המפורטת תיפתח אוטומטית. ניתן גם ללחוץ "הצג סידור עבודה" ללא מייל.
-5. במסך הטבלה אפשר לסנן לפי עובד, מנהל ותפקיד במקביל, או לנקות את הסינון. הסינון מתבצע לפי חלק מהשם/הערך.
-6. "עריכת ייבוא" מחזיר למסך ההדבקה. שם אפשר גם לבדוק שיוכים ולתקן מיפוי מנהל/תפקיד.
-7. ניתן לערוך שם דוח ולהזין תאריך ראשון בפורמט dd/mm/yyyy להצגת שבעת התאריכים. אם מזינים טווח חופשי, הוא מופיע בכותרת בלבד.
+## Export details
+- The data and image rendering remain in the local browser. No server upload, external libraries, or premium connectors are required by the local exporter.
+- All selected employee rows are paginated, with repeat headers, landscape A4 pages, green activity cards and red exception cards. PDF embeds high-resolution page images, so text is not searchable/selectable. Very long single rows are scaled to fit the page.
+- The Power Apps single-screen Print() button was removed because it cannot print the complete scrolling table.
+- An optional organization-approved direct PDF Flow is described in PDF_DIRECT_SETUP.md; it is not connected or tested in the Bezeq tenant. Its HTML-to-PDF layout can differ from the local exporter. The local exporter does not require this Flow.
+- Structural checks: identical Excel and Outlook parsers, identical filtered data expression for report and export; JavaScript syntax checked; simulated pagination of 61, 20 and 1 employee rows with all rows retained; PDF writer validated separately with an 11-page A4 file using a real JPEG and PDF renderer. Browser UI and Power Apps tenant execution still require testing.
+- Follow organizational policies for handling and sharing employee schedule data.
 
-## מיפוי מנהלים ותפקידים
-
-המידע נלקח מעמודות האקסל המקוריות לפי כותרות, ואם אין כותרות מתבצע זיהוי לפי תוכן. כשהזיהוי אינו חד-משמעי, העמודה עשויה להישאר בלתי מזוהה. שדה המיפוי האופציונלי מקבל שני מספרי עמודות (מנהל, תפקיד) לפי סדר העמודות שהועתקו, לדוגמה 1,2; 0 = אין עמודה. בדוק את ערכי המנהל והתפקיד המוצגים ליד שם העובד לפני יצוא.
-
-## PDF / PNG מסונן במחשב
-
-- הורד את `DashDash_Print_Report.html` כקובץ מקומי ופתח בדפדפן בהתאם למדיניות הארגון.
-- באפליקציה בחר את הסינון הרצוי ולחץ "הדפס / ייצוא". כל השורות המסוננות מועתקות בפורמט HTML, גם אם אינן גלויות בגלילה.
-- הדבק בכלי המקומי. הדוח יוצג אוטומטית.
-- לחץ "הדפס / שמור PDF" ובחר Save as PDF / Microsoft Print to PDF, A4 לרוחב וללא כותרות דפדפן. במידת הצורך הפעל Background graphics.
-- לחלופין לחץ "צור תמונות PNG" והורד כל תמונה בקישור שנוצר. דוח ארוך מחולק לתמונות נפרדות עם כותרות חוזרות.
-- אין צורך בחיבור לרשת או בשרת. אין העלאת מידע, ואין שמירת מידע אוטומטית בשרת. שמור את הדוחות במיקום מאושר ארגונית.
-
-## מגבלות ובדיקות
-
-- יצוא מתוך Power Apps מעתיק את הדוח; פעולת השמירה מתבצעת בכלי המקומי. Print() של Power Apps מוגבל לעמוד יחיד ו-PDF() הוא ניסיוני.
-- שעות ברוטו מחושבות מטווחי שעות מפורשים, כולל חצות, ללא ניכוי הפסקות. סימון חריגה מתייחס להדרכות ופעילויות בעלות טווח יחיד מול משמרת בעלת טווח יחיד.
-- נוסחאות הייבוא נשמרו כמו ב-V4, עם תוספת פתיחה אוטומטית של הדוח אחרי שיוך מוצלח. נבדקו איזון סוגריים, מבנה, שיתוף נוסחת הסינון בין התצוגה והיצוא, ותחביר JavaScript של הכלי. נדרשת בדיקת הרצה ב-Power Apps ובדפדפן הארגוני.
-
-## חזרה לגרסה קודמת
-
-[V4 — YAML](https://github.com/Dovshmi/DashDash/blob/7b56fcf99bcc6ddffc0c45fa573ebd65c4b6ecf7/powerapps/DashDash_ShiftCenter_PowerApps.yaml)
+## Rollback
+[V7 YAML](https://github.com/Dovshmi/DashDash/blob/8866e9c358498bd268a2299d3bbcd6808e95392e/powerapps/DashDash_ShiftCenter_PowerApps.yaml)
