@@ -1665,7 +1665,7 @@
                   "' font-size='20' font-weight='700' direction='rtl' unicode-bidi='embed' text-anchor='start'>" &
                   Substitute(Substitute(Substitute(Text("סוף הטבלה | " & CountRows(selectedRows) & " עובדים"),"&","&amp;"),"<","&lt;"),">","&gt;") &
                   "</text>" &
-                  "</svg>"},UpdateContext({ddSvgStage:"הפעלת dashdashsvg"});Notify("שולח את התמונה ל-Power Automate",NotificationType.Information);With({res:dashdashsvg.Run(fileName,svgText)},With({du:Text(res.downloadurl),vu:Text(res.fileurl)},
+                  "</svg>"},UpdateContext({ddSvgStage:"הפעלת dashdashsvg"});Notify("שולח את התמונה ל-Power Automate",NotificationType.Information);With({res:'Copyof-dashdashsvg'.Run(fileName,svgText)},With({du:Text(res.downloadurl),vu:Text(res.fileurl)},
                   Collect(ddSvgV11ImageResults,{Page:1,Employees:CountRows(selectedRows),FileName:fileName & ".svg",DownloadUrl:du,ViewUrl:vu,ErrorText:If(StartsWith(du,"https://") || StartsWith(vu,"https://"),"","ה-Flow לא החזיר כתובת תקינה")});
                   UpdateContext({ddImgOpen:true,ddSvgStage:"קישור לקובץ"});
                   If(StartsWith(du,"https://") || StartsWith(vu,"https://"),Notify("נוצר SVG עבור " & CountRows(selectedRows) & " עובדים",NotificationType.Success);true,UpdateContext({ddSvgError:"לא התקבל קישור תקין"});Notify(ddSvgError,NotificationType.Error);false))))))))),
@@ -1714,7 +1714,7 @@
                   IfError(
                       With(
                           {
-                              result: dashdashsvg.Run(
+                              result: 'Copyof-dashdashsvg'.Run(
                                   "DashDash-SVG-Test-" & Text(Now(),"yyyymmdd-hhmmss","en-US") & "-" & Left(Text(GUID()),8),
                                   "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'><rect width='400' height='200' fill='#0c7d56'/><text x='200' y='110' text-anchor='middle' fill='white' font-size='28' font-family='Arial'>DashDash Test</text></svg>"
                               )
