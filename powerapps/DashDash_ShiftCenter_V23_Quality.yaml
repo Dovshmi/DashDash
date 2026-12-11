@@ -1414,6 +1414,7 @@
                       SortByColumns(
                           AddColumns(Filter(ddQ19_MailChoices As e,!IsBlank(e.Name) && (IsBlank(q) || q in e.Name)) As e,
                               ExactMatch,CountIf(ddQ13_MailRoster As emp,emp.Norm=e.Name)>0,
+                              ConfirmedEmployee,Coalesce(LookUp(ddQ16_ProposalRows As p,p.AliasNorm=e.Name && (p.State="מאושר" || p.State="נשמר"),p.EmployeeKey),""),
                               SuggestedEmployee,Coalesce(First(SortByColumns(Filter(ddQ22_Suggestions As h,h.AliasNorm=e.Name && (IsBlank(ddQ20_Target) || h.EmployeeKey=ddQ20_Target)),"Score",SortOrder.Descending)).EmployeeKey,First(SortByColumns(Filter(ddQ22_Suggestions As h,h.AliasNorm=e.Name),"Score",SortOrder.Descending)).EmployeeKey,""),
                               RankValue,
                                   If(e.Name in ddQ20_SelectedMail.Name,3000,0) +
@@ -1444,7 +1445,7 @@
                   Control: Classic/Button@2.2.0
                   Properties:
                     Text: |-
-                      =If(ThisItem.ExactMatch,"✓ קיים באקסל  |  ",If(ThisItem.Name in ddQ20_SelectedMail.Name,"✓  ","+  ")) & ThisItem.Name & If(!ThisItem.ExactMatch && !IsBlank(ThisItem.SuggestedEmployee),Char(10) & "הצעה: " & ThisItem.SuggestedEmployee,"")
+                      =If(ThisItem.ExactMatch,"✓ קיים באקסל  |  ",If(ThisItem.Name in ddQ20_SelectedMail.Name,"✓  ","+  ")) & ThisItem.Name & If(!IsBlank(ThisItem.ConfirmedEmployee),Char(10) & "אושר עבור: " & ThisItem.ConfirmedEmployee,If(!ThisItem.ExactMatch && !IsBlank(ThisItem.SuggestedEmployee),Char(10) & "הצעה: " & ThisItem.SuggestedEmployee,""))
                     X: |-
                       =2
                     Y: |-
@@ -1811,7 +1812,7 @@
                     Color: |-
                       =Color.White
                     OnSelect: |-
-                      =With({p:ThisItem},If(CountIf(ddQ16_ProposalRows As q,q.AliasNorm=p.AliasNorm && q.EmployeeKey<>p.EmployeeKey && (q.State="מאושר" || q.State="נשמר"))>0,Notify("השם כבר אושר לעובד אחר. בטל את האישור הקודם תחילה.",NotificationType.Warning),Patch(ddQ16_ProposalRows,p,{State:"מאושר"}))); UpdateContext({ddQ19_ConfirmPending:false})
+                      =With({p:ThisItem},If(CountIf(ddQ16_ProposalRows As q,q.AliasNorm=p.AliasNorm && q.EmployeeKey<>p.EmployeeKey && (q.State="מאושר" || q.State="נשמר"))>0,Notify("השם כבר אושר לעובד אחר. בטל את האישור הקודם תחילה.",NotificationType.Warning),Patch(ddQ16_ProposalRows,LookUp(ddQ16_ProposalRows As base,base.PairKey=p.PairKey),{State:"מאושר"}))); UpdateContext({ddQ19_ConfirmPending:false})
               - ddQ16_Reject:
                   Control: Classic/Button@2.2.0
                   Properties:
@@ -1832,7 +1833,7 @@
                     Color: |-
                       =Color.White
                     OnSelect: |-
-                      =Patch(ddQ16_ProposalRows,ThisItem,{State:"נדחה"}); UpdateContext({ddQ19_ConfirmPending:false})
+                      =With({key:ThisItem.PairKey},Patch(ddQ16_ProposalRows,LookUp(ddQ16_ProposalRows As base,base.PairKey=key),{State:"נדחה"})); UpdateContext({ddQ19_ConfirmPending:false})
               - ddQ16_Undo:
                   Control: Classic/Button@2.2.0
                   Properties:
@@ -1853,7 +1854,7 @@
                     Color: |-
                       =Color.White
                     OnSelect: |-
-                      =Patch(ddQ16_ProposalRows,ThisItem,{State:"ממתין"}); UpdateContext({ddQ19_ConfirmPending:false})
+                      =With({key:ThisItem.PairKey},Patch(ddQ16_ProposalRows,LookUp(ddQ16_ProposalRows As base,base.PairKey=key),{State:"ממתין"})); UpdateContext({ddQ19_ConfirmPending:false})
           - ddQ16_Empty:
               Control: Label@2.5.1
               Properties:
