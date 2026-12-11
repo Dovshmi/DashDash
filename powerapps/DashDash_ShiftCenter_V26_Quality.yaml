@@ -1940,7 +1940,6 @@
                               With({ordered:Sort(Table({N:p.AliasNorm},{N:target}),N,SortOrder.Ascending)},
                                   With({ka:First(ordered).N,kb:Last(ordered).N},
                                       If(!IsBlank(ka) && !IsBlank(kb) && ka<>kb,
-                                          RemoveIf(ddQ26_Pairs As old,(old.NameA=p.AliasNorm || old.NameB=p.AliasNorm) && old.CacheKey<>(ka & "=" & kb) && CountIf(ddQ13_MailRoster As emp,emp.Norm=If(old.NameA=p.AliasNorm,old.NameB,old.NameA))=0);
                                           If(CountIf(ddQ26_Pairs As old,old.NameA=ka && old.NameB=kb)=0,Collect(ddQ26_Pairs,{NameA:ka,NameB:kb,CacheKey:ka & "=" & kb}))
                                       )
                                   )
