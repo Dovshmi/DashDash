@@ -704,7 +704,7 @@
                         )
                       )
                   );
-                  ClearCollect(ddReportRows,
+                  ClearCollect(ddSvgV11ReportRows,
                     ForAll(SortByColumns(Filter(ddRows, RowNo > 1), "RowNo", SortOrder.Ascending) As r,
                       With({days: ForAll(Sequence(7) As d,
                         With({shift: Coalesce(Switch(d.Value, 1, r.D1, 2, r.D2, 3, r.D3, 4, r.D4, 5, r.D5, 6, r.D6, 7, r.D7), ""), dayKey: Switch(d.Value, 1, "ראשון", 2, "שני", 3, "שלישי", 4, "רביעי", 5, "חמישי", 6, "שישי", 7, "שבת"), n: d.Value},
@@ -787,8 +787,8 @@
                       )))
                     )
                   );
-                  UpdateContext({ddReportMode: !IsEmpty(ddReportRows), ddReportBusy: false}); Reset(ddFilterEmployee); Reset(ddFilterManager); Reset(ddFilterRole);
-                  If(IsEmpty(ddReportRows), Notify("אין עובדים בתוצאות החיפוש", NotificationType.Warning))
+                  UpdateContext({ddReportMode: !IsEmpty(ddSvgV11ReportRows), ddReportBusy: false}); Reset(ddFilterEmployee); Reset(ddFilterManager); Reset(ddFilterRole);
+                  If(IsEmpty(ddSvgV11ReportRows), Notify("אין עובדים בתוצאות החיפוש", NotificationType.Warning))
               )
             Fill: |-
               =RGBA(12,125,86,1)
@@ -1009,7 +1009,7 @@
               Control: Classic/Button@2.2.0
               Properties:
                 DisplayMode: |-
-                  =If(Coalesce(ddPdfBusy,false) || IsEmpty(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))),DisplayMode.Disabled,DisplayMode.Edit)
+                  =If(Coalesce(ddPdfBusy,false) || IsEmpty(Filter(ddSvgV11ReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))),DisplayMode.Disabled,DisplayMode.Edit)
                 Visible: |-
                   =!App.ActiveScreen.Printing
                 Text: |-
@@ -1024,12 +1024,12 @@
                   =36
                 OnSelect: |-
                   =If(Coalesce(ddPdfBusy,false),Blank(),
-                      If(IsEmpty(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))),
+                      If(IsEmpty(Filter(ddSvgV11ReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))),
                           Notify("אין עובדים בסינון הנוכחי",NotificationType.Warning),
                           UpdateContext({ddPdfBusy:true,ddPdfDownloadUrl:"",ddPdfViewUrl:""});
                           IfError(
                               With({header:ddReportHeader.HtmlText},
-                                  With({reportHtml:"<!doctype html><html lang='he' dir='rtl'><head><meta charset='utf-8'><title>סידור עבודה</title><style>@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;margin:0;color:#17251f}table{width:100%;border-collapse:collapse;table-layout:fixed}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}td{overflow-wrap:anywhere} @media screen{body{max-width:1350px;margin:24px auto;padding:12px}} </style></head><body>" & Substitute(header, "</thead></table>", "</thead><tbody>") & Concat(SortByColumns(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)), "RowNo", SortOrder.Ascending), HtmlRow) & "</tbody></table><p style='font-size:10px;color:#64748b'>שעות ברוטו לפי טווחי השעות באקסל; ללא ניכוי הפסקות. סימון חריגה מבוסס על פעילות עם טווח שעות יחיד מול משמרת בעלת טווח יחיד. יש לאמת מול המקור.</p></body></html>", filename:"DashDash-" & Text(Now(),"yyyymmdd-hhmmss","en-US") & "-" & Left(Text(GUID()),8)},
+                                  With({reportHtml:"<!doctype html><html lang='he' dir='rtl'><head><meta charset='utf-8'><title>סידור עבודה</title><style>@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;margin:0;color:#17251f}table{width:100%;border-collapse:collapse;table-layout:fixed}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}td{overflow-wrap:anywhere} @media screen{body{max-width:1350px;margin:24px auto;padding:12px}} </style></head><body>" & Substitute(header, "</thead></table>", "</thead><tbody>") & Concat(SortByColumns(Filter(ddSvgV11ReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)), "RowNo", SortOrder.Ascending), HtmlRow) & "</tbody></table><p style='font-size:10px;color:#64748b'>שעות ברוטו לפי טווחי השעות באקסל; ללא ניכוי הפסקות. סימון חריגה מבוסס על פעילות עם טווח שעות יחיד מול משמרת בעלת טווח יחיד. יש לאמת מול המקור.</p></body></html>", filename:"DashDash-" & Text(Now(),"yyyymmdd-hhmmss","en-US") & "-" & Left(Text(GUID()),8)},
                                       With({result:dashdash.Run(filename,reportHtml)},
                                           If(IsBlank(result.fileurl) && IsBlank(result.downloadurl),
                                               Notify("לא התקבל קישור לקובץ. בדוק את ה-Flow.",NotificationType.Error),
@@ -1176,7 +1176,7 @@
               Control: Classic/DropDown@2.3.1
               Properties:
                 Items: |-
-                  =Table({Value:"כל העובדים"}, Sort(Distinct(Filter(Filter(ddReportRows As e, (Coalesce(ddFilterManager.Selected.Value,"כל המנהלים")="כל המנהלים" || Trim(e.Manager)=ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value,"כל התפקידים")="כל התפקידים" || Trim(e.Role)=ddFilterRole.Selected.Value)), !IsBlank(Trim(Employee))), Trim(Employee)), Value, SortOrder.Ascending))
+                  =Table({Value:"כל העובדים"}, Sort(Distinct(Filter(Filter(ddSvgV11ReportRows As e, (Coalesce(ddFilterManager.Selected.Value,"כל המנהלים")="כל המנהלים" || Trim(e.Manager)=ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value,"כל התפקידים")="כל התפקידים" || Trim(e.Role)=ddFilterRole.Selected.Value)), !IsBlank(Trim(Employee))), Trim(Employee)), Value, SortOrder.Ascending))
                 Items.Value: |-
                   =Value
                 Default: |-
@@ -1219,7 +1219,7 @@
               Control: Classic/DropDown@2.3.1
               Properties:
                 Items: |-
-                  =Table({Value:"כל המנהלים"}, Sort(Distinct(Filter(ddReportRows, !IsBlank(Trim(Manager))), Trim(Manager)), Value, SortOrder.Ascending))
+                  =Table({Value:"כל המנהלים"}, Sort(Distinct(Filter(ddSvgV11ReportRows, !IsBlank(Trim(Manager))), Trim(Manager)), Value, SortOrder.Ascending))
                 Items.Value: |-
                   =Value
                 Default: |-
@@ -1264,7 +1264,7 @@
               Control: Classic/DropDown@2.3.1
               Properties:
                 Items: |-
-                  =Table({Value:"כל התפקידים"}, Sort(Distinct(Filter(ddReportRows, !IsBlank(Trim(Role))), Trim(Role)), Value, SortOrder.Ascending))
+                  =Table({Value:"כל התפקידים"}, Sort(Distinct(Filter(ddSvgV11ReportRows, !IsBlank(Trim(Role))), Trim(Role)), Value, SortOrder.Ascending))
                 Items.Value: |-
                   =Value
                 Default: |-
@@ -1344,7 +1344,7 @@
                 Visible: |-
                   =!App.ActiveScreen.Printing
                 Text: |-
-                  ="PDF כולל את כל העובדים שבסינון · " & CountRows(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))) & " מתוך " & CountRows(ddReportRows) & " עובדים · ירוק: פעילות · אדום: חריגה אפשרית"
+                  ="PDF כולל את כל העובדים שבסינון · " & CountRows(Filter(ddSvgV11ReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))) & " מתוך " & CountRows(ddSvgV11ReportRows) & " עובדים · ירוק: פעילות · אדום: חריגה אפשרית"
                 X: |-
                   =296
                 Y: |-
@@ -1378,7 +1378,7 @@
                   Control: HtmlViewer@2.1.0
                   Properties:
                     HtmlText: |-
-                      ="<div dir='rtl' style='font-family:Arial,sans-serif;text-align:right;color:#17251f'><div style='font-size:24px;font-weight:700;margin-bottom:5px'>" & Substitute(Substitute(Substitute(Coalesce(Coalesce(ddReportTitleInput.Text, "סידור עבודה"), ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div><div style='font-size:12px;color:#64748b;margin-bottom:12px'>" & If(IsBlank(TrimEnds(ddReportDateInput.Text)), "", If(IsMatch(TrimEnds(ddReportDateInput.Text), "[0-9]{2}/[0-9]{2}/[0-9]{4}") && !IsBlank(IfError(DateValue(ddReportDateInput.Text,"en-GB"),Blank())), Text(DateValue(ddReportDateInput.Text,"en-GB"),"dd/mm/yyyy","en-GB") & " – " & Text(DateAdd(DateValue(ddReportDateInput.Text,"en-GB"),6,TimeUnit.Days),"dd/mm/yyyy","en-GB"), Substitute(Substitute(Substitute(Coalesce(ddReportDateInput.Text, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & " · ") & CountRows(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))) & " עובדים" & If(Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים",""," · מנהל: " & Substitute(Substitute(Substitute(Coalesce(ddFilterManager.Selected.Value, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & If(Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים",""," · תפקיד: " & Substitute(Substitute(Substitute(Coalesce(ddFilterRole.Selected.Value, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & If(Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים",""," · עובד: " & Substitute(Substitute(Substitute(Coalesce(ddFilterEmployee.Selected.Value, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & " · הופק " & Text(Today(),"dd/mm/yyyy","en-GB") & "</div><div style='height:5px;background:#12a66b;border-radius:4px;margin-bottom:10px'></div></div><table dir='rtl' style='border-collapse:collapse;table-layout:fixed;width:100%;font-family:Arial,sans-serif;font-size:12px;color:#17251f;direction:rtl;text-align:right'><colgroup><col style='width:15%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:6.25%'></colgroup><thead><tr><th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>עובד</th>" & Concat(Sequence(7) As d, "<th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>" & Switch(d.Value, 1, "ראשון", 2, "שני", 3, "שלישי", 4, "רביעי", 5, "חמישי", 6, "שישי", 7, "שבת") & If(IsMatch(TrimEnds(ddReportDateInput.Text), "[0-9]{2}/[0-9]{2}/[0-9]{4}") && !IsBlank(IfError(DateValue(ddReportDateInput.Text,"en-GB"),Blank())), "<div style='font-size:9px;font-weight:normal;margin-top:3px'>" & Text(DateAdd(DateValue(ddReportDateInput.Text,"en-GB"), d.Value-1, TimeUnit.Days), "dd/mm", "en-GB") & "</div>", "") & "</th>") & "<th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>שעות</th></tr></thead></table>"
+                      ="<div dir='rtl' style='font-family:Arial,sans-serif;text-align:right;color:#17251f'><div style='font-size:24px;font-weight:700;margin-bottom:5px'>" & Substitute(Substitute(Substitute(Coalesce(Coalesce(ddReportTitleInput.Text, "סידור עבודה"), ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;") & "</div><div style='font-size:12px;color:#64748b;margin-bottom:12px'>" & If(IsBlank(TrimEnds(ddReportDateInput.Text)), "", If(IsMatch(TrimEnds(ddReportDateInput.Text), "[0-9]{2}/[0-9]{2}/[0-9]{4}") && !IsBlank(IfError(DateValue(ddReportDateInput.Text,"en-GB"),Blank())), Text(DateValue(ddReportDateInput.Text,"en-GB"),"dd/mm/yyyy","en-GB") & " – " & Text(DateAdd(DateValue(ddReportDateInput.Text,"en-GB"),6,TimeUnit.Days),"dd/mm/yyyy","en-GB"), Substitute(Substitute(Substitute(Coalesce(ddReportDateInput.Text, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & " · ") & CountRows(Filter(ddSvgV11ReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))) & " עובדים" & If(Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים",""," · מנהל: " & Substitute(Substitute(Substitute(Coalesce(ddFilterManager.Selected.Value, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & If(Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים",""," · תפקיד: " & Substitute(Substitute(Substitute(Coalesce(ddFilterRole.Selected.Value, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & If(Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים",""," · עובד: " & Substitute(Substitute(Substitute(Coalesce(ddFilterEmployee.Selected.Value, ""), "&", "&amp;"), "<", "&lt;"), ">", "&gt;")) & " · הופק " & Text(Today(),"dd/mm/yyyy","en-GB") & "</div><div style='height:5px;background:#12a66b;border-radius:4px;margin-bottom:10px'></div></div><table dir='rtl' style='border-collapse:collapse;table-layout:fixed;width:100%;font-family:Arial,sans-serif;font-size:12px;color:#17251f;direction:rtl;text-align:right'><colgroup><col style='width:15%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:11.25%'><col style='width:6.25%'></colgroup><thead><tr><th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>עובד</th>" & Concat(Sequence(7) As d, "<th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>" & Switch(d.Value, 1, "ראשון", 2, "שני", 3, "שלישי", 4, "רביעי", 5, "חמישי", 6, "שישי", 7, "שבת") & If(IsMatch(TrimEnds(ddReportDateInput.Text), "[0-9]{2}/[0-9]{2}/[0-9]{4}") && !IsBlank(IfError(DateValue(ddReportDateInput.Text,"en-GB"),Blank())), "<div style='font-size:9px;font-weight:normal;margin-top:3px'>" & Text(DateAdd(DateValue(ddReportDateInput.Text,"en-GB"), d.Value-1, TimeUnit.Days), "dd/mm", "en-GB") & "</div>", "") & "</th>") & "<th style='background:#12181c;color:#fff;padding:9px 4px;text-align:center;border:1px solid #35423e;font-size:12px'>שעות</th></tr></thead></table>"
                     X: |-
                       =0
                     Y: |-
@@ -1402,7 +1402,7 @@
                   Variant: VariableHeight
                   Properties:
                     Items: |-
-                      =SortByColumns(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)), "RowNo", SortOrder.Ascending)
+                      =SortByColumns(Filter(ddSvgV11ReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)), "RowNo", SortOrder.Ascending)
                     X: |-
                       =0
                     Y: |-
@@ -1465,7 +1465,7 @@
                 RadiusBottomRight: |-
                   =6
                 Text: |-
-                  =If(Coalesce(ddImgBusy,false),"מפיק תמונה...","הורד SVG מלא")
+                  =If((ddImgBusy=true),"מפיק תמונה...","הורד SVG מלא")
                 X: |-
                   =16
                 Y: |-
@@ -1475,26 +1475,15 @@
                 Height: |-
                   =28
                 OnSelect: |-
-                  =If(Coalesce(ddImgBusy,false) || Coalesce(ddPdfBusy,false),
-                      Notify("כבר מתבצע ייצוא",NotificationType.Warning),
-                      UpdateContext({ddImgBusy:true,ddImgOpen:false,ddSvgStage:"סינון",ddSvgError:""});
-                      ClearCollect(ddImageResults,{Page:0,Employees:0,FileName:"",DownloadUrl:"",ViewUrl:"",ErrorText:""});
-                      Clear(ddImageResults);
-                      IfError(
-                          With({selectedRows:SortByColumns(Filter(ddReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)),"RowNo",SortOrder.Ascending)},
-                              If(IsEmpty(selectedRows),
-                                  Notify("אין עובדים בסינון הנוכחי",NotificationType.Warning);
-                                  false,
-                                  UpdateContext({ddSvgStage:"בניית שורות"});
-                                  Notify("מכין תמונה עבור " & CountRows(selectedRows) & " עובדים",NotificationType.Information);
-                                  With({layout:ForAll(selectedRows As rr,With({cc:ForAll(rr.ImageDays As d,With({ll:Table(ForAll(MatchAll(Coalesce(Coalesce(d.Shift,"—"),""),".{1,14}") As m,{L:m.FullMatch,K:"shift"}),Ungroup(ForAll(SortByColumns(d.Cards,"SortMinute",SortOrder.Ascending,"Title",SortOrder.Ascending) As k,{Part:ForAll(MatchAll(Coalesce(k.Note & If(k.Outside,Char(10)&"לא תואם למשמרת",""),""),".{1,14}") As m,{L:m.FullMatch,K:If(k.Outside,"warn","activity")})}),Part))},{N:d.N,Lines:ll,H:CountRows(ll)*26+20})),nl:Table(ForAll(MatchAll(Coalesce(rr.Employee,""),".{1,14}") As m,{L:m.FullMatch,K:"name"}),ForAll(MatchAll(Coalesce(rr.Manager,""),".{1,14}") As m,{L:m.FullMatch,K:"meta"}),ForAll(MatchAll(Coalesce(rr.Role,""),".{1,14}") As m,{L:m.FullMatch,K:"meta"}))},{RowNo:rr.RowNo,Cells:cc,NameLines:nl,TotalMinutes:rr.TotalMinutes,H:Max(70,Max(cc,H),CountRows(nl)*26+20)})),fileName:"DashDash-SVG-" & Text(Now(),"yyyymmdd-hhmmss","en-US") & "-" & Left(Text(GUID()),8)},
-                                      If(CountRows(layout)<>CountRows(selectedRows) || CountIf(layout,CountRows(Cells)<>7)>0,
-                                          UpdateContext({ddSvgError:"לא כל שורות העובדים או ימי השבוע נבנו. צור מחדש את הטבלה."});
-                                          Notify(ddSvgError,NotificationType.Error);
-                                          false,
-                                          UpdateContext({ddSvgStage:"בניית SVG"});
-                                          With({height:Sum(layout,H)+210},
-                                              With({svgText:"<svg xmlns='http://www.w3.org/2000/svg' width='2200' height='" &
+                  =If(ddImgBusy=true || ddPdfBusy=true,Notify("כבר מתבצע ייצוא",NotificationType.Warning),
+                  UpdateContext({ddImgBusy:true,ddImgOpen:false,ddSvgStage:"סינון",ddSvgError:""});
+                  ClearCollect(ddSvgV11ImageResults,{Page:0,Employees:0,FileName:"",DownloadUrl:"",ViewUrl:"",ErrorText:""});Clear(ddSvgV11ImageResults);
+                  IfError(
+                  With({selectedRows:SortByColumns(Filter(ddSvgV11ReportRows As rr, (If(IsBlank(ddFilterEmployee.Selected.Value),"כל העובדים",Text(ddFilterEmployee.Selected.Value)) = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (If(IsBlank(ddFilterManager.Selected.Value),"כל המנהלים",Text(ddFilterManager.Selected.Value)) = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (If(IsBlank(ddFilterRole.Selected.Value),"כל התפקידים",Text(ddFilterRole.Selected.Value)) = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value)),"RowNo",SortOrder.Ascending)},If(IsEmpty(selectedRows),Notify("אין עובדים בסינון",NotificationType.Warning);false,
+                  UpdateContext({ddSvgStage:"בניית שורות"});Notify("מכין תמונה עבור " & CountRows(selectedRows) & " עובדים",NotificationType.Information);With({layout:ForAll(selectedRows As rr,With({cc:ForAll(rr.ImageDays As d,With({sl:ForAll(MatchAll(Text(If(IsBlank(d.Shift),"—",Text(d.Shift))),"[^\r\n]{1,13}") As mt,{LineText:Text(mt.FullMatch)}),cl:ForAll(SortByColumns(d.Cards,"SortMinute",SortOrder.Ascending,"Title",SortOrder.Ascending) As k,With({ls:ForAll(MatchAll(Text(Text(k.Note) & If(k.Outside,Char(10)&"לא תואם למשמרת","")),"[^\r\n]{1,13}") As mt,{LineText:Text(mt.FullMatch)})},{CardLines:ls,CardH:Max(1,CountRows(ls))*25+14,Warn:k.Outside}))},{DayN:d.N,ShiftLines:sl,CardList:cl,ShiftH:Max(1,CountRows(sl))*25+14,CellH:Max(1,CountRows(sl))*25+14+Sum(cl,CardH)+8})),nl:ForAll(MatchAll(Text(rr.Employee),"[^\r\n]{1,13}") As mt,{LineText:Text(mt.FullMatch)}),ml:ForAll(MatchAll(Text(Text(rr.Manager) & Char(10) & Text(rr.Role)),"[^\r\n]{1,15}") As mt,{LineText:Text(mt.FullMatch)})},{RowNo:rr.RowNo,Cells:cc,NameLines:nl,MetaLines:ml,TotalMinutes:rr.TotalMinutes,H:Max(70,Max(cc,CellH),25*(CountRows(nl)+CountRows(ml))+20)})),fileName:"DashDash-SVG-" & Text(Now(),"yyyymmdd-hhmmss","en-US") & "-" & Left(Text(GUID()),8)},If(CountRows(layout)<>CountRows(selectedRows) || CountIf(layout As lr,CountRows(lr.Cells)<>7)>0,
+                  UpdateContext({ddSvgError:"נתוני הדוח חסרים. יש ליצור מחדש את סידור העבודה.",ddImgOpen:true}); Notify(ddSvgError,NotificationType.Error); false,
+                  UpdateContext({ddSvgStage:"יצירת SVG"});
+                  With({height:Sum(layout,H)+210},With({svgText:"<svg xmlns='http://www.w3.org/2000/svg' width='2200' height='" &
                   Text(height,"0","en-US") &
                   "' viewBox='0 0 2200 " &
                   Text(height,"0","en-US") &
@@ -1506,7 +1495,7 @@
                   "' fill='" &
                   "#17251f" &
                   "' font-size='28' font-weight='700' direction='rtl' unicode-bidi='embed' text-anchor='start'>" &
-                  Substitute(Substitute(Substitute(Coalesce(Coalesce(ddReportTitleInput.Text,"סידור עבודה"),""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  Substitute(Substitute(Substitute(Text(If(IsBlank(ddReportTitleInput.Text),"סידור עבודה",ddReportTitleInput.Text)),"&","&amp;"),"<","&lt;"),">","&gt;") &
                   "</text>" &
                   "<text x='" &
                   Text(2180,"0","en-US") &
@@ -1515,7 +1504,7 @@
                   "' fill='" &
                   "#52665d" &
                   "' font-size='20' font-weight='400' direction='rtl' unicode-bidi='embed' text-anchor='start'>" &
-                  Substitute(Substitute(Substitute(Coalesce(Coalesce(ddReportDateInput.Text,"") & " | " & CountRows(selectedRows) & " עובדים | " & ddFilterManager.Selected.Value & " | " & ddFilterRole.Selected.Value,""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  Substitute(Substitute(Substitute(Text(ddReportDateInput.Text & " | " & CountRows(selectedRows) & " עובדים | " & ddFilterManager.Selected.Value & " | " & ddFilterRole.Selected.Value),"&","&amp;"),"<","&lt;"),">","&gt;") &
                   "</text>" &
                   "<rect x='20' y='85' width='2160' height='5' fill='#12a66b'/>" &
                   "<rect x='" &
@@ -1536,7 +1525,7 @@
                   "' fill='" &
                   "#ffffff" &
                   "' font-size='20' font-weight='700' direction='ltr' unicode-bidi='embed' text-anchor='middle'>" &
-                  Substitute(Substitute(Substitute(Coalesce("עובד",""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  Substitute(Substitute(Substitute(Text("עובד"),"&","&amp;"),"<","&lt;"),">","&gt;") &
                   "</text>" &
                   Concat(Sequence(7) As d,With({cx:1900-250*d.Value},"<rect x='" &
                   Text(cx,"0","en-US") &
@@ -1556,7 +1545,7 @@
                   "' fill='" &
                   "#ffffff" &
                   "' font-size='20' font-weight='700' direction='ltr' unicode-bidi='embed' text-anchor='middle'>" &
-                  Substitute(Substitute(Substitute(Coalesce(Switch(d.Value,1,"ראשון",2,"שני",3,"שלישי",4,"רביעי",5,"חמישי",6,"שישי",7,"שבת"),""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  Substitute(Substitute(Substitute(Text(Switch(d.Value,1,"ראשון",2,"שני",3,"שלישי",4,"רביעי",5,"חמישי",6,"שישי",7,"שבת")),"&","&amp;"),"<","&lt;"),">","&gt;") &
                   "</text>")) &
                   "<rect x='" &
                   Text(20,"0","en-US") &
@@ -1576,7 +1565,7 @@
                   "' fill='" &
                   "#ffffff" &
                   "' font-size='20' font-weight='700' direction='ltr' unicode-bidi='embed' text-anchor='middle'>" &
-                  Substitute(Substitute(Substitute(Coalesce("שעות",""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  Substitute(Substitute(Substitute(Text("שעות"),"&","&amp;"),"<","&lt;"),">","&gt;") &
                   "</text>" &
                   Concat(Sequence(CountRows(layout)) As ri,With({row:Index(layout,ri.Value),ry:152+Sum(FirstN(layout,ri.Value-1),H),bg:If(Mod(ri.Value,2)=0,"#f8faf9","#ffffff")},"<rect x='" &
                   Text(1900,"0","en-US") &
@@ -1589,24 +1578,25 @@
                   "' fill='" &
                   bg &
                   "' stroke='#dce3df'/>" &
-                  Concat(Sequence(CountRows(row.NameLines)) As li,With({ln:Index(row.NameLines,li.Value)},If(ln.K="name","<text x='" &
+                  Concat(Sequence(CountRows(row.NameLines)) As li,"<text x='" &
                   Text(2166,"0","en-US") &
                   "' y='" &
-                  Text(ry+26*li.Value,"0","en-US") &
+                  Text(ry+26+25*(li.Value-1),"0","en-US") &
                   "' fill='" &
                   "#17251f" &
                   "' font-size='20' font-weight='700' direction='rtl' unicode-bidi='embed' text-anchor='start'>" &
-                  Substitute(Substitute(Substitute(Coalesce(ln.L,""),"&","&amp;"),"<","&lt;"),">","&gt;") &
-                  "</text>","<text x='" &
+                  Substitute(Substitute(Substitute(Text(Index(row.NameLines,li.Value).LineText),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  "</text>") &
+                  Concat(Sequence(CountRows(row.MetaLines)) As li,"<text x='" &
                   Text(2166,"0","en-US") &
                   "' y='" &
-                  Text(ry+26*li.Value,"0","en-US") &
+                  Text(ry+26+25*CountRows(row.NameLines)+25*(li.Value-1),"0","en-US") &
                   "' fill='" &
                   "#52665d" &
                   "' font-size='17' font-weight='400' direction='rtl' unicode-bidi='embed' text-anchor='start'>" &
-                  Substitute(Substitute(Substitute(Coalesce(ln.L,""),"&","&amp;"),"<","&lt;"),">","&gt;") &
-                  "</text>"))) &
-                  Concat(row.Cells As cell,With({cx:1900-250*cell.N},"<rect x='" &
+                  Substitute(Substitute(Substitute(Text(Index(row.MetaLines,li.Value).LineText),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  "</text>") &
+                  Concat(row.Cells As cell,With({cx:1900-250*cell.DayN},"<rect x='" &
                   Text(cx,"0","en-US") &
                   "' y='" &
                   Text(ry,"0","en-US") &
@@ -1617,33 +1607,34 @@
                   "' fill='" &
                   bg &
                   "' stroke='#dce3df'/>" &
-                  Concat(Sequence(CountRows(cell.Lines)) As li,With({ln:Index(cell.Lines,li.Value),ly:ry+26*(li.Value-1)+5},If(ln.K="shift","<text x='" &
+                  Concat(Sequence(CountRows(cell.ShiftLines)) As li,"<text x='" &
                   Text(cx+125,"0","en-US") &
                   "' y='" &
-                  Text(ly+20,"0","en-US") &
+                  Text(ry+23+25*(li.Value-1),"0","en-US") &
                   "' fill='" &
                   "#17251f" &
                   "' font-size='18' font-weight='700' direction='ltr' unicode-bidi='embed' text-anchor='middle'>" &
-                  Substitute(Substitute(Substitute(Coalesce(ln.L,""),"&","&amp;"),"<","&lt;"),">","&gt;") &
-                  "</text>","<rect x='" &
+                  Substitute(Substitute(Substitute(Text(Index(cell.ShiftLines,li.Value).LineText),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  "</text>") &
+                  Concat(Sequence(CountRows(cell.CardList)) As ci,With({cr:Index(cell.CardList,ci.Value),cy:ry+cell.ShiftH+Sum(FirstN(cell.CardList,ci.Value-1),CardH)},"<rect x='" &
                   Text(cx+5,"0","en-US") &
                   "' y='" &
-                  Text(ly,"0","en-US") &
+                  Text(cy,"0","en-US") &
                   "' width='" &
                   Text(240,"0","en-US") &
                   "' height='" &
-                  Text(26,"0","en-US") &
+                  Text(Max(1,cr.CardH-4),"0","en-US") &
                   "' fill='" &
-                  If(ln.K="warn","#fff0f1","#eaf5ef") &
+                  If(cr.Warn,"#fff0f1","#eaf5ef") &
                   "' stroke='#dce3df'/>" &
-                  "<text x='" &
+                  Concat(Sequence(CountRows(cr.CardLines)) As li,"<text x='" &
                   Text(cx+235,"0","en-US") &
                   "' y='" &
-                  Text(ly+20,"0","en-US") &
+                  Text(cy+21+25*(li.Value-1),"0","en-US") &
                   "' fill='" &
-                  If(ln.K="warn","#9e2640","#244c3c") &
+                  If(cr.Warn,"#9e2640","#244c3c") &
                   "' font-size='17' font-weight='400' direction='rtl' unicode-bidi='embed' text-anchor='start'>" &
-                  Substitute(Substitute(Substitute(Coalesce(ln.L,""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  Substitute(Substitute(Substitute(Text(Index(cr.CardLines,li.Value).LineText),"&","&amp;"),"<","&lt;"),">","&gt;") &
                   "</text>"))))) &
                   "<rect x='" &
                   Text(20,"0","en-US") &
@@ -1663,7 +1654,7 @@
                   "' fill='" &
                   "#17251f" &
                   "' font-size='20' font-weight='700' direction='ltr' unicode-bidi='embed' text-anchor='middle'>" &
-                  Substitute(Substitute(Substitute(Coalesce(If(row.TotalMinutes=0,"—",Text(RoundDown(row.TotalMinutes/60,0),"0","en-US") & ":" & Text(Mod(row.TotalMinutes,60),"00","en-US")),""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  Substitute(Substitute(Substitute(Text(If(row.TotalMinutes=0,"—",Text(RoundDown(row.TotalMinutes/60,0),"0","en-US") & ":" & Text(Mod(row.TotalMinutes,60),"00","en-US"))),"&","&amp;"),"<","&lt;"),">","&gt;") &
                   "</text>")) &
                   "<text x='" &
                   Text(2180,"0","en-US") &
@@ -1672,46 +1663,19 @@
                   "' fill='" &
                   "#52665d" &
                   "' font-size='20' font-weight='700' direction='rtl' unicode-bidi='embed' text-anchor='start'>" &
-                  Substitute(Substitute(Substitute(Coalesce("סוף הטבלה | " & CountRows(selectedRows) & " עובדים",""),"&","&amp;"),"<","&lt;"),">","&gt;") &
+                  Substitute(Substitute(Substitute(Text("סוף הטבלה | " & CountRows(selectedRows) & " עובדים"),"&","&amp;"),"<","&lt;"),">","&gt;") &
                   "</text>" &
-                  "</svg>"},
-                                                  If(IsBlank(svgText) || !StartsWith(svgText,"<svg") || !EndsWith(svgText,"</svg>"),
-                                                      UpdateContext({ddSvgError:"תוכן SVG לא תקין"});
-                                                      Notify(ddSvgError,NotificationType.Error);
-                                                      false,
-                                                      UpdateContext({ddSvgStage:"הפעלת dashdashsvg"});
-                                                      Notify("שולח קובץ ל-Power Automate",NotificationType.Information);
-                                                      With({res:dashdashsvg.Run(fileName,svgText)},
-                                                          UpdateContext({ddSvgStage:"בדיקת קישור"});
-                                                          Collect(ddImageResults,{Page:1,Employees:CountRows(selectedRows),FileName:fileName & ".svg",DownloadUrl:Coalesce(res.downloadurl,""),ViewUrl:Coalesce(res.fileurl,""),ErrorText:If(StartsWith(Coalesce(res.downloadurl,""),"https://") || StartsWith(Coalesce(res.fileurl,""),"https://"),"","ה-Flow לא החזיר כתובת HTTPS תקינה")});
-                                                          If(IsBlank(First(ddImageResults).ErrorText),
-                                                              UpdateContext({ddSvgStage:"הקובץ נוצר",ddImgOpen:true});
-                                                              Notify("קובץ SVG נוצר עבור " & CountRows(selectedRows) & " עובדים",NotificationType.Success);
-                                                              true,
-                                                              UpdateContext({ddSvgError:First(ddImageResults).ErrorText,ddImgOpen:true});
-                                                              Notify(ddSvgError,NotificationType.Error);
-                                                              false
-                                                          )
-                                                      )
-                                                  )
-                                              )
-                                          )
-                                      )
-                                  )
-                              )
-                          ),
-                          UpdateContext({ddSvgError:Coalesce(FirstError.Message,"לא התקבל פירוט"),ddImgOpen:true});
-                          Notify("שגיאה בשלב " & ddSvgStage & ": " & ddSvgError,NotificationType.Error,15000);
-                          false
-                      );
-                      UpdateContext({ddImgBusy:false});
-                      If(CountRows(ddImageResults)=1 && IsBlank(First(ddImageResults).ErrorText) && (StartsWith(Coalesce(First(ddImageResults).DownloadUrl,""),"https://") || StartsWith(Coalesce(First(ddImageResults).ViewUrl,""),"https://")),
-                          IfError(Launch(If(StartsWith(First(ddImageResults).DownloadUrl,"https://"),First(ddImageResults).DownloadUrl,First(ddImageResults).ViewUrl)),
-                              Notify("לחץ על הורד SVG במסך התוצאות.",NotificationType.Warning))
-                      )
+                  "</svg>"},UpdateContext({ddSvgStage:"הפעלת dashdashsvg"});Notify("שולח את התמונה ל-Power Automate",NotificationType.Information);With({res:dashdashsvg.Run(fileName,svgText)},With({du:Text(res.downloadurl),vu:Text(res.fileurl)},
+                  Collect(ddSvgV11ImageResults,{Page:1,Employees:CountRows(selectedRows),FileName:fileName & ".svg",DownloadUrl:du,ViewUrl:vu,ErrorText:If(StartsWith(du,"https://") || StartsWith(vu,"https://"),"","ה-Flow לא החזיר כתובת תקינה")});
+                  UpdateContext({ddImgOpen:true,ddSvgStage:"קישור לקובץ"});
+                  If(StartsWith(du,"https://") || StartsWith(vu,"https://"),Notify("נוצר SVG עבור " & CountRows(selectedRows) & " עובדים",NotificationType.Success);true,UpdateContext({ddSvgError:"לא התקבל קישור תקין"});Notify(ddSvgError,NotificationType.Error);false))))))))),
+                  UpdateContext({ddSvgError:Text(FirstError.Message),ddImgOpen:true});Notify("שגיאה בשלב " & ddSvgStage & ": " & ddSvgError,NotificationType.Error,15000);false);
+                  UpdateContext({ddImgBusy:false});
+                  If(CountRows(ddSvgV11ImageResults)=1 && IsBlank(First(ddSvgV11ImageResults).ErrorText),
+                  IfError(Launch(If(StartsWith(First(ddSvgV11ImageResults).DownloadUrl,"https://"),First(ddSvgV11ImageResults).DownloadUrl,First(ddSvgV11ImageResults).ViewUrl)),Notify("לחץ על הורד SVG במסך התוצאות",NotificationType.Warning)))
                   )
                 DisplayMode: |-
-                  =If(Coalesce(ddImgBusy,false) || Coalesce(ddPdfBusy,false),DisplayMode.Disabled,DisplayMode.Edit)
+                  =If((ddImgBusy=true) || (ddPdfBusy=true),DisplayMode.Disabled,DisplayMode.Edit)
           - ddSvgTestButton:
               Control: Classic/Button@2.2.0
               Properties:
@@ -1847,7 +1811,7 @@
                       Size: |-
                         =12
                       Text: |-
-                        =If(!IsBlank(ddSvgError),"שלב: " & ddSvgStage & " | שגיאה: " & ddSvgError,"עובדים בקובץ: " & Sum(ddImageResults,Employees) & " | תמונה וקטורית – ניתן להגדיל בדפדפן.")
+                        =If(!IsBlank(ddSvgError),"שלב: " & ddSvgStage & " | שגיאה: " & ddSvgError,"עובדים בקובץ: " & Sum(ddSvgV11ImageResults,Employees) & " | תמונה וקטורית – ניתן להגדיל בדפדפן.")
                       X: |-
                         =16
                       Y: |-
@@ -1861,7 +1825,7 @@
                     Variant: Vertical
                     Properties:
                       Items: |-
-                        =SortByColumns(ddImageResults,"Page",SortOrder.Ascending)
+                        =SortByColumns(ddSvgV11ImageResults,"Page",SortOrder.Ascending)
                       X: |-
                         =16
                       Y: |-
