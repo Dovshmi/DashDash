@@ -501,11 +501,11 @@
                       );
                       If(!Coalesce(ddAliasLoaded,false),
                           ClearCollect(ddQ15_LocalAliases,{AliasText:""}); Clear(ddQ15_LocalAliases);
-                          IfError(LoadData(ddQ15_LocalAliases,"DashDashAliasesV26",true); UpdateContext({ddQ26_CacheStatus:"נטען"}); true,UpdateContext({ddQ26_CacheStatus:"טעינה מקומית לא זמינה"}); false);
-                          If(IsEmpty(ddQ15_LocalAliases),
+                          IfError(LoadData(ddQ15_LocalAliases,"DashDashAliasesV26",true); UpdateContext({ddQ26_CacheStatus:"נטען",ddQ26_LoadOK:true}); true,UpdateContext({ddQ26_CacheStatus:"טעינה מקומית לא זמינה",ddQ26_LoadOK:false}); false);
+                          If(Coalesce(ddQ26_LoadOK,false) && IsEmpty(ddQ15_LocalAliases),
                               IfError(LoadData(ddQ15_LocalAliases,"DashDashAliasesV15",true); true,UpdateContext({ddQ26_CacheStatus:"טעינה מקומית לא זמינה"}); false)
                           );
-                          UpdateContext({ddAliasSaved:Coalesce(First(ddQ15_LocalAliases).AliasText,""),ddAliasLoaded:true})
+                          UpdateContext({ddAliasSaved:Coalesce(First(ddQ15_LocalAliases).AliasText,""),ddAliasLoaded:true}); If(Coalesce(ddQ26_LoadOK,false) && IsBlank(ddAliasSaved) && ddQ26_CacheStatus="נטען",UpdateContext({ddQ26_CacheStatus:"אין התאמות שמורות"}))
                       );
                       ClearCollect(ddQ26_Nicknames,Table({Nick:"דבורה",Family:"דבורה"},{Nick:"דבי",Family:"דבורה"},{Nick:"דבורי",Family:"דבורה"},{Nick:"אברהם",Family:"אברהם"},{Nick:"אבי",Family:"אברהם"},{Nick:"אברום",Family:"אברהם"},{Nick:"יוסף",Family:"יוסף"},{Nick:"יוסי",Family:"יוסף"},{Nick:"יוסקה",Family:"יוסף"},{Nick:"יצחק",Family:"יצחק"},{Nick:"איציק",Family:"יצחק"},{Nick:"יציק",Family:"יצחק"},{Nick:"משה",Family:"משה"},{Nick:"מושיק",Family:"משה"},{Nick:"מושיקו",Family:"משה"},{Nick:"יעקב",Family:"יעקב"},{Nick:"קובי",Family:"יעקב"},{Nick:"יענקלה",Family:"יעקב"},{Nick:"ישראל",Family:"ישראל"},{Nick:"שרוליק",Family:"ישראל"},{Nick:"שמואל",Family:"שמואל"},{Nick:"שמוליק",Family:"שמואל"},{Nick:"אליעזר",Family:"אליעזר"},{Nick:"לייזר",Family:"אליעזר"},{Nick:"אליהו",Family:"אליהו"},{Nick:"אלי",Family:"אליהו"},{Nick:"יהודה",Family:"יהודה"},{Nick:"אודי",Family:"יהודה"},{Nick:"בנימין",Family:"בנימין"},{Nick:"בני",Family:"בנימין"},{Nick:"מיכאל",Family:"מיכאל"},{Nick:"מיקי",Family:"מיכאל"},{Nick:"שלמה",Family:"שלמה"},{Nick:"שלומי",Family:"שלמה"},{Nick:"רפאל",Family:"רפאל"},{Nick:"רפי",Family:"רפאל"},{Nick:"נתנאל",Family:"נתנאל"},{Nick:"נתי",Family:"נתנאל"},{Nick:"יהונתן",Family:"יהונתן"},{Nick:"יונתן",Family:"יהונתן"},{Nick:"יוני",Family:"יהונתן"},{Nick:"אוריאל",Family:"אוריאל"},{Nick:"אורי",Family:"אוריאל"},{Nick:"אלכסנדר",Family:"אלכסנדר"},{Nick:"אלכס",Family:"אלכסנדר"},{Nick:"סשה",Family:"אלכסנדר"},{Nick:"ולדימיר",Family:"ולדימיר"},{Nick:"וובה",Family:"ולדימיר"},{Nick:"אלכסנדרה",Family:"אלכסנדרה"},{Nick:"סנדרה",Family:"אלכסנדרה"},{Nick:"אליזבט",Family:"אליזבט"},{Nick:"אליזבת",Family:"אליזבט"},{Nick:"ליזה",Family:"אליזבט"},{Nick:"מרים",Family:"מרים"},{Nick:"מירי",Family:"מרים"},{Nick:"רחל",Family:"רחל"},{Nick:"רחלי",Family:"רחל"},{Nick:"שרה",Family:"שרה"},{Nick:"שרי",Family:"שרה"},{Nick:"אסתר",Family:"אסתר"},{Nick:"אתי",Family:"אסתר"},{Nick:"רבקה",Family:"רבקה"},{Nick:"רבקי",Family:"רבקה"},{Nick:"חנה",Family:"חנה"},{Nick:"חני",Family:"חנה"},{Nick:"שושנה",Family:"שושנה"},{Nick:"שושי",Family:"שושנה"},{Nick:"בתיה",Family:"בתיה"},{Nick:"בתי",Family:"בתיה"},{Nick:"תמר",Family:"תמר"},{Nick:"תמי",Family:"תמר"},{Nick:"סיגלית",Family:"סיגלית"},{Nick:"סיגל",Family:"סיגלית"},{Nick:"דניאל",Family:"דניאל"},{Nick:"דני",Family:"דניאל"}));
                       ClearCollect(ddQ26_Pairs,
@@ -626,7 +626,7 @@
                                   CountIf(ddQ26_Oriented As c,c.RosterCount>1 && (c.NameA=p.NameA || c.NameA=p.NameB || c.NameB=p.NameA || c.NameB=p.NameB))>0 ||
                                   (p.RosterCount=1 && CountIf(ddQ26_Oriented As c,c.RosterCount=1 && c.AliasNorm=p.AliasNorm && c.EmployeeKey<>p.EmployeeKey)>0)},
                                   {NameA:p.NameA,NameB:p.NameB,CacheKey:p.CacheKey,EmployeeKey:p.EmployeeKey,AliasNorm:p.AliasNorm,
-                                   Status:If(conflict,"התנגשות",p.RosterCount=0,"חסר באקסל",CountIf(ddQ19_MailChoices As m,m.Name=p.AliasNorm)=0 || CountIf(ddQ16_NameTexts As t,(" " & p.AliasNorm & " ") in (" " & t.Value & " "))=0,"חסר במייל","פעיל")}
+                                   Status:If(conflict,"התנגשות",p.RosterCount=0,If(CountIf(ddQ19_MailChoices As m,m.Name=p.NameA || m.Name=p.NameB)=0,"חסר בשני המקורות","חסר באקסל"),CountIf(ddQ19_MailChoices As m,m.Name=p.AliasNorm)=0 || CountIf(ddQ16_NameTexts As t,(" " & p.AliasNorm & " ") in (" " & t.Value & " "))=0,"חסר במייל","פעיל")}
                               )
                           )
                       );
@@ -690,7 +690,8 @@
                                   {AliasNorm:p.AliasNorm,EmployeeKey:p.EmployeeKey,PairKey:p.PairKey,State:"ממתין"}
                               )
                           );
-                          Collect(ddQ16_ProposalRows,ForAll(Filter(ddQ26_Memory,Status="פעיל") As m,{AliasNorm:m.AliasNorm,EmployeeKey:m.EmployeeKey,PairKey:m.AliasNorm & " = " & m.EmployeeKey,State:"מאושר"}));
+                          ClearCollect(ddQ26_AutoPairs,Filter(ddQ26_Memory,Status="פעיל"));
+                          Collect(ddQ16_ProposalRows,ForAll(ddQ26_AutoPairs As m,{AliasNorm:m.AliasNorm,EmployeeKey:m.EmployeeKey,PairKey:m.AliasNorm & " = " & m.EmployeeKey,State:"מאושר"}));
                           RemoveIf(ddQ16_ProposalRows,IsBlank(TrimEnds(AliasNorm)) || IsBlank(TrimEnds(EmployeeKey)) || IsBlank(TrimEnds(PairKey))),
                           UpdateIf(ddQ16_ProposalRows,State="מאושר",{State:"נשמר"})
                       );
@@ -881,7 +882,7 @@
             Height: |-
               =34
             OnSelect: |-
-              =Clear(ddQ13_Rows); Clear(ddQ13_Events); Clear(ddQ13_StageEvents); Clear(ddQ13_MailReview); Clear(ddQ13_SvgV11ReportRows); Clear(ddQ16_ProposalRows); Clear(ddQ13_MailCandidates); UpdateContext({ddMailStatus: "", ddReviewOpen: false, ddPdfDownloadUrl:"",ddPdfViewUrl:"",ddQ16_AliasOpen:false,ddQ16_ApplyNow:false,ddQ19_Ready:false}); UpdateContext({ddName: "", ddDay: "", ddShift: ""}); Reset(ddExcel); Reset(ddNotes); Reset(ddMapInput); Reset(ddMetaCols); Clear(ddQ16_ProposalRows); Clear(ddQ22_Suggestions); Clear(ddQ22_Scored); Clear(ddQ22_CurrentApproved); Clear(ddQ13_MailCandidates); UpdateContext({ddQ16_AliasOpen:false,ddQ16_ApplyNow:false,ddQ19_Ready:false}); Clear(ddQ13_ApprovedAliases); UpdateContext({ddMapStatus: ""}); Clear(ddQ13_RawRows); Clear(ddQ13_MappedRows); Clear(ddQ13_ActiveMap)
+              =Clear(ddQ13_Rows); Clear(ddQ13_Events); Clear(ddQ13_StageEvents); Clear(ddQ13_MailReview); Clear(ddQ13_SvgV11ReportRows); Clear(ddQ16_ProposalRows); Clear(ddQ13_MailCandidates); UpdateContext({ddMailStatus: "", ddReviewOpen: false, ddPdfDownloadUrl:"",ddPdfViewUrl:"",ddQ16_AliasOpen:false,ddQ16_ApplyNow:false,ddQ19_Ready:false}); UpdateContext({ddName: "", ddDay: "", ddShift: ""}); Reset(ddExcel); Reset(ddNotes); Reset(ddMapInput); Reset(ddMetaCols); Clear(ddQ16_ProposalRows); Clear(ddQ22_Suggestions); Clear(ddQ22_Scored); Clear(ddQ22_CurrentApproved); Clear(ddQ26_AutoPairs); Clear(ddQ13_MailCandidates); UpdateContext({ddQ16_AliasOpen:false,ddQ16_ApplyNow:false,ddQ19_Ready:false}); Clear(ddQ13_ApprovedAliases); UpdateContext({ddMapStatus: ""}); Clear(ddQ13_RawRows); Clear(ddQ13_MappedRows); Clear(ddQ13_ActiveMap)
             Fill: |-
               =Color.White
             Color: |-
@@ -1275,7 +1276,7 @@
               Control: Label@2.5.1
               Properties:
                 Text: |-
-                  ="ממתינים: " & CountIf(ddQ16_ProposalRows,State="ממתין") & "  |  מאושרים: " & CountIf(ddQ16_ProposalRows,State="מאושר" || State="נשמר") & "  |  מהזיכרון: " & CountIf(ddQ26_Memory,Status="פעיל") & "  |  חסרים: " & CountIf(ddQ26_Memory,StartsWith(Status,"חסר")) & "  |  התנגשויות: " & CountIf(ddQ26_Memory,Status="התנגשות")
+                  ="ממתינים: " & CountIf(ddQ16_ProposalRows,State="ממתין") & "  |  מאושרים: " & CountIf(ddQ16_ProposalRows,State="מאושר" || State="נשמר") & "  |  מהזיכרון: " & CountIf(ddQ26_Memory,Status="פעיל") & "  |  חסרים: " & CountIf(ddQ26_Memory,StartsWith(Status,"חסר")) & "  |  התנגשויות: " & CountIf(ddQ26_Memory,Status="התנגשות") & "  |  " & Coalesce(ddQ26_CacheStatus,"")
                 X: |-
                   =16
                 Y: |-
@@ -1697,7 +1698,7 @@
                   Control: Label@2.5.1
                   Properties:
                     Text: |-
-                      ="אקסל: " & ThisItem.EmployeeKey & If(ThisItem.RowIndex=1 && ThisItem.GroupCount>1,"  (" & ThisItem.GroupCount & ")","") & Char(10) & "✓ מייל: " & ThisItem.AliasNorm & If(CountIf(ddQ26_Memory As m,m.AliasNorm=ThisItem.AliasNorm && m.EmployeeKey=ThisItem.EmployeeKey && m.Status="פעיל")>0,Char(10) & "נטען מהזיכרון","")
+                      ="אקסל: " & ThisItem.EmployeeKey & If(ThisItem.RowIndex=1 && ThisItem.GroupCount>1,"  (" & ThisItem.GroupCount & ")","") & Char(10) & "✓ מייל: " & ThisItem.AliasNorm & If(CountIf(ddQ26_AutoPairs As m,m.AliasNorm=ThisItem.AliasNorm && m.EmployeeKey=ThisItem.EmployeeKey)>0,Char(10) & "נטען מהזיכרון","")
                     X: |-
                       =72
                     Y: |-
@@ -1738,7 +1739,7 @@
                     Color: |-
                       =Color.White
                     OnSelect: |-
-                      =With({p:ThisItem},If(CountIf(ddQ26_Memory As m,m.AliasNorm=p.AliasNorm && m.EmployeeKey=p.EmployeeKey && m.Status="פעיל")>0,With({key:LookUp(ddQ26_Memory As m,m.AliasNorm=p.AliasNorm && m.EmployeeKey=p.EmployeeKey && m.Status="פעיל",m.CacheKey)},RemoveIf(ddQ26_Pairs,CacheKey=key); RemoveIf(ddQ26_Memory,CacheKey=key)); UpdateContext({ddAliasSaved:Concat(ddQ26_Pairs,NameA & "=" & NameB,Char(10)),ddAliasLoaded:true}); ClearCollect(ddQ15_LocalAliases,{AliasText:Coalesce(ddAliasSaved,"")}); IfError(SaveData(ddQ15_LocalAliases,"DashDashAliasesV26"); UpdateContext({ddQ26_CacheStatus:"נשמר מקומית"}); true,UpdateContext({ddQ26_CacheStatus:"שמירה מקומית נכשלה"}); Notify("ההתאמות זמינות בסבב זה בלבד — שמירה מקומית נכשלה",NotificationType.Warning); false)); If(CountIf(ddQ22_Suggestions As hint,hint.PairKey=p.PairKey)>0,Patch(ddQ16_ProposalRows,LookUp(ddQ16_ProposalRows As base,base.PairKey=p.PairKey),{State:"ממתין"}),RemoveIf(ddQ16_ProposalRows,PairKey=p.PairKey)); UpdateIf(ddQ16_ProposalRows,AliasNorm=p.AliasNorm && State="חלופה",{State:"ממתין"})); UpdateContext({ddQ19_ConfirmPending:false})
+                      =With({p:ThisItem},If(CountIf(ddQ26_Memory As m,m.AliasNorm=p.AliasNorm && m.EmployeeKey=p.EmployeeKey && m.Status="פעיל")>0,With({key:LookUp(ddQ26_Memory As m,m.AliasNorm=p.AliasNorm && m.EmployeeKey=p.EmployeeKey && m.Status="פעיל",m.CacheKey)},RemoveIf(ddQ26_Pairs,CacheKey=key); RemoveIf(ddQ26_Memory,CacheKey=key); RemoveIf(ddQ26_AutoPairs,CacheKey=key)); UpdateContext({ddAliasSaved:Concat(ddQ26_Pairs,NameA & "=" & NameB,Char(10)),ddAliasLoaded:true}); ClearCollect(ddQ15_LocalAliases,{AliasText:Coalesce(ddAliasSaved,"")}); IfError(SaveData(ddQ15_LocalAliases,"DashDashAliasesV26"); UpdateContext({ddQ26_CacheStatus:"נשמר מקומית"}); true,UpdateContext({ddQ26_CacheStatus:"שמירה מקומית נכשלה"}); Notify("ההתאמות זמינות בסבב זה בלבד — שמירה מקומית נכשלה",NotificationType.Warning); false)); If(CountIf(ddQ22_Suggestions As hint,hint.PairKey=p.PairKey)>0,Patch(ddQ16_ProposalRows,LookUp(ddQ16_ProposalRows As base,base.PairKey=p.PairKey),{State:"ממתין"}),RemoveIf(ddQ16_ProposalRows,PairKey=p.PairKey)); UpdateIf(ddQ16_ProposalRows,AliasNorm=p.AliasNorm && State="חלופה",{State:"ממתין"})); UpdateContext({ddQ19_ConfirmPending:false})
           - ddQ18_ApprovedEmpty:
               Control: Label@2.5.1
               Properties:
@@ -1938,8 +1939,9 @@
                           With({target:LookUp(ddQ13_MailRoster As e,e.EmployeeKey=p.EmployeeKey,e.Norm)},
                               With({ordered:Sort(Table({N:p.AliasNorm},{N:target}),N,SortOrder.Ascending)},
                                   With({ka:First(ordered).N,kb:Last(ordered).N},
-                                      If(!IsBlank(ka) && !IsBlank(kb) && ka<>kb && CountIf(ddQ26_Pairs As old,old.NameA=ka && old.NameB=kb)=0,
-                                          Collect(ddQ26_Pairs,{NameA:ka,NameB:kb,CacheKey:ka & "=" & kb})
+                                      If(!IsBlank(ka) && !IsBlank(kb) && ka<>kb,
+                                          RemoveIf(ddQ26_Pairs As old,(old.NameA=p.AliasNorm || old.NameB=p.AliasNorm) && old.CacheKey<>(ka & "=" & kb) && CountIf(ddQ13_MailRoster As emp,emp.Norm=If(old.NameA=p.AliasNorm,old.NameB,old.NameA))=0);
+                                          If(CountIf(ddQ26_Pairs As old,old.NameA=ka && old.NameB=kb)=0,Collect(ddQ26_Pairs,{NameA:ka,NameB:kb,CacheKey:ka & "=" & kb}))
                                       )
                                   )
                               )
@@ -2029,7 +2031,7 @@
                   Control: Label@2.5.1
                   Properties:
                     Text: |-
-                      ="פעילות: " & CountIf(ddQ26_Memory,Status="פעיל") & "  |  חסרות: " & CountIf(ddQ26_Memory,StartsWith(Status,"חסר")) & "  |  התנגשויות: " & CountIf(ddQ26_Memory,Status="התנגשות") & Char(10) & "אחסון: " & Coalesce(ddQ26_CacheStatus,"טרם נבדק") & "  ·  מחיקה אינה משנה את האקסל או את המייל"
+                      ="פעילות: " & CountIf(ddQ26_Memory,Status="פעיל") & "  |  חסרות: " & CountIf(ddQ26_Memory,StartsWith(Status,"חסר")) & "  |  התנגשויות: " & CountIf(ddQ26_Memory,Status="התנגשות") & Char(10) & "אחסון: " & Coalesce(ddQ26_CacheStatus,"טרם נבדק") & "  ·  תיקון: מחק התאמה ישנה ובחר מחדש. סריקה מחדש תעדכן התנגשויות."
                     X: |-
                       =16
                     Y: |-
@@ -2068,7 +2070,7 @@
                   Variant: Vertical
                   Properties:
                     Items: |-
-                      =SortByColumns(AddColumns(Filter(ddQ26_Memory As m,IsBlank(Trim(ddQ26_MemorySearch.Text)) || Lower(Trim(ddQ26_MemorySearch.Text)) in m.NameA || Lower(Trim(ddQ26_MemorySearch.Text)) in m.NameB) As m,Priority,Switch(m.Status,"התנגשות",0,"חסר באקסל",1,"חסר במייל",2,3)),"Priority",SortOrder.Ascending,"NameA",SortOrder.Ascending)
+                      =SortByColumns(AddColumns(Filter(ddQ26_Memory As m,IsBlank(Trim(ddQ26_MemorySearch.Text)) || Lower(Trim(ddQ26_MemorySearch.Text)) in m.NameA || Lower(Trim(ddQ26_MemorySearch.Text)) in m.NameB) As m,Priority,Switch(m.Status,"התנגשות",0,"חסר בשני המקורות",1,"חסר באקסל",1,"חסר במייל",2,3)),"Priority",SortOrder.Ascending,"NameA",SortOrder.Ascending)
                     X: |-
                       =16
                     Y: |-
@@ -2127,7 +2129,7 @@
                         Color: |-
                           =Color.White
                         OnSelect: |-
-                          =If(ddQ26_DeleteKey=ThisItem.CacheKey,With({p:ThisItem},RemoveIf(ddQ26_Pairs,CacheKey=p.CacheKey); RemoveIf(ddQ26_Memory,CacheKey=p.CacheKey); If(!IsBlank(p.EmployeeKey),RemoveIf(ddQ16_ProposalRows,AliasNorm=p.AliasNorm && EmployeeKey=p.EmployeeKey && (State="מאושר" || State="נשמר")); UpdateIf(ddQ16_ProposalRows,AliasNorm=p.AliasNorm && State="חלופה",{State:"ממתין"}))); UpdateContext({ddAliasSaved:Concat(ddQ26_Pairs,NameA & "=" & NameB,Char(10)),ddAliasLoaded:true}); ClearCollect(ddQ15_LocalAliases,{AliasText:Coalesce(ddAliasSaved,"")}); IfError(SaveData(ddQ15_LocalAliases,"DashDashAliasesV26"); UpdateContext({ddQ26_CacheStatus:"נשמר מקומית"}); true,UpdateContext({ddQ26_CacheStatus:"שמירה מקומית נכשלה"}); Notify("ההתאמות זמינות בסבב זה בלבד — שמירה מקומית נכשלה",NotificationType.Warning); false); UpdateContext({ddQ26_DeleteKey:"",ddQ19_ConfirmPending:false}),UpdateContext({ddQ26_DeleteKey:ThisItem.CacheKey,ddQ16_ResetConfirm:false}))
+                          =If(ddQ26_DeleteKey=ThisItem.CacheKey,With({p:ThisItem},RemoveIf(ddQ26_Pairs,CacheKey=p.CacheKey); RemoveIf(ddQ26_Memory,CacheKey=p.CacheKey); RemoveIf(ddQ26_AutoPairs,CacheKey=p.CacheKey); If(!IsBlank(p.EmployeeKey),RemoveIf(ddQ16_ProposalRows,AliasNorm=p.AliasNorm && EmployeeKey=p.EmployeeKey && (State="מאושר" || State="נשמר")); UpdateIf(ddQ16_ProposalRows,AliasNorm=p.AliasNorm && State="חלופה",{State:"ממתין"}))); UpdateContext({ddAliasSaved:Concat(ddQ26_Pairs,NameA & "=" & NameB,Char(10)),ddAliasLoaded:true}); ClearCollect(ddQ15_LocalAliases,{AliasText:Coalesce(ddAliasSaved,"")}); IfError(SaveData(ddQ15_LocalAliases,"DashDashAliasesV26"); UpdateContext({ddQ26_CacheStatus:"נשמר מקומית"}); true,UpdateContext({ddQ26_CacheStatus:"שמירה מקומית נכשלה"}); Notify("ההתאמות זמינות בסבב זה בלבד — שמירה מקומית נכשלה",NotificationType.Warning); false); UpdateContext({ddQ26_DeleteKey:"",ddQ19_ConfirmPending:false}),UpdateContext({ddQ26_DeleteKey:ThisItem.CacheKey,ddQ16_ResetConfirm:false}))
               - ddQ26_ResetAll:
                   Control: Classic/Button@2.2.0
                   Properties:
@@ -2148,7 +2150,7 @@
                     Color: |-
                       =Color.White
                     OnSelect: |-
-                      =If(Coalesce(ddQ16_ResetConfirm,false),Clear(ddQ26_Pairs); Clear(ddQ26_Memory); UpdateContext({ddAliasSaved:Concat(ddQ26_Pairs,NameA & "=" & NameB,Char(10)),ddAliasLoaded:true}); ClearCollect(ddQ15_LocalAliases,{AliasText:Coalesce(ddAliasSaved,"")}); IfError(SaveData(ddQ15_LocalAliases,"DashDashAliasesV26"); UpdateContext({ddQ26_CacheStatus:"נשמר מקומית"}); true,UpdateContext({ddQ26_CacheStatus:"שמירה מקומית נכשלה"}); Notify("ההתאמות זמינות בסבב זה בלבד — שמירה מקומית נכשלה",NotificationType.Warning); false); UpdateContext({ddQ26_MemoryOpen:false,ddQ16_ResetConfirm:false,ddQ26_DeleteKey:"",ddQ16_ApplyNow:false}); Select(ddMerge),UpdateContext({ddQ16_ResetConfirm:true,ddQ26_DeleteKey:""}))
+                      =If(Coalesce(ddQ16_ResetConfirm,false),RemoveIf(ddQ16_ProposalRows As p,(p.State="מאושר" || p.State="נשמר") && CountIf(ddQ26_AutoPairs As m,m.AliasNorm=p.AliasNorm && m.EmployeeKey=p.EmployeeKey)>0); UpdateIf(ddQ16_ProposalRows,State="חלופה",{State:"ממתין"}); Clear(ddQ26_AutoPairs); Clear(ddQ26_Pairs); Clear(ddQ26_Memory); UpdateContext({ddAliasSaved:Concat(ddQ26_Pairs,NameA & "=" & NameB,Char(10)),ddAliasLoaded:true}); ClearCollect(ddQ15_LocalAliases,{AliasText:Coalesce(ddAliasSaved,"")}); IfError(SaveData(ddQ15_LocalAliases,"DashDashAliasesV26"); UpdateContext({ddQ26_CacheStatus:"נשמר מקומית"}); true,UpdateContext({ddQ26_CacheStatus:"שמירה מקומית נכשלה"}); Notify("ההתאמות זמינות בסבב זה בלבד — שמירה מקומית נכשלה",NotificationType.Warning); false); UpdateContext({ddQ26_MemoryOpen:false,ddQ16_ResetConfirm:false,ddQ26_DeleteKey:"",ddQ16_ApplyNow:false,ddQ19_ConfirmPending:false}); Notify("הזיכרון אופס; אישורים חדשים נשארו בסבב הנוכחי",NotificationType.Information),UpdateContext({ddQ16_ResetConfirm:true,ddQ26_DeleteKey:""}))
               - ddQ26_MemoryBack:
                   Control: Classic/Button@2.2.0
                   Properties:
