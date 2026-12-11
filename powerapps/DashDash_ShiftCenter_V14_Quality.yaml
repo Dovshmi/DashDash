@@ -549,7 +549,7 @@
                                                             explicitRange: Match(piece,"[0-9]{1,2}:[0-9]{2}[ ]*[-–—][ ]*[0-9]{1,2}:[0-9]{2}").FullMatch,
                                                             hasUntil: IsMatch(piece,"עד[ ]*[0-9]{1,2}:[0-9]{2}",MatchOptions.Contains),
                                                             hasFrom: IsMatch(piece,"מ[ ]*[-–]?[ ]*[0-9]{1,2}:[0-9]{2}",MatchOptions.Contains)},
-                                                          With({shared: e.Kind="matrix" && CountRows(segments)>1 && CountRows(owned)=1 && CountRows(pieceTimes)>0,
+                                                          With({shared: e.Kind="matrix" && CountRows(segments)>1 && (CountRows(e.Matched)>1 || CountIf(segments As sg,IsMatch(sg.Value,"[0-9]{1,2}:[0-9]{2}",MatchOptions.Contains))>=2) && CountRows(owned)=1 && CountRows(pieceTimes)>0,
                                                                 bStart: First(baseTimes).FullMatch, bEnd: Last(baseTimes).FullMatch,
                                                                 pStart: First(pieceTimes).FullMatch, pEnd: Last(pieceTimes).FullMatch,
                                                                 prefixNoTime: TrimEnds(If(IsBlank(baseRange),prefix,Substitute(prefix,baseRange,""))),
@@ -563,7 +563,7 @@
                                                                             If(CountRows(baseTimes)=2 && hasFrom && CountRows(pieceTimes)=1,Table({Slot:pStart & "-" & bEnd}),FirstN(Table({Slot:""}),0)))))},
                                                                   {Slices: If(shared && !IsEmpty(intervals),
                                                                       ForAll(Filter(intervals,!IsBlank(Slot)) As iv,{EmployeeKey:emp.EmployeeKey,DayKey:dayKey,Note:prefixNoTime & " " & iv.Slot & " | " & details}),
-                                                                      Table({EmployeeKey:emp.EmployeeKey,DayKey:dayKey,Note:If(e.Kind="matrix" && CountRows(segments)>1 && CountRows(owned)=1,
+                                                                      Table({EmployeeKey:emp.EmployeeKey,DayKey:dayKey,Note:If(e.Kind="matrix" && CountRows(segments)>1 && (CountRows(e.Matched)>1 || CountIf(segments As sg,IsMatch(sg.Value,"[0-9]{1,2}:[0-9]{2}",MatchOptions.Contains))>=2) && CountRows(owned)=1,
                                                                           prefixNoTime & " | " & piece,e.Note)}))}
                                                               )
                                                           )
@@ -594,6 +594,18 @@
                                   With({shift:Switch(ev.DayKey,"ראשון",rr.D1,"שני",rr.D2,"שלישי",rr.D3,"רביעי",rr.D4,"חמישי",rr.D5,"שישי",rr.D6,"שבת",rr.D7,"")},
                                       If((IsMatch(shift,"מחלה",MatchOptions.Contains) && IsMatch(ev.Note,"חל""ת",MatchOptions.Contains)) || (IsMatch(shift,"חל""ת",MatchOptions.Contains) && IsMatch(ev.Note,"מחלה",MatchOptions.Contains)) || (IsMatch(shift,"[0-9]{1,2}:[0-9]{2}[ ]*[-–—][ ]*[0-9]{1,2}:[0-9]{2}",MatchOptions.Contains) && IsMatch(ev.Note,"(חופש|חופשה|חופשים|מילואים|מחלה|חל""ת)",MatchOptions.Contains) && !IsMatch(ev.Note,"חצי יום|כנס|קורס",MatchOptions.Contains)),
                                           {ReviewText:"סתירה בין מקורות | " & rr.Employee & " | " & ev.DayKey & " | אקסל: " & shift & " | מייל: " & ev.Note})))));
+                          With({timed: ForAll(Filter(ddQ13_Events As ev,
+                              (StartsWith(ev.Note,"הדרכות ופעילויות | ") || StartsWith(ev.Note,"פעילויות OFFLINE | ") || StartsWith(ev.Note,"הפעלות")) &&
+                              !IsMatch(ev.Note,"גיבוי|במידת הצורך|מתגבר",MatchOptions.Contains)) As ev,
+                              With({mt:MatchAll(ev.Note,"[0-9]{1,2}:[0-9]{2}[ ]*[-–—][ ]*[0-9]{1,2}:[0-9]{2}")},
+                                  If(CountRows(mt)=1,
+                                      With({tt:MatchAll(First(mt).FullMatch,"[0-9]{1,2}:[0-9]{2}")},
+                                          With({a:IfError(TimeValue(First(tt).FullMatch,"en-US"),Blank()),b:IfError(TimeValue(Last(tt).FullMatch,"en-US"),Blank())},
+                                              If(!IsBlank(a) && !IsBlank(b) && b>a,
+                                                  {EmployeeKey:ev.EmployeeKey,DayKey:ev.DayKey,Note:ev.Note,StartMin:Hour(a)*60+Minute(a),EndMin:Hour(b)*60+Minute(b)}))))))},
+                              Collect(ddQ13_MailReview,ForAll(GroupBy(timed,EmployeeKey,DayKey,Items) As g,
+                                  With({clashes:Filter(g.Items As a,CountIf(g.Items As b,a.Note<>b.Note && a.StartMin<b.EndMin && b.StartMin<a.EndMin)>0)},
+                                      If(!IsEmpty(clashes),{ReviewText:"חפיפה אפשרית — לבדיקה | " & g.EmployeeKey & " | " & g.DayKey & " | " & Concat(clashes,Note," ; ")})))));
                           UpdateContext({ddMailStatus: "שוייכו: " & CountRows(ddQ13_Events) & " | לבדיקה: " & CountRows(ddQ13_MailReview), ddReviewOpen: false});
                           Notify("פעילויות שויכו: " & CountRows(ddQ13_Events) & " | לבדיקה: " & CountRows(ddQ13_MailReview), If(IsEmpty(ddQ13_MailReview), NotificationType.Success, NotificationType.Warning)); Select(ddShowReport)
                       );
