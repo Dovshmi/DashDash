@@ -566,7 +566,7 @@
                                               With({exactAtStart:Filter(ddQ21_KnownNames As k,StartsWith(Concat(LastN(words,CountRows(words)-p.Pos+1),Value," ") & " ",k.Norm & " ")),
                                                     nextBoundary:Min(Filter(Table(positions,Table({Pos:CountRows(words)+1,Token:""})) As q,q.Pos>p.Pos && (q.Pos=CountRows(words)+1 || CountIf(ddQ21_KnownNames As k,k.FirstName=q.Token)>0 || q.Token in ["עד","משעה","בשעה","מגיע","מגיעה","גיבוי","ניטור","הדרכה","חופש","חופשה","חופשים","מילואים","מחלה","מוקד","חולון","ירושלים","ערב","בוקר","בלבד","מומחה","מתגבר","מתגברים","שירות","עבודה","לילה","לילות"])),Pos)},
                                                   With({n:nextBoundary-p.Pos},
-                                                      If(IsEmpty(exactAtStart) && n>=2 && n<=4,
+                                                      If(IsEmpty(exactAtStart) && n>=2 && n<=4 && CountIf(positions As prior,prior.Pos<p.Pos && CountIf(ddQ21_KnownNames As k,prior.Pos+k.WordCount>p.Pos && StartsWith(Concat(LastN(words,CountRows(words)-prior.Pos+1),Value," ") & " ",k.Norm & " "))>0)=0,
                                                           With({candidate:Concat(FirstN(LastN(words,CountRows(words)-p.Pos+1),n),Value," ")},
                                                               If(!IsBlank(candidate) &&
                                                                   !IsMatch(candidate,"(גיבוי|ניטור|הדרכה|חופש|חופשה|חופשים|מילואים|מחלה|מוקד|חולון|ירושלים|ערב|בוקר|בלבד|מומחה|מתגבר|מתגברים|שירות|עבודה|לילה|לילות|בקשת|הפעלה|פעילות|תורנות|תורנויות|הפסקות|לקוחות|צוות|מנהל|מנהלת|נציג|נציגים|רמה|כלל|לכל|שבוע|יום|ימים|וגם)( |$)",MatchOptions.Contains) &&
@@ -589,7 +589,7 @@
                       );
                       ClearCollect(ddQ19_MailChoices,
                           ForAll(Distinct(Filter(Ungroup(Table(
-                              {Items:ForAll(Filter(ddQ21_NameHits As hit,CountIf(ddQ13_MailRoster As emp,emp.Norm=hit.Value)=0) As x,{Name:x.Value})},
+                              {Items:ForAll(ddQ21_NameHits As x,{Name:x.Value})},
                               {Items:ForAll(ddQ16_NameWindows As x,{Name:x.Value})}
                           ),Items),!IsBlank(TrimEnds(Name))),Name) As x,{Name:x.Value})
                       );
@@ -1218,7 +1218,7 @@
               Control: Label@2.5.1
               Properties:
                 Text: |-
-                  ="1. בחר עובד באקסל (" & CountRows(ddQ19_ExcelChoices) & ") ושמות חלופיים מהמייל (" & CountRows(ddQ19_MailChoices) & ")"
+                  ="1. בחר עובד באקסל (" & CountRows(ddQ19_ExcelChoices) & ") ושמות מהמייל (" & CountRows(ddQ19_MailChoices) & ")"
                 X: |-
                   =16
                 Y: |-
@@ -1398,7 +1398,7 @@
                   Control: Classic/Button@2.2.0
                   Properties:
                     Text: |-
-                      =If(ThisItem.Name in ddQ20_SelectedMail.Name,"✓  ","+  ") & ThisItem.Name
+                      =If(CountIf(ddQ13_MailRoster As emp,emp.Norm=ThisItem.Name)>0,"✓ קיים באקסל  |  ",If(ThisItem.Name in ddQ20_SelectedMail.Name,"✓  ","+  ")) & ThisItem.Name
                     X: |-
                       =2
                     Y: |-
@@ -1417,6 +1417,8 @@
                       =If(ThisItem.Name in ddQ20_SelectedMail.Name,Color.White,RGBA(24,42,35,1))
                     BorderThickness: |-
                       =0
+                    DisplayMode: |-
+                      =If(CountIf(ddQ13_MailRoster As emp,emp.Norm=ThisItem.Name)>0,DisplayMode.Disabled,DisplayMode.Edit)
                     OnSelect: |-
                       =With({n:ThisItem.Name},If(n in ddQ20_SelectedMail.Name,RemoveIf(ddQ20_SelectedMail,Name=n),Collect(ddQ20_SelectedMail,{Name:n}))); UpdateContext({ddQ19_ConfirmPending:false})
           - ddQ20_Selection:
