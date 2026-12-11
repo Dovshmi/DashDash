@@ -84,71 +84,47 @@
             Text: |-
               ="מרכז משמרות  |  DashDash V28"
             X: |-
-              =20
+              =24
             Y: |-
               =12
             Width: |-
-              =Parent.Width - 40
+              =Parent.Width-48
             Height: |-
-              =35
+              =42
             Color: |-
               =RGBA(24,42,35,1)
             Size: |-
-              =24
+              =25
             Align: |-
               =Align.Right
             FontWeight: |-
               =FontWeight.Semibold
-          Text: |-
-            ="מרכז משמרות  |  DashDash V28"
-          X: |-
-            =24
-          Y: |-
-            =12
-          Width: |-
-            =Parent.Width-48
-          Height: |-
-            =42
-          Size: |-
-            =25
       - ddSubtitle:
           Control: Label@2.5.1
           Properties:
             Visible: |-
               =!Coalesce(ddReportMode,false)
             Text: |-
-              ="שלב 1: הדבק אקסל. שלב 2: הדבק מייל. לאחר השיוך תיפתח הטבלה."
+              ="טעינת מידע שבועי  ·  הדבק את שני המקורות ולחץ על טעינה בכל כרטיס"
             X: |-
-              =Parent.Width / 2 + 6
+              =24
             Y: |-
-              =48
+              =54
             Width: |-
-              =Parent.Width / 2 - 26
+              =Parent.Width-48
             Height: |-
-              =25
+              =30
             Color: |-
               =RGBA(93,112,131,1)
             Size: |-
-              =11
+              =12
             Align: |-
               =Align.Right
-          Text: |-
-            ="טעינת מידע שבועי  ·  הדבק את שני המקורות ולחץ על טעינה בכל כרטיס"
-          X: |-
-            =24
-          Y: |-
-            =54
-          Width: |-
-            =Parent.Width-48
-          Height: |-
-            =30
-          Size: |-
-            =12
       - ddMapInput:
           Control: Classic/TextInput@2.3.2
           Properties:
             Visible: |-
-              =!Coalesce(ddReportMode,false)
+              =false
             Default: |-
               =""
             HintText: |-
@@ -173,78 +149,52 @@
               =RGBA(213,225,219,1)
             BorderThickness: |-
               =1
-          Visible: |-
-            =false
       - ddExcelLabel:
           Control: Label@2.5.1
           Properties:
             Visible: |-
               =!Coalesce(ddReportMode,false)
             Text: |-
-              ="1. טבלת משמרות (Excel)"
+              ="טבלת Excel  |  משמרות העובדים"
             X: |-
-              =Parent.Width / 2 + 6
+              =Parent.Width/2+8+12
             Y: |-
-              =78
+              =104
             Width: |-
-              =Parent.Width / 2 - 26
+              =(Parent.Width-56)/2-24
             Height: |-
-              =24
+              =32
             Color: |-
               =RGBA(30,47,65,1)
             Size: |-
-              =12
+              =15
             Align: |-
               =Align.Right
             FontWeight: |-
               =FontWeight.Semibold
-          Text: |-
-            ="טבלת Excel  |  משמרות העובדים"
-          X: |-
-            =Parent.Width/2+8+12
-          Y: |-
-            =104
-          Width: |-
-            =(Parent.Width-56)/2-24
-          Height: |-
-            =32
-          Size: |-
-            =15
       - ddNotesLabel:
           Control: Label@2.5.1
           Properties:
             Visible: |-
               =!Coalesce(ddReportMode,false)
             Text: |-
-              ="2. תוכן מייל שבועי (Outlook) — הדבק הכל"
+              ="מייל Outlook  |  פעילויות והדרכות"
             X: |-
-              =20
+              =20+12
             Y: |-
-              =78
+              =104
             Width: |-
-              =Parent.Width / 2 - 26
+              =(Parent.Width-56)/2-24
             Height: |-
-              =24
+              =32
             Color: |-
               =RGBA(30,47,65,1)
             Size: |-
-              =12
+              =15
             Align: |-
               =Align.Right
             FontWeight: |-
               =FontWeight.Semibold
-          Text: |-
-            ="מייל Outlook  |  פעילויות והדרכות"
-          X: |-
-            =20+12
-          Y: |-
-            =104
-          Width: |-
-            =(Parent.Width-56)/2-24
-          Height: |-
-            =32
-          Size: |-
-            =15
       - ddExcel:
           Control: Classic/TextInput@2.3.2
           Properties:
@@ -255,25 +205,25 @@
             HintText: |-
               ="Ctrl+V — כל הטבלה, כולל כותרות ועמודות נוספות"
             X: |-
-              =Parent.Width / 2 + 6
+              =Parent.Width/2+8+12
             Y: |-
-              =104
+              =144
             Width: |-
-              =Parent.Width / 2 - 26
+              =(Parent.Width-56)/2-24
             Height: |-
-              =96
+              =Max(82,Min(240,Parent.Height-390))
             Mode: |-
               =TextMode.MultiLine
             Align: |-
               =Align.Right
             Size: |-
-              =11
+              =12
             Color: |-
               =RGBA(30,47,65,1)
             Fill: |-
-              =Color.White
+              =RGBA(248,251,249,1)
             BorderColor: |-
-              =RGBA(213,225,219,1)
+              =RGBA(211,226,217,1)
             BorderThickness: |-
               =1
             RadiusTopLeft: |-
@@ -284,22 +234,8 @@
               =5
             RadiusBottomRight: |-
               =5
-          X: |-
-            =Parent.Width/2+8+12
-          Y: |-
-            =144
-          Width: |-
-            =(Parent.Width-56)/2-24
-          Height: |-
-            =Max(82,Min(240,Parent.Height-390))
-          Size: |-
-            =12
-          Fill: |-
-            =RGBA(248,251,249,1)
-          BorderColor: |-
-            =RGBA(211,226,217,1)
-          OnChange: |-
-            =UpdateContext({ddQ28_MailLoaded:false,ddQ19_Ready:false,ddQ16_ApplyNow:false})
+            OnChange: |-
+              =UpdateContext({ddQ28_MailLoaded:false,ddQ19_Ready:false,ddQ16_ApplyNow:false})
       - ddNotes:
           Control: Classic/TextInput@2.3.2
           Properties:
@@ -310,25 +246,25 @@
             HintText: |-
               ="Ctrl+V — תוכן המייל כולו, כולל הטבלאות"
             X: |-
-              =20
+              =20+12
             Y: |-
-              =104
+              =144
             Width: |-
-              =Parent.Width / 2 - 26
+              =(Parent.Width-56)/2-24
             Height: |-
-              =96
+              =Max(82,Min(240,Parent.Height-390))
             Mode: |-
               =TextMode.MultiLine
             Align: |-
               =Align.Right
             Size: |-
-              =11
+              =12
             Color: |-
               =RGBA(30,47,65,1)
             Fill: |-
-              =Color.White
+              =RGBA(248,251,249,1)
             BorderColor: |-
-              =RGBA(213,225,219,1)
+              =RGBA(211,226,217,1)
             BorderThickness: |-
               =1
             RadiusTopLeft: |-
@@ -339,39 +275,25 @@
               =5
             RadiusBottomRight: |-
               =5
-          X: |-
-            =20+12
-          Y: |-
-            =144
-          Width: |-
-            =(Parent.Width-56)/2-24
-          Height: |-
-            =Max(82,Min(240,Parent.Height-390))
-          Size: |-
-            =12
-          Fill: |-
-            =RGBA(248,251,249,1)
-          BorderColor: |-
-            =RGBA(211,226,217,1)
-          OnChange: |-
-            =UpdateContext({ddQ28_MailLoaded:false,ddQ19_Ready:false,ddQ16_ApplyNow:false})
+            OnChange: |-
+              =UpdateContext({ddQ28_MailLoaded:false,ddQ19_Ready:false,ddQ16_ApplyNow:false})
       - ddGenerate:
           Control: Classic/Button@2.2.0
           Properties:
             Visible: |-
               =!Coalesce(ddReportMode,false)
             Text: |-
-              ="צור טבלה"
+              ="טען אקסל"
             X: |-
-              =Parent.Width - 166
+              =Parent.Width-168-12
             Y: |-
-              =208
+              =ddExcel.Y+ddExcel.Height+12
             Width: |-
-              =146
+              =144
             Height: |-
-              =36
+              =40
             OnSelect: |-
-              =UpdateContext({ddQ28_MailLoaded:false,ddQ19_Ready:false,ddQ19_GeneratedExcel:"",ddQ28_Intent:"",ddQ16_ApplyNow:false}); With(
+              =Clear(ddQ13_SvgV11ImageResults); UpdateContext({ddQ28_MailLoaded:false,ddQ19_Ready:false,ddQ19_GeneratedExcel:"",ddQ28_Intent:"",ddQ16_ApplyNow:false}); With(
                   {lines: Filter(Split(Substitute(Substitute(ddExcel.Text, Char(13) & Char(10), Char(10)), Char(13), Char(10)), Char(10)), !IsBlank(TrimEnds(Value)))},
                   If(IsEmpty(lines),
                       Notify("יש להדביק טווח מאקסל", NotificationType.Warning),
@@ -502,37 +424,27 @@
               =5
             RadiusBottomRight: |-
               =5
-          Text: |-
-            ="טען אקסל"
-          X: |-
-            =Parent.Width-168-12
-          Y: |-
-            =ddExcel.Y+ddExcel.Height+12
-          Width: |-
-            =144
-          Height: |-
-            =40
       - ddMerge:
           Control: Classic/Button@2.2.0
           Properties:
             Visible: |-
               =!Coalesce(ddReportMode,false)
             Text: |-
-              ="1. סריקת שמות"
+              ="טען מייל"
             X: |-
-              =Parent.Width / 2 - 166
+              =Parent.Width/2-164
             Y: |-
-              =208
+              =ddNotes.Y+ddNotes.Height+12
             Width: |-
-              =146
+              =144
             Height: |-
-              =36
+              =40
             OnSelect: |-
               =If(CountRows(ddQ13_Rows) < 2 || ddQ19_GeneratedExcel<>ddExcel.Text,
                   Notify("יש ליצור תחילה טבלת משמרות מהאקסל הנוכחי", NotificationType.Warning),
                   If(IsBlank(TrimEnds(ddNotes.Text)),
                       Notify("יש להדביק את תוכן המייל", NotificationType.Warning),
-                      If(!Coalesce(ddQ16_ApplyNow,false),UpdateContext({ddQ28_MailLoaded:false}); Clear(ddQ13_Events); Clear(ddQ13_StageEvents); Clear(ddQ13_SvgV11ReportRows); Clear(ddQ13_MailReview); UpdateContext({ddQ19_Ready:false,ddReportMode:false,ddQ19_ScanMail:ddNotes.Text,ddQ19_ScanExcel:ddExcel.Text,ddQ19_ConfirmPending:false,ddPdfDownloadUrl:"",ddPdfViewUrl:""}));
+                      If(!Coalesce(ddQ16_ApplyNow,false),Clear(ddQ13_SvgV11ImageResults); UpdateContext({ddQ28_MailLoaded:false}); Clear(ddQ13_Events); Clear(ddQ13_StageEvents); Clear(ddQ13_SvgV11ReportRows); Clear(ddQ13_MailReview); UpdateContext({ddQ19_Ready:false,ddReportMode:false,ddQ19_ScanMail:ddNotes.Text,ddQ19_ScanExcel:ddExcel.Text,ddQ19_ConfirmPending:false,ddPdfDownloadUrl:"",ddPdfViewUrl:""}));
                       ClearCollect(ddQ13_MailRaw,
                           With({lines: Split(Substitute(Substitute(Substitute(Substitute(ddNotes.Text, Char(13) & Char(10), Char(10)), Char(13), Char(10)), UniChar(8206), ""), UniChar(8207), ""), Char(10))},
                               ForAll(Sequence(CountRows(lines)) As n,
@@ -979,21 +891,11 @@
               =5
             RadiusBottomRight: |-
               =5
-          Text: |-
-            ="טען מייל"
-          X: |-
-            =Parent.Width/2-164
-          Y: |-
-            =ddNotes.Y+ddNotes.Height+12
-          Width: |-
-            =144
-          Height: |-
-            =40
       - ddMailReviewButton:
           Control: Classic/Button@2.2.0
           Properties:
             Visible: |-
-              =!Coalesce(ddReportMode,false)
+              =false
             Text: |-
               =If(ddReviewOpen, "חזרה לפרטים", "בדיקת שיוכים")
             X: |-
@@ -1016,60 +918,44 @@
               =1
             Size: |-
               =10
-          Visible: |-
-            =false
       - ddMailStatusLabel:
           Control: Label@2.5.1
           Properties:
             Visible: |-
               =!Coalesce(ddReportMode,false)
             Text: |-
-              =Coalesce(ddMailStatus, "הדבק את המייל")
+              =If(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text && Coalesce(ddQ28_MailLoaded,false) && ddQ19_ScanMail=ddNotes.Text && ddQ19_ScanExcel=ddExcel.Text,"✓ המייל נטען · " & CountRows(ddQ19_MailChoices) & " שמות","ממתין לטעינת מייל")
             X: |-
-              =140
+              =32
             Y: |-
-              =208
+              =ddMerge.Y
             Width: |-
-              =Max(0, Parent.Width / 2 - 312)
+              =Max(30,(Parent.Width-56)/2-184)
             Height: |-
-              =36
+              =40
             Align: |-
               =Align.Right
             Size: |-
-              =10
+              =12
             Color: |-
-              =RGBA(93,112,131,1)
-          Text: |-
-            =If(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text && Coalesce(ddQ28_MailLoaded,false) && ddQ19_ScanMail=ddNotes.Text && ddQ19_ScanExcel=ddExcel.Text,"✓ המייל נטען · " & CountRows(ddQ19_MailChoices) & " שמות","ממתין לטעינת מייל")
-          X: |-
-            =32
-          Y: |-
-            =ddMerge.Y
-          Width: |-
-            =Max(30,(Parent.Width-56)/2-184)
-          Height: |-
-            =40
-          Size: |-
-            =12
-          Color: |-
-            =If(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text && Coalesce(ddQ28_MailLoaded,false) && ddQ19_ScanMail=ddNotes.Text && ddQ19_ScanExcel=ddExcel.Text,RGBA(12,125,86,1),RGBA(100,116,108,1))
+              =If(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text && Coalesce(ddQ28_MailLoaded,false) && ddQ19_ScanMail=ddNotes.Text && ddQ19_ScanExcel=ddExcel.Text,RGBA(12,125,86,1),RGBA(100,116,108,1))
       - ddClear:
           Control: Classic/Button@2.2.0
           Properties:
             Visible: |-
               =!Coalesce(ddReportMode,false)
             Text: |-
-              ="נקה"
+              ="נקה נתוני ייבוא"
             X: |-
-              =150
+              =32
             Y: |-
-              =252
+              =ddGenerate.Y+76
             Width: |-
-              =75
+              =124
             Height: |-
-              =34
+              =40
             OnSelect: |-
-              =UpdateContext({ddQ28_MailLoaded:false,ddQ28_Intent:"",ddQ19_GeneratedExcel:""}); Clear(ddQ13_Rows); Clear(ddQ13_Events); Clear(ddQ13_StageEvents); Clear(ddQ13_MailReview); Clear(ddQ13_SvgV11ReportRows); Clear(ddQ16_ProposalRows); Clear(ddQ13_MailCandidates); UpdateContext({ddMailStatus: "", ddReviewOpen: false, ddPdfDownloadUrl:"",ddPdfViewUrl:"",ddQ16_AliasOpen:false,ddQ16_ApplyNow:false,ddQ19_Ready:false}); UpdateContext({ddName: "", ddDay: "", ddShift: ""}); Reset(ddExcel); Reset(ddNotes); Reset(ddMapInput); Reset(ddMetaCols); Clear(ddQ16_ProposalRows); Clear(ddQ22_Suggestions); Clear(ddQ22_Scored); Clear(ddQ22_CurrentApproved); Clear(ddQ26_AutoPairs); Clear(ddQ13_MailCandidates); UpdateContext({ddQ16_AliasOpen:false,ddQ16_ApplyNow:false,ddQ19_Ready:false}); Clear(ddQ13_ApprovedAliases); UpdateContext({ddMapStatus: ""}); Clear(ddQ13_RawRows); Clear(ddQ13_MappedRows); Clear(ddQ13_ActiveMap)
+              =Clear(ddQ13_SvgV11ImageResults); UpdateContext({ddQ28_MailLoaded:false,ddQ28_Intent:"",ddQ19_GeneratedExcel:""}); Clear(ddQ13_Rows); Clear(ddQ13_Events); Clear(ddQ13_StageEvents); Clear(ddQ13_MailReview); Clear(ddQ13_SvgV11ReportRows); Clear(ddQ16_ProposalRows); Clear(ddQ13_MailCandidates); UpdateContext({ddMailStatus: "", ddReviewOpen: false, ddPdfDownloadUrl:"",ddPdfViewUrl:"",ddQ16_AliasOpen:false,ddQ16_ApplyNow:false,ddQ19_Ready:false}); UpdateContext({ddName: "", ddDay: "", ddShift: ""}); Reset(ddExcel); Reset(ddNotes); Reset(ddMapInput); Reset(ddMetaCols); Clear(ddQ16_ProposalRows); Clear(ddQ22_Suggestions); Clear(ddQ22_Scored); Clear(ddQ22_CurrentApproved); Clear(ddQ26_AutoPairs); Clear(ddQ13_MailCandidates); UpdateContext({ddQ16_AliasOpen:false,ddQ16_ApplyNow:false,ddQ19_Ready:false}); Clear(ddQ13_ApprovedAliases); UpdateContext({ddMapStatus: ""}); Clear(ddQ13_RawRows); Clear(ddQ13_MappedRows); Clear(ddQ13_ActiveMap)
             Fill: |-
               =Color.White
             Color: |-
@@ -1088,21 +974,11 @@
               =5
             BorderColor: |-
               =RGBA(213,225,219,1)
-          Text: |-
-            ="נקה נתוני ייבוא"
-          X: |-
-            =32
-          Y: |-
-            =ddGenerate.Y+76
-          Width: |-
-            =124
-          Height: |-
-            =40
       - ddShowReport:
           Control: Classic/Button@2.2.0
           Properties:
             Visible: |-
-              =!Coalesce(ddReportMode,false)
+              =false
             Text: |-
               ="הצג דוח מאושר"
             X: |-
@@ -1263,48 +1139,32 @@
               =7
             DisplayMode: |-
               =If(Coalesce(ddReportBusy,false) || CountRows(ddQ13_Rows)<2,DisplayMode.Disabled,DisplayMode.Edit)
-          Visible: |-
-            =false
       - ddCount:
           Control: Label@2.5.1
           Properties:
             Visible: |-
               =!Coalesce(ddReportMode,false)
             Text: |-
-              ="עובדים: " & Max(0, CountRows(ddQ13_Rows)-1) & If(IsBlank(ddMapStatus), "", " | " & ddMapStatus)
+              =If(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text,"✓ " & Max(0,CountRows(ddQ13_Rows)-1) & " עובדים נטענו","ממתין לטעינת אקסל")
             X: |-
-              =400
+              =Parent.Width/2+8+12
             Y: |-
-              =252
+              =ddGenerate.Y
             Width: |-
-              =Max(0, Parent.Width - 680)
+              =Max(30,(Parent.Width-56)/2-184)
             Height: |-
-              =34
+              =40
             Color: |-
-              =RGBA(93,112,131,1)
+              =If(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text,RGBA(12,125,86,1),RGBA(100,116,108,1))
             Size: |-
-              =11
+              =12
             Align: |-
               =Align.Right
-          Text: |-
-            =If(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text,"✓ " & Max(0,CountRows(ddQ13_Rows)-1) & " עובדים נטענו","ממתין לטעינת אקסל")
-          X: |-
-            =Parent.Width/2+8+12
-          Y: |-
-            =ddGenerate.Y
-          Width: |-
-            =Max(30,(Parent.Width-56)/2-184)
-          Height: |-
-            =40
-          Size: |-
-            =12
-          Color: |-
-            =If(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text,RGBA(12,125,86,1),RGBA(100,116,108,1))
       - ddMetaCols:
           Control: Classic/TextInput@2.3.2
           Properties:
             Visible: |-
-              =!Coalesce(ddReportMode,false)
+              =false
             Default: |-
               =""
             HintText: |-
@@ -1339,49 +1199,31 @@
               =6
             RadiusBottomRight: |-
               =6
-          Visible: |-
-            =false
       - ddAliasReviewOpen:
           Control: Classic/Button@2.2.0
           Properties:
             Visible: |-
               =!Coalesce(ddReportMode,false)
             Text: |-
-              ="ניהול שמות | " & CountIf(ddQ16_ProposalRows,State="ממתין") & " לבדיקה · " & CountIf(ddQ16_ProposalRows,State="מאושר" || State="נשמר") & " מאושרים"
+              ="ניהול שמות (" & CountIf(ddQ16_ProposalRows,State="ממתין") & ")"
             X: |-
-              =Parent.Width / 2 + 6
+              =Parent.Width-360
             Y: |-
-              =302
+              =ddGenerate.Y+76
             Width: |-
-              =Parent.Width / 2 - 26
+              =158
             Height: |-
-              =52
+              =40
             Size: |-
               =13
             Fill: |-
-              =RGBA(12,125,86,1)
+              =RGBA(232,241,236,1)
             Color: |-
-              =Color.White
+              =RGBA(25,53,43,1)
             OnSelect: |-
-              =If(IsBlank(ddQ19_ScanMail) || ddQ19_ScanMail<>ddNotes.Text || ddQ19_ScanExcel<>ddExcel.Text || CountRows(ddQ13_Rows)<2 || IsEmpty(ddQ19_ExcelChoices),Select(ddMerge),UpdateContext({ddQ16_AliasOpen:true,ddReportMode:false,ddQ19_Ready:false,ddQ19_ConfirmPending:false,ddQ20_Target:""}); UpdateIf(ddQ16_ProposalRows,State="נשמר",{State:"מאושר"}); Clear(ddQ20_SelectedMail); Reset(ddQ20_SearchEmployee); Reset(ddQ17_SearchName))
-          Text: |-
-            ="ניהול שמות (" & CountIf(ddQ16_ProposalRows,State="ממתין") & ")"
-          X: |-
-            =Parent.Width-360
-          Y: |-
-            =ddGenerate.Y+76
-          Width: |-
-            =158
-          Height: |-
-            =40
-          Fill: |-
-            =RGBA(232,241,236,1)
-          Color: |-
-            =RGBA(25,53,43,1)
-          DisplayMode: |-
-            =If(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text && Coalesce(ddQ28_MailLoaded,false) && ddQ19_ScanMail=ddNotes.Text && ddQ19_ScanExcel=ddExcel.Text,DisplayMode.Edit,DisplayMode.Disabled)
-          OnSelect: |-
-            =If(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text && Coalesce(ddQ28_MailLoaded,false) && ddQ19_ScanMail=ddNotes.Text && ddQ19_ScanExcel=ddExcel.Text,UpdateContext({ddQ16_AliasOpen:true,ddReportMode:false,ddQ19_Ready:false,ddQ19_ConfirmPending:false,ddQ20_Target:""}); UpdateIf(ddQ16_ProposalRows,State="נשמר",{State:"מאושר"}); Clear(ddQ20_SelectedMail); Reset(ddQ20_SearchEmployee); Reset(ddQ17_SearchName),Notify("טען תחילה אקסל ומייל",NotificationType.Warning))
+              =If(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text && Coalesce(ddQ28_MailLoaded,false) && ddQ19_ScanMail=ddNotes.Text && ddQ19_ScanExcel=ddExcel.Text,UpdateContext({ddQ16_AliasOpen:true,ddReportMode:false,ddQ19_Ready:false,ddQ19_ConfirmPending:false,ddQ20_Target:""}); UpdateIf(ddQ16_ProposalRows,State="נשמר",{State:"מאושר"}); Clear(ddQ20_SelectedMail); Reset(ddQ20_SearchEmployee); Reset(ddQ17_SearchName),Notify("טען תחילה אקסל ומייל",NotificationType.Warning))
+            DisplayMode: |-
+              =If(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text && Coalesce(ddQ28_MailLoaded,false) && ddQ19_ScanMail=ddNotes.Text && ddQ19_ScanExcel=ddExcel.Text,DisplayMode.Edit,DisplayMode.Disabled)
       - ddMetaHelp:
           Control: Label@2.5.1
           Properties:
@@ -1402,9 +1244,7 @@
             Size: |-
               =10
             Visible: |-
-              =!Coalesce(ddReportMode,false)
-          Visible: |-
-            =false
+              =false
       - ddQ28_ShowTable:
           Control: Classic/Button@2.2.0
           Properties:
@@ -2222,7 +2062,7 @@
               Control: Classic/Button@2.2.0
               Properties:
                 Text: |-
-                  =If(Coalesce(ddQ19_ConfirmPending,false),"אשר הפקה ללא יתר ההצעות","2. אשר שמות והפק דוח")
+                  =If(Coalesce(ddQ19_ConfirmPending,false),"הפק ללא יתר ההצעות","שמור והצג טבלה")
                 X: |-
                   =Parent.Width-240
                 Y: |-
@@ -2249,8 +2089,6 @@
                               )
                           )
                       ); UpdateContext({ddAliasSaved:Concat(ddQ26_Pairs,NameA & "=" & NameB,Char(10)),ddAliasLoaded:true}); ClearCollect(ddQ15_LocalAliases,{AliasText:Coalesce(ddAliasSaved,"")}); IfError(SaveData(ddQ15_LocalAliases,"DashDashAliasesV26"); UpdateContext({ddQ26_CacheStatus:"נשמר מקומית"}); true,UpdateContext({ddQ26_CacheStatus:"שמירה מקומית נכשלה"}); Notify("ההתאמות זמינות בסבב זה בלבד — שמירה מקומית נכשלה",NotificationType.Warning); false); IfError(SaveData(ddQ27_Rejected,"DashDashRejectedV27"); UpdateContext({ddQ27_RejectStorage:"נשמר מקומית"}); true,UpdateContext({ddQ27_RejectStorage:"שמירה נכשלה"}); Notify("הדחיות נשמרו בסבב הנוכחי בלבד — האחסון המקומי אינו זמין",NotificationType.Warning); false); ClearCollect(ddQ22_CurrentApproved,ForAll(Filter(ddQ16_ProposalRows,State="מאושר" || State="נשמר") As p,{AliasNorm:p.AliasNorm,EmployeeKey:p.EmployeeKey})); UpdateContext({ddQ16_AliasOpen:false,ddQ16_ApplyNow:true}); Select(ddMerge)))
-              Text: |-
-                =If(Coalesce(ddQ19_ConfirmPending,false),"הפק ללא יתר ההצעות","שמור והצג טבלה")
           - ddQ16_ResetSaved:
               Control: Classic/Button@2.2.0
               Properties:
@@ -2821,21 +2659,21 @@
                 Visible: |-
                   =!App.ActiveScreen.Printing
                 Text: |-
-                  ="עריכת ייבוא"
+                  ="טעינת מידע"
                 X: |-
-                  =246
+                  =16
                 Y: |-
-                  =12
+                  =16
                 Width: |-
-                  =106
+                  =108
                 Height: |-
-                  =36
+                  =38
                 OnSelect: |-
                   =UpdateContext({ddReportMode:false})
                 Fill: |-
-                  =RGBA(33,49,43,1)
+                  =RGBA(232,241,236,1)
                 Color: |-
-                  =Color.White
+                  =RGBA(25,53,43,1)
                 BorderThickness: |-
                   =0
                 Size: |-
@@ -2848,20 +2686,6 @@
                   =7
                 RadiusBottomRight: |-
                   =7
-              Text: |-
-                ="טעינת מידע"
-              X: |-
-                =16
-              Y: |-
-                =16
-              Width: |-
-                =108
-              Height: |-
-                =38
-              Fill: |-
-                =RGBA(232,241,236,1)
-              Color: |-
-                =RGBA(25,53,43,1)
           - ddCreatePDF:
               Control: Classic/Button@2.2.0
               Properties:
@@ -2870,13 +2694,13 @@
                 Visible: |-
                   =!App.ActiveScreen.Printing
                 Text: |-
-                  =If(Coalesce(ddPdfBusy,false),"מפיק PDF...","הורד PDF מלא")
+                  =If(Coalesce(ddPdfBusy,false),"מפיק PDF...","הורד PDF")
                 X: |-
                   =16
                 Y: |-
-                  =12
+                  =132
                 Width: |-
-                  =124
+                  =112
                 Height: |-
                   =36
                 OnSelect: |-
@@ -2918,29 +2742,19 @@
                   =7
                 RadiusBottomRight: |-
                   =7
-              Text: |-
-                =If(Coalesce(ddPdfBusy,false),"מפיק PDF...","הורד PDF")
-              X: |-
-                =16
-              Y: |-
-                =132
-              Width: |-
-                =112
-              Height: |-
-                =36
           - ddOpenLastPDF:
               Control: Classic/Button@2.2.0
               Properties:
                 Visible: |-
                   =!App.ActiveScreen.Printing && (!IsBlank(ddPdfViewUrl) || !IsBlank(ddPdfDownloadUrl))
                 Text: |-
-                  ="פתח PDF אחרון"
+                  ="PDF אחרון"
                 X: |-
-                  =148
+                  =256
                 Y: |-
-                  =12
+                  =132
                 Width: |-
-                  =90
+                  =88
                 Height: |-
                   =36
                 OnSelect: |-
@@ -2961,21 +2775,11 @@
                   =6
                 RadiusBottomRight: |-
                   =6
-              Text: |-
-                ="PDF אחרון"
-              X: |-
-                =256
-              Y: |-
-                =132
-              Width: |-
-                =88
-              Height: |-
-                =36
           - ddReportTitleInput:
               Control: Classic/TextInput@2.3.2
               Properties:
                 Visible: |-
-                  =!App.ActiveScreen.Printing
+                  =false
                 Default: |-
                   ="סידור עבודה"
                 HintText: |-
@@ -3010,13 +2814,11 @@
                   =6
                 RadiusBottomRight: |-
                   =6
-              Visible: |-
-                =false
           - ddReportDateInput:
               Control: Classic/TextInput@2.3.2
               Properties:
                 Visible: |-
-                  =!App.ActiveScreen.Printing
+                  =false
                 Default: |-
                   =""
                 HintText: |-
@@ -3051,8 +2853,6 @@
                   =6
                 RadiusBottomRight: |-
                   =6
-              Visible: |-
-                =false
           - ddFilterEmployee:
               Control: Classic/DropDown@2.3.1
               Properties:
@@ -3063,11 +2863,11 @@
                 Default: |-
                   ="כל העובדים"
                 X: |-
-                  =Parent.Width - 16 - (Parent.Width - 164) / 3
+                  =Parent.Width-24-2*(Parent.Width-164)/3
                 Y: |-
-                  =58
+                  =80
                 Width: |-
-                  =(Parent.Width - 164) / 3
+                  =(Parent.Width-164)/3
                 Height: |-
                   =36
                 Size: |-
@@ -3081,9 +2881,9 @@
                 BorderThickness: |-
                   =1
                 ChevronBackground: |-
-                  =RGBA(12,125,86,1)
+                  =RGBA(232,241,236,1)
                 ChevronFill: |-
-                  =Color.White
+                  =RGBA(25,53,43,1)
                 SelectionFill: |-
                   =RGBA(12,125,86,1)
                 SelectionColor: |-
@@ -3096,18 +2896,6 @@
                   ="בחר עובד מתוך העובדים התואמים לסינון"
                 Visible: |-
                   =!App.ActiveScreen.Printing
-              X: |-
-                =Parent.Width-24-2*(Parent.Width-164)/3
-              Y: |-
-                =80
-              Width: |-
-                =(Parent.Width-164)/3
-              Height: |-
-                =36
-              ChevronBackground: |-
-                =RGBA(232,241,236,1)
-              ChevronFill: |-
-                =RGBA(25,53,43,1)
           - ddFilterManager:
               Control: Classic/DropDown@2.3.1
               Properties:
@@ -3118,11 +2906,11 @@
                 Default: |-
                   ="כל המנהלים"
                 X: |-
-                  =Parent.Width - 24 - 2 * (Parent.Width - 164) / 3
+                  =Parent.Width-16-(Parent.Width-164)/3
                 Y: |-
-                  =58
+                  =80
                 Width: |-
-                  =(Parent.Width - 164) / 3
+                  =(Parent.Width-164)/3
                 Height: |-
                   =36
                 Size: |-
@@ -3136,9 +2924,9 @@
                 BorderThickness: |-
                   =1
                 ChevronBackground: |-
-                  =RGBA(12,125,86,1)
+                  =RGBA(232,241,236,1)
                 ChevronFill: |-
-                  =Color.White
+                  =RGBA(25,53,43,1)
                 SelectionFill: |-
                   =RGBA(12,125,86,1)
                 SelectionColor: |-
@@ -3153,18 +2941,6 @@
                   =!App.ActiveScreen.Printing
                 OnChange: |-
                   =Reset(ddFilterEmployee)
-              X: |-
-                =Parent.Width-16-(Parent.Width-164)/3
-              Y: |-
-                =80
-              Width: |-
-                =(Parent.Width-164)/3
-              Height: |-
-                =36
-              ChevronBackground: |-
-                =RGBA(232,241,236,1)
-              ChevronFill: |-
-                =RGBA(25,53,43,1)
           - ddFilterRole:
               Control: Classic/DropDown@2.3.1
               Properties:
@@ -3175,11 +2951,11 @@
                 Default: |-
                   ="כל התפקידים"
                 X: |-
-                  =Parent.Width - 32 - 3 * (Parent.Width - 164) / 3
+                  =Parent.Width-32-3*(Parent.Width-164)/3
                 Y: |-
-                  =58
+                  =80
                 Width: |-
-                  =(Parent.Width - 164) / 3
+                  =(Parent.Width-164)/3
                 Height: |-
                   =36
                 Size: |-
@@ -3193,9 +2969,9 @@
                 BorderThickness: |-
                   =1
                 ChevronBackground: |-
-                  =RGBA(12,125,86,1)
+                  =RGBA(232,241,236,1)
                 ChevronFill: |-
-                  =Color.White
+                  =RGBA(25,53,43,1)
                 SelectionFill: |-
                   =RGBA(12,125,86,1)
                 SelectionColor: |-
@@ -3210,18 +2986,6 @@
                   =!App.ActiveScreen.Printing
                 OnChange: |-
                   =Reset(ddFilterEmployee)
-              X: |-
-                =Parent.Width-32-3*(Parent.Width-164)/3
-              Y: |-
-                =80
-              Width: |-
-                =(Parent.Width-164)/3
-              Height: |-
-                =36
-              ChevronBackground: |-
-                =RGBA(232,241,236,1)
-              ChevronFill: |-
-                =RGBA(25,53,43,1)
           - ddFilterClear:
               Control: Classic/Button@2.2.0
               Properties:
@@ -3232,7 +2996,7 @@
                 X: |-
                   =16
                 Y: |-
-                  =58
+                  =80
                 Width: |-
                   =110
                 Height: |-
@@ -3255,14 +3019,6 @@
                   =6
                 RadiusBottomRight: |-
                   =6
-              X: |-
-                =16
-              Y: |-
-                =80
-              Width: |-
-                =110
-              Height: |-
-                =36
           - ddReportReview:
               Control: Classic/Button@2.2.0
               Properties:
@@ -3271,66 +3027,44 @@
                 Text: |-
                   ="לבדיקה: " & CountRows(ddQ13_MailReview)
                 X: |-
-                  =296
+                  =Parent.Width-136
                 Y: |-
-                  =98
+                  =132
                 Width: |-
-                  =108
+                  =120
                 Height: |-
-                  =28
+                  =36
                 Fill: |-
-                  =If(IsEmpty(ddQ13_MailReview),RGBA(43,67,58,1),RGBA(146,91,26,1))
+                  =If(IsEmpty(ddQ13_MailReview),RGBA(232,241,236,1),RGBA(255,239,213,1))
                 Color: |-
-                  =Color.White
+                  =If(IsEmpty(ddQ13_MailReview),RGBA(25,53,43,1),RGBA(130,78,10,1))
                 Size: |-
                   =10
                 BorderThickness: |-
                   =0
                 OnSelect: |-
                   =UpdateContext({ddReportMode:false,ddReviewOpen:true}); Reset(ddDetail)
-              X: |-
-                =Parent.Width-136
-              Y: |-
-                =132
-              Width: |-
-                =120
-              Height: |-
-                =36
-              Fill: |-
-                =If(IsEmpty(ddQ13_MailReview),RGBA(232,241,236,1),RGBA(255,239,213,1))
-              Color: |-
-                =If(IsEmpty(ddQ13_MailReview),RGBA(25,53,43,1),RGBA(130,78,10,1))
           - ddReportHelp:
               Control: Label@2.5.1
               Properties:
                 Visible: |-
                   =!App.ActiveScreen.Printing
                 Text: |-
-                  ="PDF כולל את כל העובדים שבסינון · " & CountRows(Filter(ddQ13_SvgV11ReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))) & " מתוך " & CountRows(ddQ13_SvgV11ReportRows) & " עובדים · לבדיקה: " & CountRows(ddQ13_MailReview) & " · ללא מנהל: " & CountIf(ddQ13_SvgV11ReportRows,IsBlank(Manager)) & " · אדום: חריגה אפשרית"
+                  =CountRows(Filter(ddQ13_SvgV11ReportRows As rr, (Coalesce(ddFilterEmployee.Selected.Value, "כל העובדים") = "כל העובדים" || Trim(rr.Employee) = ddFilterEmployee.Selected.Value) && (Coalesce(ddFilterManager.Selected.Value, "כל המנהלים") = "כל המנהלים" || Trim(rr.Manager) = ddFilterManager.Selected.Value) && (Coalesce(ddFilterRole.Selected.Value, "כל התפקידים") = "כל התפקידים" || Trim(rr.Role) = ddFilterRole.Selected.Value))) & " מוצגים · " & CountIf(ddQ16_ProposalRows,State="מאושר" || State="נשמר") & " התאמות מאושרות"
                 X: |-
-                  =414
+                  =448
                 Y: |-
-                  =98
+                  =132
                 Width: |-
-                  =Max(0, Parent.Width - 430)
+                  =Max(0,Parent.Width-592)
                 Height: |-
-                  =24
+                  =36
                 Size: |-
                   =10
                 Align: |-
                   =Align.Right
                 Color: |-
                   =RGBA(90,111,103,1)
-              Text: |-
-                =CountRows(ddReportGallery.AllItems) & " מוצגים · " & CountIf(ddQ16_ProposalRows,State="מאושר" || State="נשמר") & " התאמות מאושרות"
-              X: |-
-                =448
-              Y: |-
-                =132
-              Width: |-
-                =Max(0,Parent.Width-592)
-              Height: |-
-                =36
           - ddReportPaper:
               Control: GroupContainer@1.3.0
               Variant: ManualLayout
@@ -3338,17 +3072,13 @@
                 X: |-
                   =16
                 Y: |-
-                  =If(App.ActiveScreen.Printing, 12, 136)
+                  =If(App.ActiveScreen.Printing,12,180)
                 Width: |-
                   =Parent.Width - 32
                 Height: |-
-                  =Parent.Height - If(App.ActiveScreen.Printing, 24, 152)
+                  =Max(80,Parent.Height-If(App.ActiveScreen.Printing,24,196))
                 Fill: |-
                   =Color.White
-              Y: |-
-                =If(App.ActiveScreen.Printing,12,180)
-              Height: |-
-                =Max(80,Parent.Height-If(App.ActiveScreen.Printing,24,196))
             Children:
               - ddReportHeader:
                   Control: HtmlViewer@2.1.0
@@ -3441,15 +3171,15 @@
                 RadiusBottomRight: |-
                   =6
                 Text: |-
-                  =If((ddImgBusy=true),"מפיק תמונה...","הורד SVG מלא")
+                  =If(Coalesce(ddImgBusy,false),"מפיק תמונה...","הורד SVG")
                 X: |-
-                  =16
+                  =136
                 Y: |-
-                  =98
+                  =132
                 Width: |-
-                  =150
+                  =112
                 Height: |-
-                  =28
+                  =36
                 OnSelect: |-
                   =If(ddImgBusy=true || ddPdfBusy=true,Notify("כבר מתבצע ייצוא",NotificationType.Warning),
                   UpdateContext({ddImgBusy:true,ddImgOpen:false,ddSvgStage:"סינון",ddSvgError:""});
@@ -3652,21 +3382,11 @@
                   )
                 DisplayMode: |-
                   =If((ddImgBusy=true) || (ddPdfBusy=true),DisplayMode.Disabled,DisplayMode.Edit)
-              Text: |-
-                =If(Coalesce(ddImgBusy,false),"מפיק תמונה...","הורד SVG")
-              X: |-
-                =136
-              Y: |-
-                =132
-              Width: |-
-                =112
-              Height: |-
-                =36
           - ddSvgTestButton:
               Control: Classic/Button@2.2.0
               Properties:
                 Visible: |-
-                  =!App.ActiveScreen.Printing
+                  =false
                 DisplayMode: |-
                   =If(Coalesce(ddImgBusy,false) || Coalesce(ddPdfBusy,false),DisplayMode.Disabled,DisplayMode.Edit)
                 Size: |-
@@ -3716,14 +3436,12 @@
                       Notify("שגיאה: " & Coalesce(FirstError.Message,"לא התקבל פירוט"),NotificationType.Error);
                       false
                   )
-              Visible: |-
-                =false
           - ddImagesPanel:
               Control: GroupContainer@1.3.0
               Variant: ManualLayout
               Properties:
                 Visible: |-
-                  =Coalesce(ddImgOpen,false)
+                  =false
                 X: |-
                   =0
                 Y: |-
@@ -3734,8 +3452,6 @@
                   =Parent.Height
                 Fill: |-
                   =RGBA(247,249,248,1)
-              Visible: |-
-                =false
             Children:
                 - ddImageHeading:
                     Control: Label@2.5.1
