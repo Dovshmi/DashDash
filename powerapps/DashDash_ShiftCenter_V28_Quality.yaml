@@ -3079,7 +3079,7 @@
                   =Max(80,Parent.Height-If(App.ActiveScreen.Printing,24,196))
                 Fill: |-
                   =Color.White
-            Children:
+              Children:
               - ddReportHeader:
                   Control: HtmlViewer@2.1.0
                   Properties:
@@ -3452,7 +3452,7 @@
                   =Parent.Height
                 Fill: |-
                   =RGBA(247,249,248,1)
-            Children:
+              Children:
                 - ddImageHeading:
                     Control: Label@2.5.1
                     Properties:
