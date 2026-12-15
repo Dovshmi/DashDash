@@ -1279,7 +1279,7 @@
             DisplayMode: |-
               =If(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text && Coalesce(ddQ28_MailLoaded,false) && ddQ19_ScanMail=ddNotes.Text && ddQ19_ScanExcel=ddExcel.Text && !Coalesce(ddReportBusy,false),DisplayMode.Edit,DisplayMode.Disabled)
             OnSelect: |-
-              =If(!(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text && Coalesce(ddQ28_MailLoaded,false) && ddQ19_ScanMail=ddNotes.Text && ddQ19_ScanExcel=ddExcel.Text),Notify("טען את האקסל והמייל לפני הצגת הטבלה",NotificationType.Warning),If(Coalesce(ddQ19_Ready,false),Select(ddShowReport),UpdateContext({ddQ16_AliasOpen:true,ddReportMode:false,ddQ19_ConfirmPending:false}); If(CountIf(ddQ16_ProposalRows,State="ממתין")=0,Select(ddQ16_Apply),Notify("יש התאמות שמות לבדיקה לפני הפקת הדוח",NotificationType.Information))))
+              =If(!(CountRows(ddQ13_Rows)>1 && ddQ19_GeneratedExcel=ddExcel.Text && Coalesce(ddQ28_MailLoaded,false) && ddQ19_ScanMail=ddNotes.Text && ddQ19_ScanExcel=ddExcel.Text),Notify("טען את האקסל והמייל לפני הצגת הטבלה",NotificationType.Warning),If(Coalesce(ddQ19_Ready,false),Select(ddShowReport),UpdateContext({ddQ16_AliasOpen:true,ddReportMode:false,ddQ19_ConfirmPending:true}); If(CountIf(ddQ16_ProposalRows,State="ממתין")>0,Notify("הטבלה תופק ללא התאמות שמות שלא אושרו. ניתן להשלים אותן בהמשך.",NotificationType.Warning)); Select(ddQ16_Apply)))
       - ddQ28_ImportStatus:
           Control: Label@2.5.1
           Properties:
@@ -2062,7 +2062,7 @@
               Control: Classic/Button@2.2.0
               Properties:
                 Text: |-
-                  =If(Coalesce(ddQ19_ConfirmPending,false),"הפק ללא יתר ההצעות","שמור והצג טבלה")
+                  =If(CountIf(ddQ16_ProposalRows,State="ממתין")>0,"הצג טבלה גם ללא טיפול מלא","שמור והצג טבלה")
                 X: |-
                   =Parent.Width-240
                 Y: |-
@@ -2078,7 +2078,7 @@
                 Color: |-
                   =Color.White
                 OnSelect: |-
-                  =If(ddQ19_ScanMail<>ddNotes.Text || ddQ19_ScanExcel<>ddExcel.Text,Notify("הנתונים השתנו — יש לסרוק שמות מחדש",NotificationType.Warning); UpdateContext({ddQ16_AliasOpen:false,ddQ19_Ready:false}),If(CountIf(ddQ16_ProposalRows,State="ממתין")>0 && !Coalesce(ddQ19_ConfirmPending,false),UpdateContext({ddQ19_ConfirmPending:true}); Notify("יש הצעות ללא החלטה. לחץ שוב להפקה בלעדיהן או חזור ואשר אותן.",NotificationType.Warning),UpdateContext({ddQ19_ConfirmPending:false}); ForAll(Filter(ddQ16_ProposalRows,State="מאושר" || State="נשמר") As p,
+                  =If(ddQ19_ScanMail<>ddNotes.Text || ddQ19_ScanExcel<>ddExcel.Text,Notify("הנתונים השתנו — יש לסרוק שמות מחדש",NotificationType.Warning); UpdateContext({ddQ16_AliasOpen:false,ddQ19_Ready:false}),If(true,If(CountIf(ddQ16_ProposalRows,State="ממתין")>0 && !Coalesce(ddQ19_ConfirmPending,false),Notify("הטבלה תופק ללא התאמות שמות שלא אושרו.",NotificationType.Warning)); UpdateContext({ddQ19_ConfirmPending:false}); ForAll(Filter(ddQ16_ProposalRows,State="מאושר" || State="נשמר") As p,
                           With({target:LookUp(ddQ13_MailRoster As e,e.EmployeeKey=p.EmployeeKey,e.Norm)},
                               With({ordered:Sort(Table({N:p.AliasNorm},{N:target}),N,SortOrder.Ascending)},
                                   With({ka:First(ordered).N,kb:Last(ordered).N},
