@@ -26,6 +26,7 @@ const STORAGE = {
 };
 const BSMART_URL = 'https://smartest/';
 const WIDGETS = [
+  { id: 'pocketDownload', name: 'Pocket', description: 'Pocket Portable · v1.49.0' },
   { id: 'translate', name: 'Translate', description: 'תיקון שפת מקלדת' },
   { id: 'timer', name: 'זמן אישי', description: 'מדידת זמן והיסטוריה' },
   { id: 'notes', name: 'פתקים', description: 'מחברת עם לשוניות לפי כותרת' },
@@ -38,8 +39,9 @@ const WIDGETS = [
 ];
 const WIDGET_IDS = WIDGETS.map((widget) => widget.id);
 // The new external lookup is opt-in; old first-use defaults remain unchanged.
-const DEFAULT_DESKTOP_WIDGET_IDS = WIDGET_IDS.filter((id) => id !== 'phoneLookup');
+const DEFAULT_DESKTOP_WIDGET_IDS = WIDGET_IDS.filter((id) => id !== 'phoneLookup' && id !== 'pocketDownload');
 const DASHBOARD_LAYOUT = [
+  { i: 'pocketDownload', x: 0, y: 86, w: 4, h: 12, minW: 3, minH: 10 },
   { i: 'timer', x: 0, y: 0, w: 6, h: 11, minW: 3, minH: 7 },
   { i: 'translate', x: 6, y: 0, w: 6, h: 11, minW: 3, minH: 7 },
   { i: 'notes', x: 0, y: 11, w: 6, h: 14, minW: 4, minH: 6 },
@@ -53,6 +55,7 @@ const DASHBOARD_LAYOUT = [
 
 const MOBILE_WIDGET_IDS = ['timer', 'notes', 'drawing'];
 const MOBILE_DASHBOARD_LAYOUT = [
+  { i: 'pocketDownload', x: 0, y: 132, w: 4, h: 12, minW: 1, minH: 10 },
   { i: 'timer', x: 0, y: 0, w: 4, h: 11, minW: 1, minH: 7 },
   { i: 'notes', x: 0, y: 11, w: 4, h: 14, minW: 1, minH: 6 },
   { i: 'drawing', x: 0, y: 25, w: 4, h: 14, minW: 1, minH: 10 },
@@ -68,6 +71,26 @@ const DEFAULT_TIMER_PRESETS = [
   { id: 'personal', name: 'זמן אישי', minutes: 6, seconds: 0 },
   { id: 'break', name: 'זמן הפסקה', minutes: 26, seconds: 0 },
 ];
+
+function PocketDownload() {
+  const [code, setCode] = useState('');
+  const [error, setError] = useState(false);
+  const food = code.trim() === 'מודד';
+  const allowed = ['באכש','באכשט','בחשט','אושפלו','חינקלי','בוכרה','בוכרי','אברהם','כינקלי'];
+  function download() {
+    if (food) return;
+    if (!allowed.includes(code.trim())) { setError(true); return; }
+    window.location.assign('https://github.com/Dovshmi/Pocket/releases/download/1.49.0/Pocket-Portable-v1.49.0.zip');
+  }
+  return <section className="card" style={{height:'100%',boxSizing:'border-box',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:10}}>
+    <h2 style={{margin:0}}>Pocket</h2>
+    <button type="button" onClick={download} aria-label="Download Pocket" style={{background:'transparent',border:0,padding:0,cursor:'pointer'}}>
+      {food ? <svg width="84" height="84" viewBox="0 0 100 100" role="img" aria-label="אושפלו וחינקלי"><ellipse cx="50" cy="53" rx="47" ry="37" fill="#e7e8ed"/><ellipse cx="35" cy="53" rx="28" ry="23" fill="#d69b43"/>{Array.from({length:36},(_,i)=><ellipse key={i} cx={14+(i*17)%43} cy={37+(i*13)%32} rx="4" ry="1.5" transform={'rotate('+((i*37)%180)+' '+(14+(i*17)%43)+' '+(37+(i*13)%32)+')'} fill={i%5===0?'#a95728':'#f5d78c'}/>)}{[[68,37],[78,60],[54,70]].map(([x,y])=><g key={x} transform={'translate('+x+' '+y+')'}><path d="M0 -16 C-5 -10 -17 -4 -15 7 Q0 21 15 7 C17 -4 5 -10 0 -16Z" fill="#f4e1bc" stroke="#bca27d"/><path d="M0 -13 L-7 7 M0 -13 L0 10 M0 -13 L7 7" stroke="#c5aa83" fill="none"/></g>)}</svg> : <img src="https://raw.githubusercontent.com/Dovshmi/Pocket/main/assets/app.png" alt="Pocket" width="84" height="84" style={{objectFit:'contain'}}/>}
+    </button>
+    <input aria-label="Pocket code" placeholder="Enter code..." value={code} onChange={e=>{setCode(e.target.value);setError(false);}} autoComplete="off" style={{width:'85%',maxWidth:220,textAlign:'center'}}/>
+    <small>{error?'קוד לא תקין':'Portable · v1.49.0'}</small>
+  </section>;
+}
 
 function load(key, fallback) {
   try {
@@ -477,6 +500,7 @@ export default function App() {
       {currentWidgetIds.includes('mac') && <div key="mac" data-widget-id="mac" className="dashboard-widget"><button className="widget-remove" onClick={() => removeWidget('mac')} aria-label="הסר בדיקת MAC" title="הסר כלי">×</button><MacCheck /></div>}
       {currentWidgetIds.includes('ports') && <div key="ports" data-widget-id="ports" className="dashboard-widget"><button className="widget-remove" onClick={() => removeWidget('ports')} aria-label="הסר בדיקת פורטים" title="הסר כלי">×</button><PortCheck /></div>}
       {currentWidgetIds.includes('phoneLookup') && <div key="phoneLookup" data-widget-id="phoneLookup" className="dashboard-widget"><button className="widget-remove" onClick={() => removeWidget('phoneLookup')} aria-label="הסר כלי זיהוי טלפון" title="הסר כלי">×</button><PhoneLookup /></div>}
+      {currentWidgetIds.includes('pocketDownload') && <div key="pocketDownload" className="dashboard-widget"><button className="widget-remove" onClick={() => removeWidget('pocketDownload')} aria-label="הסר Pocket" title="הסר כלי">×</button><PocketDownload /></div>}
       {currentWidgetIds.includes('schedule') && <div key="schedule" data-widget-id="schedule" className="dashboard-widget"><button className="widget-remove" onClick={() => removeWidget('schedule')} aria-label="הסר סידור עבודה" title="הסר כלי">×</button><WorkSchedule /></div>}
       </ReactGridLayout>}
     </div>
